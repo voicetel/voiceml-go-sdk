@@ -23,6 +23,7 @@ type Call struct {
 	FromFormatted   string            `json:"from_formatted,omitempty"`
 	ParentCallSid   string            `json:"parent_call_sid,omitempty"`
 	CallerName      string            `json:"caller_name,omitempty"`
+	StirVerstat     string            `json:"stir_verstat,omitempty"`
 	ForwardedFrom   string            `json:"forwarded_from,omitempty"`
 	Status          CallStatus        `json:"status"`
 	Direction       CallDirection     `json:"direction"`
@@ -87,6 +88,8 @@ type CreateCallParams struct {
 	SendDigits                         *string  `form:"SendDigits"`
 	CallerID                           *string  `form:"CallerId"`
 	CallReason                         *string  `form:"CallReason"`
+	CallerDisplayName                  *string  `form:"CallerDisplayName"`
+	ClientNotificationURL              *string  `form:"ClientNotificationUrl"`
 	SipAuthUsername                    *string  `form:"SipAuthUsername"`
 	SipAuthPassword                    *string  `form:"SipAuthPassword"`
 	Byoc                               *string  `form:"Byoc"`
@@ -128,6 +131,8 @@ func (p CreateCallParams) form() url.Values {
 	setStringP(v, "SendDigits", p.SendDigits)
 	setStringP(v, "CallerId", p.CallerID)
 	setStringP(v, "CallReason", p.CallReason)
+	setStringP(v, "CallerDisplayName", p.CallerDisplayName)
+	setStringP(v, "ClientNotificationUrl", p.ClientNotificationURL)
 	setStringP(v, "SipAuthUsername", p.SipAuthUsername)
 	setStringP(v, "SipAuthPassword", p.SipAuthPassword)
 	setStringP(v, "Byoc", p.Byoc)
@@ -750,15 +755,89 @@ func (s *CallsService) IterateEvents(ctx context.Context, callSid string, params
 		func(l *CallEventList) ([]CallEvent, PageLinks) { return l.Events, l.Page })
 }
 
-// SendUserDefinedMessage calls POST /Calls/{sid}/UserDefinedMessages. The
-// server answers 501, so this always returns an *APIError for which
-// errors.Is(err, ErrNotImplemented) holds; the method exists so callers get
-// a typed error instead of discovering the missing endpoint at runtime.
-func (s *CallsService) SendUserDefinedMessage(ctx context.Context, callSid string) error {
-	return s.c.t.do(ctx, requestOpts{
+// UserDefinedMessage is the receipt returned when a user-defined message is
+// delivered to a Voice SDK client on an active call.
+type UserDefinedMessage struct {
+	Sid         string `json:"sid"`
+	AccountSid  string `json:"account_sid"`
+	CallSid     string `json:"call_sid"`
+	DateCreated string `json:"date_created"`
+}
+
+// SendUserDefinedMessageParams is the body for POST
+// /Calls/{CallSid}/UserDefinedMessages. Content is the required stringified
+// JSON object; IdempotencyKey is an optional per-request deduplication token.
+type SendUserDefinedMessageParams struct {
+	Content        string  `form:"Content"`
+	IdempotencyKey *string `form:"IdempotencyKey"`
+}
+
+func (p SendUserDefinedMessageParams) form() url.Values {
+	v := url.Values{}
+	v.Set("Content", p.Content)
+	setStringP(v, "IdempotencyKey", p.IdempotencyKey)
+	return v
+}
+
+// SendUserDefinedMessage delivers a user-defined message to a Voice SDK
+// client on the call. Non-SDK legs reject the request.
+func (s *CallsService) SendUserDefinedMessage(ctx context.Context, callSid string, params SendUserDefinedMessageParams) (*UserDefinedMessage, error) {
+	var out UserDefinedMessage
+	if err := s.c.t.do(ctx, requestOpts{
 		method: "POST",
 		path:   s.c.pathf("Calls", callSid, "UserDefinedMessages"),
-		form:   url.Values{},
+		form:   params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UserDefinedMessageSubscription describes a webhook subscribed to
+// user-defined messages sent by a Voice SDK client during a call.
+type UserDefinedMessageSubscription struct {
+	Sid         string `json:"sid"`
+	AccountSid  string `json:"account_sid"`
+	CallSid     string `json:"call_sid"`
+	DateCreated string `json:"date_created"`
+	URI         string `json:"uri"`
+}
+
+// CreateUserDefinedMessageSubscriptionParams is the subscription request body.
+// Callback is required; Method defaults to POST server-side.
+type CreateUserDefinedMessageSubscriptionParams struct {
+	Callback       string  `form:"Callback"`
+	Method         *string `form:"Method"`
+	IdempotencyKey *string `form:"IdempotencyKey"`
+}
+
+func (p CreateUserDefinedMessageSubscriptionParams) form() url.Values {
+	v := url.Values{}
+	v.Set("Callback", p.Callback)
+	setStringP(v, "Method", p.Method)
+	setStringP(v, "IdempotencyKey", p.IdempotencyKey)
+	return v
+}
+
+// CreateUserDefinedMessageSubscription subscribes a webhook to user-defined
+// messages from a Voice SDK client on the call.
+func (s *CallsService) CreateUserDefinedMessageSubscription(ctx context.Context, callSid string, params CreateUserDefinedMessageSubscriptionParams) (*UserDefinedMessageSubscription, error) {
+	var out UserDefinedMessageSubscription
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "POST",
+		path:   s.c.pathf("Calls", callSid, "UserDefinedMessageSubscriptions"),
+		form:   params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteUserDefinedMessageSubscription removes a subscription from the call.
+func (s *CallsService) DeleteUserDefinedMessageSubscription(ctx context.Context, callSid, subscriptionSid string) error {
+	return s.c.t.do(ctx, requestOpts{
+		method: "DELETE",
+		path:   s.c.pathf("Calls", callSid, "UserDefinedMessageSubscriptions", subscriptionSid),
 	}, nil)
 }
 

@@ -146,6 +146,42 @@ type VoiceV1DialingPermissionsSettings struct {
 	URL                           *string `json:"url"`
 }
 
+// VoiceV1DialingPermissionsCountry describes a country's dialing rules.
+type VoiceV1DialingPermissionsCountry struct {
+	Continent                       *string           `json:"continent"`
+	CountryCodes                    []string          `json:"country_codes"`
+	HighRiskSpecialNumbersEnabled   *bool             `json:"high_risk_special_numbers_enabled"`
+	HighRiskTollfraudNumbersEnabled *bool             `json:"high_risk_tollfraud_numbers_enabled"`
+	IsoCode                         *string           `json:"iso_code"`
+	Links                           map[string]string `json:"links"`
+	LowRiskNumbersEnabled           *bool             `json:"low_risk_numbers_enabled"`
+	Name                            *string           `json:"name"`
+	URL                             *string           `json:"url"`
+}
+
+// VoiceV1DialingPermissionsCountryList is a page of countries.
+type VoiceV1DialingPermissionsCountryList struct {
+	Content []VoiceV1DialingPermissionsCountry `json:"content"`
+	Meta    VoiceV1Meta                        `json:"meta"`
+}
+
+// VoiceV1DialingPermissionsHighRiskSpecialPrefix is one high-risk prefix.
+type VoiceV1DialingPermissionsHighRiskSpecialPrefix struct {
+	Prefix *string `json:"prefix"`
+}
+
+// VoiceV1DialingPermissionsHighRiskSpecialPrefixList is a page of prefixes.
+type VoiceV1DialingPermissionsHighRiskSpecialPrefixList struct {
+	Content []VoiceV1DialingPermissionsHighRiskSpecialPrefix `json:"content"`
+	Meta    VoiceV1Meta                                      `json:"meta"`
+}
+
+// VoiceV1DialingPermissionsCountryBulkUpdate reports a completed bulk update.
+type VoiceV1DialingPermissionsCountryBulkUpdate struct {
+	UpdateCount   int     `json:"update_count"`
+	UpdateRequest *string `json:"update_request"`
+}
+
 // ---------------------------------------------------------------------------
 // Request params.
 // ---------------------------------------------------------------------------
@@ -298,6 +334,41 @@ type UpdateVoiceV1SettingsParams struct {
 func (p UpdateVoiceV1SettingsParams) form() url.Values {
 	v := url.Values{}
 	setBool(v, "DialingPermissionsInheritance", p.DialingPermissionsInheritance)
+	return v
+}
+
+// CreateVoiceV1DialingPermissionsBulkCountryUpdateParams carries the
+// URL-encoded bulk country update document.
+type CreateVoiceV1DialingPermissionsBulkCountryUpdateParams struct {
+	UpdateRequest string `form:"UpdateRequest"`
+}
+
+func (p CreateVoiceV1DialingPermissionsBulkCountryUpdateParams) form() url.Values {
+	v := url.Values{}
+	v.Set("UpdateRequest", p.UpdateRequest)
+	return v
+}
+
+// ListVoiceV1DialingPermissionsCountriesParams filters and pages countries.
+// The three risk filters use the API's string-valued query shape.
+type ListVoiceV1DialingPermissionsCountriesParams struct {
+	IsoCode                         string
+	Continent                       string
+	CountryCode                     string
+	LowRiskNumbersEnabled           string
+	HighRiskSpecialNumbersEnabled   string
+	HighRiskTollfraudNumbersEnabled string
+	ListPageParams
+}
+
+func (p ListVoiceV1DialingPermissionsCountriesParams) query() url.Values {
+	v := p.ListPageParams.query()
+	setString(v, "IsoCode", p.IsoCode)
+	setString(v, "Continent", p.Continent)
+	setString(v, "CountryCode", p.CountryCode)
+	setString(v, "LowRiskNumbersEnabled", p.LowRiskNumbersEnabled)
+	setString(v, "HighRiskSpecialNumbersEnabled", p.HighRiskSpecialNumbersEnabled)
+	setString(v, "HighRiskTollfraudNumbersEnabled", p.HighRiskTollfraudNumbersEnabled)
 	return v
 }
 
@@ -593,6 +664,51 @@ func (s *VoiceV1Service) UpdateSettings(ctx context.Context, params UpdateVoiceV
 	var out VoiceV1DialingPermissionsSettings
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "POST", path: apiRoute("/v1", "Settings"), form: params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CreateDialingPermissionsBulkCountryUpdate applies a bulk country update.
+func (s *VoiceV1Service) CreateDialingPermissionsBulkCountryUpdate(ctx context.Context, params CreateVoiceV1DialingPermissionsBulkCountryUpdateParams) (*VoiceV1DialingPermissionsCountryBulkUpdate, error) {
+	var out VoiceV1DialingPermissionsCountryBulkUpdate
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "POST", path: apiRoute("/v1", "DialingPermissions", "BulkCountryUpdates"), form: params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDialingPermissionsCountries returns a filtered page of countries.
+func (s *VoiceV1Service) ListDialingPermissionsCountries(ctx context.Context, params ListVoiceV1DialingPermissionsCountriesParams) (*VoiceV1DialingPermissionsCountryList, error) {
+	var out VoiceV1DialingPermissionsCountryList
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "DialingPermissions", "Countries"), query: params.query(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// FetchDialingPermissionsCountry retrieves one country by ISO code.
+func (s *VoiceV1Service) FetchDialingPermissionsCountry(ctx context.Context, isoCode string) (*VoiceV1DialingPermissionsCountry, error) {
+	var out VoiceV1DialingPermissionsCountry
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "DialingPermissions", "Countries", isoCode),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDialingPermissionsHighRiskSpecialPrefixes returns a page of a country's
+// high-risk special-number prefixes.
+func (s *VoiceV1Service) ListDialingPermissionsHighRiskSpecialPrefixes(ctx context.Context, isoCode string, params ListPageParams) (*VoiceV1DialingPermissionsHighRiskSpecialPrefixList, error) {
+	var out VoiceV1DialingPermissionsHighRiskSpecialPrefixList
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "DialingPermissions", "Countries", isoCode, "HighRiskSpecialPrefixes"), query: params.query(),
 	}, &out); err != nil {
 		return nil, err
 	}

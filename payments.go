@@ -14,7 +14,6 @@ type CallPayment struct {
 	Sid         string `json:"sid"`
 	AccountSid  string `json:"account_sid"`
 	CallSid     string `json:"call_sid"`
-	APIVersion  string `json:"api_version"`
 	DateCreated string `json:"date_created"`
 	DateUpdated string `json:"date_updated"`
 	URI         string `json:"uri"`

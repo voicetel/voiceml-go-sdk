@@ -198,6 +198,9 @@ type Client struct {
 	// Transcriptions — account-wide post-recording transcriptions.
 	Transcriptions *TranscriptionsService
 
+	// Keys — API signing keys.
+	Keys *KeysService
+
 	// Exports — daily account archives.
 	Exports *ExportsService
 
@@ -398,6 +401,7 @@ func newClient(t *transport, urls productURLs) *Client {
 	c.OutgoingCallerIDs = &OutgoingCallerIDsService{c: c}
 	c.Recordings = &RecordingsService{c: c}
 	c.Transcriptions = &TranscriptionsService{c: c}
+	c.Keys = &KeysService{c: c}
 	c.Exports = &ExportsService{c: c}
 	c.UsageRecords = &UsageRecordsService{c: c}
 	c.Diagnostics = &DiagnosticsService{t: t}

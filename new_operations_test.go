@@ -265,7 +265,10 @@ func TestRecordingParamsAndApplicationCallbacks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := c.Calls.SendUserDefinedMessage(ctx, "CA1"); err != nil {
+	_, err = c.Calls.SendUserDefinedMessage(ctx, "CA1", voiceml.SendUserDefinedMessageParams{
+		Content: `{"kind":"test"}`, IdempotencyKey: voiceml.String("voice-1"),
+	})
+	if err != nil {
 		t.Fatal(err)
 	}
 	assertWire(t, "start recording", (*calls)[0].body, "PlayBeep=false&RecordingTrack=inbound")
@@ -273,7 +276,7 @@ func TestRecordingParamsAndApplicationCallbacks(t *testing.T) {
 	assertWire(t, "update conference recording", (*calls)[2].body, "PauseBehavior=skip&Status=paused")
 	assertWire(t, "application", (*calls)[3].body, "MessageStatusCallback=https%3A%2F%2Fexample.com%2Fdlr&PublicApplicationConnectEnabled=true&SmsFallbackMethod=GET&SmsFallbackUrl=https%3A%2F%2Fexample.com%2Fsms-fb&SmsMethod=POST&SmsStatusCallback=https%3A%2F%2Fexample.com%2Fsms-dlr&SmsUrl=https%3A%2F%2Fexample.com%2Fsms")
 	assertWire(t, "sip list", (*calls)[4].uri, "/2010-04-01/Accounts/"+testAccountSid+"/SIP/Domains.json?FriendlyName=edge&PageSize=10")
-	if udm := (*calls)[5]; udm.contentType != "application/x-www-form-urlencoded" || udm.body != "" {
+	if udm := (*calls)[5]; udm.contentType != "application/x-www-form-urlencoded" || udm.body != "Content=%7B%22kind%22%3A%22test%22%7D&IdempotencyKey=voice-1" {
 		t.Fatalf("UserDefinedMessages: %+v", udm)
 	}
 }
