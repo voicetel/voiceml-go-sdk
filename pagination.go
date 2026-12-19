@@ -30,8 +30,9 @@ type Page struct {
 
 // VoiceV1Meta is the pagination envelope embedded in every /v1 list
 // response (Voice, Conversations, Messaging, Assistants, Pricing) under the
-// `meta` key. NextPageURL is an absolute URL; the SDK follows it only when
-// its scheme and host equal those of the host that served the page.
+// `meta` key. NextPageURL is an absolute URL; the SDK follows it on the host
+// that served the page or on the configured product host corresponding to its
+// canonical Twilio-product origin.
 type VoiceV1Meta struct {
 	FirstPageURL    *string `json:"first_page_url,omitempty"`
 	NextPageURL     *string `json:"next_page_url,omitempty"`
@@ -109,9 +110,10 @@ func stampOrigin(out any, u *url.URL) {
 //	var more voiceml.CallList
 //	ok, err := c.NextPage(ctx, page, &more)
 //
-// The link is requested verbatim. A link that resolves to a different
-// scheme or host than the page was served from is refused with
-// *PaginationError and no request is made.
+// Relative and same-origin links are requested verbatim. A canonical
+// Twilio-product link is rewritten only at scheme/authority to the configured
+// VoiceML product origin, preserving its path and query. Every other foreign
+// link is refused with *PaginationError and no request is made.
 func (c *Client) NextPage(ctx context.Context, current PageLinks, next any) (bool, error) {
 	link, origin := current.nextPageLink()
 	if link == "" {
@@ -129,9 +131,10 @@ func (c *Client) NextPage(ctx context.Context, current PageLinks, next any) (boo
 
 // resolvePageLink turns a next-page link into an absolute URL on an allowed
 // host. Relative links ("/2010-04-01/...") resolve against the host that
-// served the page; absolute links must already point there. Pages decoded
-// outside the SDK carry no origin: relative links then resolve against
-// BaseURL and absolute links must match one of the configured product hosts.
+// served the page; absolute links must already point there or name the
+// canonical Twilio origin for a supported product. Pages decoded outside the
+// SDK carry no origin: relative links then resolve against BaseURL and
+// same-origin absolute links may match any configured product host.
 func (c *Client) resolvePageLink(link string, origin pageOrigin) (string, error) {
 	allowed := []string{origin.base}
 	if origin.base == "" {
@@ -154,15 +157,50 @@ func (c *Client) resolvePageLink(link string, origin pageOrigin) (string, error)
 				break
 			}
 		}
-		if !ok {
+		if ok {
+			target = link
+		} else if rewritten, ok := c.rewriteCanonicalPageLink(u); ok {
+			target = rewritten
+		} else {
 			return "", &PaginationError{Message: "refusing to follow next page link to " + u.Scheme + "://" + u.Host + ": it is not the host that served the page"}
 		}
-		target = link
 	}
 	if origin.self != "" && target == origin.self {
 		return "", &PaginationError{Message: "next page link repeats the page just fetched"}
 	}
 	return target, nil
+}
+
+// canonicalPageProducts maps each Twilio product authority to the Client's
+// configured VoiceML product origin. These are exact authorities, not domain
+// suffixes: a lookalike host, credentials, a port, or a non-HTTPS scheme is not
+// an alias and is refused by the caller.
+var canonicalPageProducts = map[string]func(*Client) string{
+	"voice.twilio.com":         func(c *Client) string { return c.BaseURL },
+	"monitor.twilio.com":       func(c *Client) string { return c.BaseURL },
+	"pricing.twilio.com":       func(c *Client) string { return c.BaseURL },
+	"messaging.twilio.com":     func(c *Client) string { return c.MessagingBaseURL },
+	"conversations.twilio.com": func(c *Client) string { return c.ConversationsBaseURL },
+}
+
+func (c *Client) rewriteCanonicalPageLink(u *url.URL) (string, bool) {
+	if u.Scheme != "https" || u.User != nil || u.Port() != "" {
+		return "", false
+	}
+	for host, product := range canonicalPageProducts {
+		if !strings.EqualFold(u.Host, host) {
+			continue
+		}
+		base, err := url.Parse(product(c))
+		if err != nil || base.Host == "" {
+			return "", false
+		}
+		rewritten := *u
+		rewritten.Scheme = base.Scheme
+		rewritten.Host = base.Host
+		return rewritten.String(), true
+	}
+	return "", false
 }
 
 func originOf(base string) string {
