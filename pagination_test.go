@@ -204,6 +204,121 @@ func TestNextPage2010(t *testing.T) {
 	}
 }
 
+func TestNextPageCanonicalProductAliases(t *testing.T) {
+	const continuationQuery = "PageSize=1&PageToken=PTa%2Fb%2Bc%3D&Page=1"
+	tests := []struct {
+		name    string
+		host    string
+		product string
+		path    string
+		key     string
+		list    func(context.Context, *voiceml.Client) (voiceml.PageLinks, error)
+		newPage func() any
+	}{
+		{
+			name: "Voice", host: "voice.twilio.com", product: "default", path: "/v1/IpRecords", key: "ip_records",
+			list: func(ctx context.Context, c *voiceml.Client) (voiceml.PageLinks, error) {
+				page, err := c.VoiceV1.ListIpRecords(ctx, voiceml.V1PageParams{PageSize: voiceml.Int(1)})
+				if err != nil {
+					return nil, err
+				}
+				return page.Meta, nil
+			},
+			newPage: func() any { return &voiceml.VoiceV1IpRecordList{} },
+		},
+		{
+			name: "Monitor", host: "monitor.twilio.com", product: "default", path: "/v1/Alerts", key: "alerts",
+			list: func(ctx context.Context, c *voiceml.Client) (voiceml.PageLinks, error) {
+				page, err := c.MonitorAlerts.List(ctx, voiceml.ListMonitorAlertsParams{V1PageParams: voiceml.V1PageParams{PageSize: voiceml.Int(1)}})
+				if err != nil {
+					return nil, err
+				}
+				return page.Meta, nil
+			},
+			newPage: func() any { return &voiceml.MonitorAlertList{} },
+		},
+		{
+			name: "Pricing", host: "pricing.twilio.com", product: "default", path: "/v1/Voice/Countries", key: "countries",
+			list: func(ctx context.Context, c *voiceml.Client) (voiceml.PageLinks, error) {
+				page, err := c.Pricing.V1.Voice.Countries.List(ctx, voiceml.V1PageParams{PageSize: voiceml.Int(1)})
+				if err != nil {
+					return nil, err
+				}
+				return page.Meta, nil
+			},
+			newPage: func() any { return &voiceml.PricingCountriesList{} },
+		},
+		{
+			name: "Messaging", host: "messaging.twilio.com", product: "messaging", path: "/v1/Services", key: "services",
+			list: func(ctx context.Context, c *voiceml.Client) (voiceml.PageLinks, error) {
+				page, err := c.MessagingV1.Services.List(ctx, voiceml.V1PageParams{PageSize: voiceml.Int(1)})
+				if err != nil {
+					return nil, err
+				}
+				return page.Meta, nil
+			},
+			newPage: func() any { return &voiceml.MessagingServiceList{} },
+		},
+		{
+			name: "Conversations", host: "conversations.twilio.com", product: "conversations", path: "/v1/Services", key: "services",
+			list: func(ctx context.Context, c *voiceml.Client) (voiceml.PageLinks, error) {
+				page, err := c.ConversationsV1.ListServices(ctx, voiceml.V1PageParams{PageSize: voiceml.Int(1)})
+				if err != nil {
+					return nil, err
+				}
+				return page.Meta, nil
+			},
+			newPage: func() any { return &voiceml.ConversationsV1ChatServiceList{} },
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			continuation := tc.path + "?" + continuationQuery
+			pages := map[string]any{
+				tc.path + "?PageSize=1": map[string]any{
+					tc.key: []any{}, "meta": map[string]any{"next_page_url": "https://" + tc.host + continuation},
+				},
+				continuation: map[string]any{tc.key: []any{}, "meta": map[string]any{"next_page_url": nil}},
+			}
+			servers := map[string]*pageServer{
+				"default":       newPageServer(t, pages),
+				"messaging":     newPageServer(t, pages),
+				"conversations": newPageServer(t, pages),
+			}
+			c, err := voiceml.NewClient(voiceml.ClientOptions{
+				AccountSid: testAccountSid, APIKey: testAPIKey, MaxRetries: voiceml.Int(0),
+				BaseURL: servers["default"].srv.URL, MessagingBaseURL: servers["messaging"].srv.URL,
+				ConversationsBaseURL: servers["conversations"].srv.URL,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			current, err := tc.list(context.Background(), c)
+			if err != nil {
+				t.Fatalf("first page: %v", err)
+			}
+			ok, err := c.NextPage(context.Background(), current, tc.newPage())
+			if err != nil || !ok {
+				t.Fatalf("NextPage: ok=%v err=%v", ok, err)
+			}
+			for product, server := range servers {
+				got := server.requested()
+				if product != tc.product {
+					if len(got) != 0 {
+						t.Fatalf("%s host received requests %q", product, got)
+					}
+					continue
+				}
+				want := []string{tc.path + "?PageSize=1", continuation}
+				if strings.Join(got, "\n") != strings.Join(want, "\n") {
+					t.Fatalf("requests:\n got  %q\n want %q", got, want)
+				}
+			}
+		})
+	}
+}
+
 func TestNextPageV1Meta(t *testing.T) {
 	var srvURL string
 	var mu sync.Mutex
