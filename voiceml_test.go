@@ -423,7 +423,7 @@ func TestErrorMapping501(t *testing.T) {
 	}, nil)
 	defer cleanup()
 
-	err := c.Calls.SendUserDefinedMessage(context.Background(), sid)
+	_, err := c.Calls.SendUserDefinedMessage(context.Background(), sid, voiceml.SendUserDefinedMessageParams{Content: `{}`})
 	if !errors.Is(err, voiceml.ErrNotImplemented) {
 		t.Fatalf("want ErrNotImplemented, got %v", err)
 	}

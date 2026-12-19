@@ -31,6 +31,8 @@ type SIPDomain struct {
 	Secure                    *bool             `json:"secure"`
 	ByocTrunkSid              *string           `json:"byoc_trunk_sid"`
 	EmergencyCallerSid        *string           `json:"emergency_caller_sid"`
+	TransferCallerID          *string           `json:"transfer_caller_id"`
+	TransferMode              *string           `json:"transfer_mode"`
 	DateCreated               string            `json:"date_created"`
 	DateUpdated               string            `json:"date_updated"`
 	URI                       string            `json:"uri"`
@@ -149,6 +151,30 @@ type SIPIpAccessControlListMappingList struct {
 	IpAccessControlListMappings []SIPDomainMapping `json:"ip_access_control_list_mappings"`
 }
 
+// SIPAuthDomainMapping is an Auth/Calls or Auth/Registrations domain mapping.
+// Unlike the historical mapping resources, this shape has no domain_sid or
+// uri property.
+type SIPAuthDomainMapping struct {
+	Sid          string  `json:"sid"`
+	AccountSid   string  `json:"account_sid"`
+	FriendlyName *string `json:"friendly_name"`
+	DateCreated  string  `json:"date_created"`
+	DateUpdated  string  `json:"date_updated"`
+}
+
+// SIPAuthDomainMappingList is the contents-keyed page returned by every
+// Auth/Calls and Auth/Registrations mapping list.
+type SIPAuthDomainMappingList struct {
+	Page
+	Contents []SIPAuthDomainMapping `json:"contents"`
+}
+
+// SIPDomainRecording is a SIP domain's recording configuration.
+type SIPDomainRecording struct {
+	Mode string `json:"mode"`
+	Trim string `json:"trim"`
+}
+
 // ---------------------------------------------------------------------------
 // Request params — form-encoded bodies the SDK sends.
 // ---------------------------------------------------------------------------
@@ -168,6 +194,8 @@ type CreateSIPDomainParams struct {
 	EmergencyCallingEnabled   *bool   `form:"EmergencyCallingEnabled"`
 	ByocTrunkSid              *string `form:"ByocTrunkSid"`
 	EmergencyCallerSid        *string `form:"EmergencyCallerSid"`
+	TransferCallerID          *string `form:"TransferCallerId"`
+	TransferMode              *string `form:"TransferMode"`
 }
 
 func setStr(v url.Values, key string, value *string) {
@@ -207,6 +235,8 @@ func (p CreateSIPDomainParams) form() url.Values {
 	setBool(v, "EmergencyCallingEnabled", p.EmergencyCallingEnabled)
 	setStr(v, "ByocTrunkSid", p.ByocTrunkSid)
 	setStr(v, "EmergencyCallerSid", p.EmergencyCallerSid)
+	setStr(v, "TransferCallerId", p.TransferCallerID)
+	setStr(v, "TransferMode", p.TransferMode)
 	return v
 }
 
@@ -225,6 +255,8 @@ type UpdateSIPDomainParams struct {
 	EmergencyCallingEnabled   *bool   `form:"EmergencyCallingEnabled"`
 	ByocTrunkSid              *string `form:"ByocTrunkSid"`
 	EmergencyCallerSid        *string `form:"EmergencyCallerSid"`
+	TransferCallerID          *string `form:"TransferCallerId"`
+	TransferMode              *string `form:"TransferMode"`
 }
 
 func (p UpdateSIPDomainParams) form() url.Values {
@@ -241,6 +273,22 @@ func (p UpdateSIPDomainParams) form() url.Values {
 	setBool(v, "EmergencyCallingEnabled", p.EmergencyCallingEnabled)
 	setStr(v, "ByocTrunkSid", p.ByocTrunkSid)
 	setStr(v, "EmergencyCallerSid", p.EmergencyCallerSid)
+	setStr(v, "TransferCallerId", p.TransferCallerID)
+	setStr(v, "TransferMode", p.TransferMode)
+	return v
+}
+
+// UpdateSIPDomainRecordingParams changes a domain's recording defaults.
+// Only set fields are changed.
+type UpdateSIPDomainRecordingParams struct {
+	Mode *string `form:"Mode"`
+	Trim *string `form:"Trim"`
+}
+
+func (p UpdateSIPDomainRecordingParams) form() url.Values {
+	v := url.Values{}
+	setStr(v, "Mode", p.Mode)
+	setStr(v, "Trim", p.Trim)
 	return v
 }
 
@@ -467,6 +515,28 @@ func (s *SIPDomainsService) Delete(ctx context.Context, domainSid string) error 
 	}, nil)
 }
 
+// FetchRecording retrieves a SIP domain's recording configuration.
+func (s *SIPDomainsService) FetchRecording(ctx context.Context, domainSid string) (*SIPDomainRecording, error) {
+	var out SIPDomainRecording
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Recording"),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateRecording changes a SIP domain's recording configuration.
+func (s *SIPDomainsService) UpdateRecording(ctx context.Context, domainSid string, params UpdateSIPDomainRecordingParams) (*SIPDomainRecording, error) {
+	var out SIPDomainRecording
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "POST", path: s.c.pathf("SIP", "Domains", domainSid, "Recording"), form: params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // --- Historical CredentialList mappings ------------------------------------
 
 func (s *SIPDomainsService) ListCredentialListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPCredentialListMappingList, error) {
@@ -549,8 +619,8 @@ func (s *SIPDomainsService) DeleteIpAccessControlListMapping(ctx context.Context
 
 // --- Auth/Calls/CredentialListMappings -------------------------------------
 
-func (s *SIPDomainsService) ListAuthCallsCredentialListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPCredentialListMappingList, error) {
-	var out SIPCredentialListMappingList
+func (s *SIPDomainsService) ListAuthCallsCredentialListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPAuthDomainMappingList, error) {
+	var out SIPAuthDomainMappingList
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings"),
 		query: params.query(),
@@ -560,8 +630,8 @@ func (s *SIPDomainsService) ListAuthCallsCredentialListMappings(ctx context.Cont
 	return &out, nil
 }
 
-func (s *SIPDomainsService) CreateAuthCallsCredentialListMapping(ctx context.Context, domainSid string, params CreateSIPCredentialListMappingParams) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) CreateAuthCallsCredentialListMapping(ctx context.Context, domainSid string, params CreateSIPCredentialListMappingParams) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "POST", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings"),
 		form: params.form(),
@@ -571,8 +641,8 @@ func (s *SIPDomainsService) CreateAuthCallsCredentialListMapping(ctx context.Con
 	return &out, nil
 }
 
-func (s *SIPDomainsService) FetchAuthCallsCredentialListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) FetchAuthCallsCredentialListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "CredentialListMappings", mappingSid),
 	}, &out); err != nil {
@@ -589,8 +659,8 @@ func (s *SIPDomainsService) DeleteAuthCallsCredentialListMapping(ctx context.Con
 
 // --- Auth/Calls/IpAccessControlListMappings --------------------------------
 
-func (s *SIPDomainsService) ListAuthCallsIpAccessControlListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPIpAccessControlListMappingList, error) {
-	var out SIPIpAccessControlListMappingList
+func (s *SIPDomainsService) ListAuthCallsIpAccessControlListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPAuthDomainMappingList, error) {
+	var out SIPAuthDomainMappingList
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings"),
 		query: params.query(),
@@ -600,8 +670,8 @@ func (s *SIPDomainsService) ListAuthCallsIpAccessControlListMappings(ctx context
 	return &out, nil
 }
 
-func (s *SIPDomainsService) CreateAuthCallsIpAccessControlListMapping(ctx context.Context, domainSid string, params CreateSIPIpAccessControlListMappingParams) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) CreateAuthCallsIpAccessControlListMapping(ctx context.Context, domainSid string, params CreateSIPIpAccessControlListMappingParams) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "POST", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings"),
 		form: params.form(),
@@ -611,8 +681,8 @@ func (s *SIPDomainsService) CreateAuthCallsIpAccessControlListMapping(ctx contex
 	return &out, nil
 }
 
-func (s *SIPDomainsService) FetchAuthCallsIpAccessControlListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) FetchAuthCallsIpAccessControlListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Calls", "IpAccessControlListMappings", mappingSid),
 	}, &out); err != nil {
@@ -629,8 +699,8 @@ func (s *SIPDomainsService) DeleteAuthCallsIpAccessControlListMapping(ctx contex
 
 // --- Auth/Registrations/CredentialListMappings (no IP-ACL counterpart) -----
 
-func (s *SIPDomainsService) ListAuthRegistrationsCredentialListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPCredentialListMappingList, error) {
-	var out SIPCredentialListMappingList
+func (s *SIPDomainsService) ListAuthRegistrationsCredentialListMappings(ctx context.Context, domainSid string, params ListPageParams) (*SIPAuthDomainMappingList, error) {
+	var out SIPAuthDomainMappingList
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings"),
 		query: params.query(),
@@ -640,8 +710,8 @@ func (s *SIPDomainsService) ListAuthRegistrationsCredentialListMappings(ctx cont
 	return &out, nil
 }
 
-func (s *SIPDomainsService) CreateAuthRegistrationsCredentialListMapping(ctx context.Context, domainSid string, params CreateSIPCredentialListMappingParams) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) CreateAuthRegistrationsCredentialListMapping(ctx context.Context, domainSid string, params CreateSIPCredentialListMappingParams) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "POST", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings"),
 		form: params.form(),
@@ -651,8 +721,8 @@ func (s *SIPDomainsService) CreateAuthRegistrationsCredentialListMapping(ctx con
 	return &out, nil
 }
 
-func (s *SIPDomainsService) FetchAuthRegistrationsCredentialListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPDomainMapping, error) {
-	var out SIPDomainMapping
+func (s *SIPDomainsService) FetchAuthRegistrationsCredentialListMapping(ctx context.Context, domainSid, mappingSid string) (*SIPAuthDomainMapping, error) {
+	var out SIPAuthDomainMapping
 	if err := s.c.t.do(ctx, requestOpts{
 		method: "GET", path: s.c.pathf("SIP", "Domains", domainSid, "Auth", "Registrations", "CredentialListMappings", mappingSid),
 	}, &out); err != nil {

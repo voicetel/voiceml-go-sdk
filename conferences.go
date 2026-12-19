@@ -73,14 +73,18 @@ func (p EndConferenceParams) form() url.Values {
 // /Conferences/{sid}/Participants/{call_sid}. At least one of Muted / Hold
 // must be set.
 type UpdateParticipantParams struct {
-	Muted *bool `form:"Muted"`
-	Hold  *bool `form:"Hold"`
+	Muted          *bool   `form:"Muted"`
+	Hold           *bool   `form:"Hold"`
+	Coaching       *bool   `form:"Coaching"`
+	CallSidToCoach *string `form:"CallSidToCoach"`
 }
 
 func (p UpdateParticipantParams) form() url.Values {
 	v := url.Values{}
 	setBoolP(v, "Muted", p.Muted)
 	setBoolP(v, "Hold", p.Hold)
+	setBoolP(v, "Coaching", p.Coaching)
+	setStringP(v, "CallSidToCoach", p.CallSidToCoach)
 	return v
 }
 
@@ -128,6 +132,10 @@ type CreateParticipantParams struct {
 	StartConferenceOnEnter         *bool   `form:"StartConferenceOnEnter"`
 	EndConferenceOnExit            *bool   `form:"EndConferenceOnExit"`
 	Timeout                        *int    `form:"Timeout"`
+	TimeLimit                      *int    `form:"TimeLimit"`
+	Coaching                       *bool   `form:"Coaching"`
+	CallSidToCoach                 *string `form:"CallSidToCoach"`
+	ClientNotificationURL          *string `form:"ClientNotificationUrl"`
 	StatusCallback                 *string `form:"StatusCallback"`
 	StatusCallbackMethod           *string `form:"StatusCallbackMethod"`
 	StatusCallbackEvent            *string `form:"StatusCallbackEvent"`
@@ -145,6 +153,10 @@ func (p CreateParticipantParams) form() url.Values {
 	setBoolP(v, "StartConferenceOnEnter", p.StartConferenceOnEnter)
 	setBoolP(v, "EndConferenceOnExit", p.EndConferenceOnExit)
 	setIntP(v, "Timeout", p.Timeout)
+	setIntP(v, "TimeLimit", p.TimeLimit)
+	setBoolP(v, "Coaching", p.Coaching)
+	setStringP(v, "CallSidToCoach", p.CallSidToCoach)
+	setStringP(v, "ClientNotificationUrl", p.ClientNotificationURL)
 	setStringP(v, "StatusCallback", p.StatusCallback)
 	setStringP(v, "StatusCallbackMethod", p.StatusCallbackMethod)
 	setStringP(v, "StatusCallbackEvent", p.StatusCallbackEvent)
