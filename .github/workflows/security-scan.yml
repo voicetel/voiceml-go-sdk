@@ -10,6 +10,12 @@ name: Security Scan
 #                  on codec / time / size codepaths so SARIF is
 #                  treated as advisory — review each new HIGH finding
 #                  rather than blocking CI.
+#                  One finding is expected and documented: G505
+#                  (crypto/sha1) on the webhook signature
+#                  (webhooks.go). That HMAC-SHA1 is the X-Twilio-Signature
+#                  scheme VoiceML requires for webhook parity and cannot be
+#                  changed. It is the single accepted exception; every other
+#                  gosec finding must be zero.
 #   govulncheck  — known-CVE scan against the Go vulnerability DB,
 #                  symbol-pruned to packages this module actually
 #                  reaches. CI fails on any reachable vulnerability —

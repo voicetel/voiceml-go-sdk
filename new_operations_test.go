@@ -237,7 +237,7 @@ func TestIncomingPhoneNumberSmsRoutingAndTypedCreates(t *testing.T) {
 func TestRecordingParamsAndApplicationCallbacks(t *testing.T) {
 	c, calls := threeHosts(t)
 	ctx := context.Background()
-	_, err := c.Calls.StartRecording(ctx, "CA1", &voiceml.StartRecordingParams{RecordingTrack: voiceml.String("inbound"), PlayBeep: voiceml.Bool(false)})
+	_, err := c.Calls.StartRecording(ctx, "CA1", &voiceml.StartRecordingParams{RecordingTrack: voiceml.String("inbound"), PlayBeep: voiceml.Bool(false), Trim: voiceml.String("trim-silence")})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -271,7 +271,7 @@ func TestRecordingParamsAndApplicationCallbacks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertWire(t, "start recording", (*calls)[0].body, "PlayBeep=false&RecordingTrack=inbound")
+	assertWire(t, "start recording", (*calls)[0].body, "PlayBeep=false&RecordingTrack=inbound&Trim=trim-silence")
 	assertWire(t, "update call recording", (*calls)[1].body, "PauseBehavior=skip&Status=paused")
 	assertWire(t, "update conference recording", (*calls)[2].body, "PauseBehavior=skip&Status=paused")
 	assertWire(t, "application", (*calls)[3].body, "MessageStatusCallback=https%3A%2F%2Fexample.com%2Fdlr&PublicApplicationConnectEnabled=true&SmsFallbackMethod=GET&SmsFallbackUrl=https%3A%2F%2Fexample.com%2Fsms-fb&SmsMethod=POST&SmsStatusCallback=https%3A%2F%2Fexample.com%2Fsms-dlr&SmsUrl=https%3A%2F%2Fexample.com%2Fsms")

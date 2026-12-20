@@ -10877,7 +10877,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.8"
+    "version": "0.9.9"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -12275,6 +12275,11 @@
                       "outbound",
                       "both"
                     ],
+                    "type": "string"
+                  },
+                  "Trim": {
+                    "default": "do-not-trim",
+                    "description": "`trim-silence` trims leading and trailing silence from the finished recording (the REST default is `do-not-trim`, unlike the `<Record>` verb); any other value trims nothing, as live Twilio accepts every spelling (#737).",
                     "type": "string"
                   }
                 },

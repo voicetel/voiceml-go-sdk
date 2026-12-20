@@ -44,12 +44,16 @@ type RecordingList struct {
 }
 
 // StartRecordingParams is the body for POST /Calls/{sid}/Recordings.
-// RecordingTrack is "inbound", "outbound" or "both".
+// RecordingTrack is "inbound", "outbound" or "both". Trim takes
+// "trim-silence" to trim leading and trailing silence from the finished
+// recording; the REST default is "do-not-trim" (unlike the <Record> verb),
+// and any other value trims nothing.
 type StartRecordingParams struct {
 	RecordingMaxDuration          *int    `form:"RecordingMaxDuration"`
 	RecordingChannels             *string `form:"RecordingChannels"`
 	RecordingTrack                *string `form:"RecordingTrack"`
 	PlayBeep                      *bool   `form:"PlayBeep"`
+	Trim                          *string `form:"Trim"`
 	RecordingStatusCallback       *string `form:"RecordingStatusCallback"`
 	RecordingStatusCallbackMethod *string `form:"RecordingStatusCallbackMethod"`
 	RecordingStatusCallbackEvent  *string `form:"RecordingStatusCallbackEvent"`
@@ -61,6 +65,7 @@ func (p StartRecordingParams) form() url.Values {
 	setStringP(v, "RecordingChannels", p.RecordingChannels)
 	setStringP(v, "RecordingTrack", p.RecordingTrack)
 	setBoolP(v, "PlayBeep", p.PlayBeep)
+	setStringP(v, "Trim", p.Trim)
 	setStringP(v, "RecordingStatusCallback", p.RecordingStatusCallback)
 	setStringP(v, "RecordingStatusCallbackMethod", p.RecordingStatusCallbackMethod)
 	setStringP(v, "RecordingStatusCallbackEvent", p.RecordingStatusCallbackEvent)
