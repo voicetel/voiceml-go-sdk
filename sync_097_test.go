@@ -265,7 +265,7 @@ func TestNotificationFetchDetailAndNulls(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, got := range []*voiceml.NotificationFetch{n, cn} {
-		if got.Sid != "NO1" || got.RequestVariables == nil || *got.RequestVariables != "a=b" ||
+		if voiceml.StringValue(got.Sid) != "NO1" || got.RequestVariables == nil || *got.RequestVariables != "a=b" ||
 			got.ResponseBody == nil || *got.ResponseBody != "<x/>" || got.ResponseHeaders != nil {
 			t.Errorf("decoded %+v", got)
 		}
@@ -289,5 +289,44 @@ func TestApplicationPublicApplicationConnectEnabled(t *testing.T) {
 		if !reflect.DeepEqual(a.PublicApplicationConnectEnabled, tc.want) {
 			t.Errorf("%s: got %v", tc.raw, a.PublicApplicationConnectEnabled)
 		}
+	}
+}
+
+func TestNullableResponseFieldsDecodeNull(t *testing.T) {
+	var call voiceml.Call
+	if err := json.Unmarshal([]byte(`{"sid":null,"account_sid":"AC1","end_time":null}`), &call); err != nil {
+		t.Fatal(err)
+	}
+	if call.Sid != nil || call.EndTime != nil || call.AccountSid == nil || *call.AccountSid != "AC1" {
+		t.Errorf("decoded %+v", call)
+	}
+	var page voiceml.CallList
+	if err := json.Unmarshal([]byte(`{"next_page_uri":null,"calls":[]}`), &page); err != nil {
+		t.Fatal(err)
+	}
+	if page.NextPageURI != nil || page.HasNextPage() {
+		t.Errorf("null next_page_uri: %v %v", page.NextPageURI, page.HasNextPage())
+	}
+	if err := json.Unmarshal([]byte(`{"next_page_uri":""}`), &page); err != nil {
+		t.Fatal(err)
+	}
+	if page.HasNextPage() {
+		t.Error("empty next_page_uri reported a next page")
+	}
+}
+
+func TestValueHelpers(t *testing.T) {
+	if voiceml.StringValue(nil) != "" || voiceml.StringValue(voiceml.String("x")) != "x" {
+		t.Error("StringValue")
+	}
+	if voiceml.BoolValue(nil) || !voiceml.BoolValue(voiceml.Bool(true)) {
+		t.Error("BoolValue")
+	}
+	if voiceml.IntValue(nil) != 0 || voiceml.IntValue(voiceml.Int(7)) != 7 {
+		t.Error("IntValue")
+	}
+	d := voiceml.CallDirection("inbound")
+	if voiceml.Value[voiceml.CallDirection](nil) != "" || voiceml.Value(&d) != "inbound" {
+		t.Error("Value")
 	}
 }

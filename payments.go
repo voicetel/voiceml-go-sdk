@@ -11,12 +11,12 @@ import (
 // must have `pay_enabled = true` AND a `stripe_secret_key` set, or the call
 // fails 403.
 type CallPayment struct {
-	Sid         string `json:"sid"`
-	AccountSid  string `json:"account_sid"`
-	CallSid     string `json:"call_sid"`
-	DateCreated string `json:"date_created"`
-	DateUpdated string `json:"date_updated"`
-	URI         string `json:"uri"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	CallSid     *string `json:"call_sid"`
+	DateCreated *string `json:"date_created"`
+	DateUpdated *string `json:"date_updated"`
+	URI         *string `json:"uri"`
 }
 
 // PaymentBankAccountType narrows the BankAccountType field on a Pay session.

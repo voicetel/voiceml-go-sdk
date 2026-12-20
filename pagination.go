@@ -16,14 +16,14 @@ import (
 // Client.NextPage and the Iterate methods request verbatim on the host
 // that served the page. Page numbers are never synthesised.
 type Page struct {
-	Page            int    `json:"page"`
-	PageSize        int    `json:"page_size"`
-	Start           *int   `json:"start,omitempty"`
-	End             *int   `json:"end,omitempty"`
-	FirstPageURI    string `json:"first_page_uri,omitempty"`
-	NextPageURI     string `json:"next_page_uri,omitempty"`
-	PreviousPageURI string `json:"previous_page_uri,omitempty"`
-	URI             string `json:"uri,omitempty"`
+	Page            int     `json:"page"`
+	PageSize        int     `json:"page_size"`
+	Start           *int    `json:"start,omitempty"`
+	End             *int    `json:"end,omitempty"`
+	FirstPageURI    string  `json:"first_page_uri,omitempty"`
+	NextPageURI     *string `json:"next_page_uri,omitempty"`
+	PreviousPageURI *string `json:"previous_page_uri,omitempty"`
+	URI             string  `json:"uri,omitempty"`
 
 	origin pageOrigin
 }
@@ -58,7 +58,7 @@ type PageLinks interface {
 	nextPageLink() (link string, origin pageOrigin)
 }
 
-func (p Page) nextPageLink() (string, pageOrigin) { return p.NextPageURI, p.origin }
+func (p Page) nextPageLink() (string, pageOrigin) { return StringValue(p.NextPageURI), p.origin }
 
 func (m VoiceV1Meta) nextPageLink() (string, pageOrigin) {
 	if m.NextPageURL == nil {
@@ -68,7 +68,7 @@ func (m VoiceV1Meta) nextPageLink() (string, pageOrigin) {
 }
 
 // HasNextPage reports whether the page links to another page.
-func (p Page) HasNextPage() bool { return p.NextPageURI != "" }
+func (p Page) HasNextPage() bool { return p.NextPageURI != nil && *p.NextPageURI != "" }
 
 // HasNextPage reports whether the page links to another page.
 func (m VoiceV1Meta) HasNextPage() bool { return m.NextPageURL != nil && *m.NextPageURL != "" }

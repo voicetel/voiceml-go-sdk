@@ -30,8 +30,8 @@ func TestUsageCategoryOpenString(t *testing.T) {
 			if len(records.UsageRecords) != 1 {
 				t.Fatalf("len(UsageRecords) = %d, want 1", len(records.UsageRecords))
 			}
-			if got := records.UsageRecords[0].Category; got != category {
-				t.Errorf("UsageRecord.Category = %q, want %q", got, category)
+			if got := records.UsageRecords[0].Category; voiceml.StringValue(got) != category {
+				t.Errorf("UsageRecord.Category = %q, want %q", voiceml.StringValue(got), category)
 			}
 		})
 	}

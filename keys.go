@@ -12,7 +12,7 @@ type KeysService struct{ c *Client }
 // Key is an API signing key's public metadata. Secret material is returned
 // only by Create, as part of NewKey.
 type Key struct {
-	Sid          string  `json:"sid"`
+	Sid          *string `json:"sid"`
 	FriendlyName *string `json:"friendly_name"`
 	DateCreated  *string `json:"date_created"`
 	DateUpdated  *string `json:"date_updated"`
@@ -28,12 +28,12 @@ type KeyList struct {
 // it immediately. String and GoString redact Secret.
 type NewKey struct {
 	Key
-	Secret string `json:"secret"`
+	Secret *string `json:"secret"`
 }
 
 // String implements fmt.Stringer without exposing Secret.
 func (k NewKey) String() string {
-	return fmt.Sprintf("voiceml.NewKey{Sid: %q, Secret: %q}", k.Sid, redact(k.Secret))
+	return fmt.Sprintf("voiceml.NewKey{Sid: %q, Secret: %q}", StringValue(k.Sid), redact(StringValue(k.Secret)))
 }
 
 // GoString implements fmt.GoStringer without exposing Secret.

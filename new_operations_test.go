@@ -327,7 +327,7 @@ func TestDecodingToleratesNullsUnknownEnumsAndExtraFields(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if call.Status != "status-from-the-future" || call.AccountSid != "" || call.SubresourceURIs != nil {
+	if call.Status != "status-from-the-future" || voiceml.StringValue(call.AccountSid) != "" || call.SubresourceURIs != nil {
 		t.Fatalf("decoded %+v", call)
 	}
 }

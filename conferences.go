@@ -11,17 +11,17 @@ type ConferencesService struct{ c *Client }
 
 // Conference is a Twilio-compatible Conference resource.
 type Conference struct {
-	Sid                     string            `json:"sid"`
-	AccountSid              string            `json:"account_sid"`
-	FriendlyName            string            `json:"friendly_name"`
+	Sid                     *string           `json:"sid"`
+	AccountSid              *string           `json:"account_sid"`
+	FriendlyName            *string           `json:"friendly_name"`
 	Status                  ConferenceStatus  `json:"status"`
-	Region                  string            `json:"region,omitempty"`
-	APIVersion              string            `json:"api_version"`
-	URI                     string            `json:"uri"`
-	DateCreated             string            `json:"date_created,omitempty"`
-	DateUpdated             string            `json:"date_updated,omitempty"`
-	ReasonConferenceEnded   string            `json:"reason_conference_ended,omitempty"`
-	CallSidEndingConference string            `json:"call_sid_ending_conference,omitempty"`
+	Region                  *string           `json:"region,omitempty"`
+	APIVersion              *string           `json:"api_version"`
+	URI                     *string           `json:"uri"`
+	DateCreated             *string           `json:"date_created,omitempty"`
+	DateUpdated             *string           `json:"date_updated,omitempty"`
+	ReasonConferenceEnded   *string           `json:"reason_conference_ended,omitempty"`
+	CallSidEndingConference *string           `json:"call_sid_ending_conference,omitempty"`
 	SubresourceURIs         map[string]string `json:"subresource_uris,omitempty"`
 	MemberCount             *int              `json:"member_count,omitempty"`
 }
@@ -34,21 +34,21 @@ type ConferenceList struct {
 
 // Participant is a single leg in a conference.
 type Participant struct {
-	CallSid                string            `json:"call_sid"`
-	ConferenceSid          string            `json:"conference_sid"`
-	AccountSid             string            `json:"account_sid"`
-	Muted                  bool              `json:"muted"`
-	Hold                   bool              `json:"hold"`
-	Coaching               bool              `json:"coaching"`
-	CallSidToCoach         string            `json:"call_sid_to_coach,omitempty"`
-	QueueTime              string            `json:"queue_time"`
-	StartConferenceOnEnter bool              `json:"start_conference_on_enter"`
-	EndConferenceOnExit    bool              `json:"end_conference_on_exit"`
+	CallSid                *string           `json:"call_sid"`
+	ConferenceSid          *string           `json:"conference_sid"`
+	AccountSid             *string           `json:"account_sid"`
+	Muted                  *bool             `json:"muted"`
+	Hold                   *bool             `json:"hold"`
+	Coaching               *bool             `json:"coaching"`
+	CallSidToCoach         *string           `json:"call_sid_to_coach,omitempty"`
+	QueueTime              *string           `json:"queue_time"`
+	StartConferenceOnEnter *bool             `json:"start_conference_on_enter"`
+	EndConferenceOnExit    *bool             `json:"end_conference_on_exit"`
 	Status                 ParticipantStatus `json:"status"`
-	Label                  string            `json:"label,omitempty"`
-	URI                    string            `json:"uri"`
-	DateCreated            string            `json:"date_created,omitempty"`
-	DateUpdated            string            `json:"date_updated,omitempty"`
+	Label                  *string           `json:"label,omitempty"`
+	URI                    *string           `json:"uri"`
+	DateCreated            *string           `json:"date_created,omitempty"`
+	DateUpdated            *string           `json:"date_updated,omitempty"`
 }
 
 // ParticipantList is the paginated /Conferences/{sid}/Participants list response.

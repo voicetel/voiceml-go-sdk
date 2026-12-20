@@ -235,8 +235,8 @@ func TestCallsCreate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Calls.Create: %v", err)
 	}
-	if !strings.HasPrefix(call.Sid, "CA") {
-		t.Fatalf("expected CA-prefixed sid, got %q", call.Sid)
+	if !strings.HasPrefix(voiceml.StringValue(call.Sid), "CA") {
+		t.Fatalf("expected CA-prefixed sid, got %q", voiceml.StringValue(call.Sid))
 	}
 
 	if len(rec.requests) != 1 {
@@ -474,8 +474,8 @@ func TestRetry503Then200(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Calls.Get: %v", err)
 	}
-	if call.Sid != sid {
-		t.Fatalf("sid: want %q, got %q", sid, call.Sid)
+	if voiceml.StringValue(call.Sid) != sid {
+		t.Fatalf("sid: want %q, got %q", sid, voiceml.StringValue(call.Sid))
 	}
 	if len(rec.requests) != 2 {
 		t.Fatalf("expected 2 attempts (1 retry), got %d", len(rec.requests))
@@ -539,8 +539,8 @@ func TestQueuesCreate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Queues.Create: %v", err)
 	}
-	if q.Sid != quSid {
-		t.Fatalf("sid: want %q, got %q", quSid, q.Sid)
+	if voiceml.StringValue(q.Sid) != quSid {
+		t.Fatalf("sid: want %q, got %q", quSid, voiceml.StringValue(q.Sid))
 	}
 	assertWire(t, "body", string(rec.requests[0].Body), "FriendlyName=support&MaxSize=200")
 }
@@ -676,11 +676,11 @@ func TestIncomingPhoneNumbersList(t *testing.T) {
 		t.Fatalf("len: want 1, got %d", len(list.IncomingPhoneNumbers))
 	}
 	pn := list.IncomingPhoneNumbers[0]
-	if !strings.HasPrefix(pn.Sid, "PN") {
-		t.Fatalf("expected PN-prefixed sid, got %q", pn.Sid)
+	if !strings.HasPrefix(voiceml.StringValue(pn.Sid), "PN") {
+		t.Fatalf("expected PN-prefixed sid, got %q", voiceml.StringValue(pn.Sid))
 	}
-	if pn.PhoneNumber != "+14155550100" {
-		t.Fatalf("phone_number: want +14155550100, got %q", pn.PhoneNumber)
+	if voiceml.StringValue(pn.PhoneNumber) != "+14155550100" {
+		t.Fatalf("phone_number: want +14155550100, got %q", voiceml.StringValue(pn.PhoneNumber))
 	}
 	if !pn.Capabilities.Voice {
 		t.Fatal("capabilities.voice: want true")
@@ -734,8 +734,8 @@ func TestIncomingPhoneNumbersCreate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
-	if pn.Sid != pnSid {
-		t.Fatalf("sid: want %q, got %q", pnSid, pn.Sid)
+	if voiceml.StringValue(pn.Sid) != pnSid {
+		t.Fatalf("sid: want %q, got %q", pnSid, voiceml.StringValue(pn.Sid))
 	}
 	if pn.VoiceURL == nil || *pn.VoiceURL != "https://example.com/twiml" {
 		t.Fatalf("voice_url didn't round-trip: %+v", pn.VoiceURL)
@@ -776,8 +776,8 @@ func TestIncomingPhoneNumbersGet(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Get: %v", err)
 	}
-	if pn.Sid != pnSid {
-		t.Fatalf("sid: want %q, got %q", pnSid, pn.Sid)
+	if voiceml.StringValue(pn.Sid) != pnSid {
+		t.Fatalf("sid: want %q, got %q", pnSid, voiceml.StringValue(pn.Sid))
 	}
 	wantPath := fmt.Sprintf("/2010-04-01/Accounts/%s/IncomingPhoneNumbers/%s.json",
 		testAccountSid, pnSid)
@@ -892,8 +892,8 @@ func TestRecordingMediaURLRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Recordings.Get: %v", err)
 	}
-	if rec.MediaURL != mediaURL {
-		t.Fatalf("MediaURL: want %q, got %q", mediaURL, rec.MediaURL)
+	if voiceml.StringValue(rec.MediaURL) != mediaURL {
+		t.Fatalf("MediaURL: want %q, got %q", mediaURL, voiceml.StringValue(rec.MediaURL))
 	}
 }
 
@@ -958,14 +958,14 @@ func TestParticipantCoachingFields(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetParticipant: %v", err)
 	}
-	if !p.Coaching {
+	if !voiceml.BoolValue(p.Coaching) {
 		t.Fatal("Coaching: want true")
 	}
-	if p.CallSidToCoach != coachSid {
-		t.Fatalf("CallSidToCoach: want %q, got %q", coachSid, p.CallSidToCoach)
+	if voiceml.StringValue(p.CallSidToCoach) != coachSid {
+		t.Fatalf("CallSidToCoach: want %q, got %q", coachSid, voiceml.StringValue(p.CallSidToCoach))
 	}
-	if p.QueueTime != "12" {
-		t.Fatalf("QueueTime: want %q, got %q", "12", p.QueueTime)
+	if voiceml.StringValue(p.QueueTime) != "12" {
+		t.Fatalf("QueueTime: want %q, got %q", "12", voiceml.StringValue(p.QueueTime))
 	}
 	if len(rec.requests) != 1 {
 		t.Fatalf("requests: want 1, got %d", len(rec.requests))
@@ -1204,8 +1204,8 @@ func TestMessagesCreate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Messages.Create: %v", err)
 	}
-	if msg.Sid != sid {
-		t.Fatalf("sid: want %q, got %q", sid, msg.Sid)
+	if voiceml.StringValue(msg.Sid) != sid {
+		t.Fatalf("sid: want %q, got %q", sid, voiceml.StringValue(msg.Sid))
 	}
 
 	req := rec.requests[0]
@@ -1297,8 +1297,8 @@ func TestCallsStartPayment(t *testing.T) {
 	if err != nil {
 		t.Fatalf("StartPayment: %v", err)
 	}
-	if pay.Sid != paySid {
-		t.Fatalf("sid: want %q, got %q", paySid, pay.Sid)
+	if voiceml.StringValue(pay.Sid) != paySid {
+		t.Fatalf("sid: want %q, got %q", paySid, voiceml.StringValue(pay.Sid))
 	}
 
 	req := rec.requests[0]

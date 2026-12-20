@@ -25,18 +25,18 @@ type IncomingPhoneNumberCapabilities struct {
 // `*string` so callers can distinguish "server emitted empty string" from
 // "field absent in this response".
 type IncomingPhoneNumber struct {
-	Sid          string `json:"sid"`
-	AccountSid   string `json:"account_sid"`
-	PhoneNumber  string `json:"phone_number"`
-	FriendlyName string `json:"friendly_name,omitempty"`
-	APIVersion   string `json:"api_version"`
-	URI          string `json:"uri"`
+	Sid          *string `json:"sid"`
+	AccountSid   *string `json:"account_sid"`
+	PhoneNumber  *string `json:"phone_number"`
+	FriendlyName *string `json:"friendly_name,omitempty"`
+	APIVersion   *string `json:"api_version"`
+	URI          *string `json:"uri"`
 
 	Origin *string `json:"origin,omitempty"`
 	Beta   *bool   `json:"beta,omitempty"`
 	Type   *string `json:"type,omitempty"`
 
-	Capabilities IncomingPhoneNumberCapabilities `json:"capabilities"`
+	Capabilities *IncomingPhoneNumberCapabilities `json:"capabilities"`
 
 	VoiceURL            *string `json:"voice_url,omitempty"`
 	VoiceMethod         *string `json:"voice_method,omitempty"`
@@ -66,8 +66,8 @@ type IncomingPhoneNumber struct {
 
 	Status          *string           `json:"status,omitempty"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
-	DateCreated     string            `json:"date_created,omitempty"`
-	DateUpdated     string            `json:"date_updated,omitempty"`
+	DateCreated     *string           `json:"date_created,omitempty"`
+	DateUpdated     *string           `json:"date_updated,omitempty"`
 }
 
 // IncomingPhoneNumbersList is the paginated /IncomingPhoneNumbers list response.

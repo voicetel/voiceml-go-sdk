@@ -14,10 +14,10 @@ import (
 // Bind a CredentialList and/or IpAccessControlList via the mapping
 // sub-resources to authenticate inbound SIP traffic.
 type SIPDomain struct {
-	Sid                       string            `json:"sid"`
-	AccountSid                string            `json:"account_sid"`
-	DomainName                string            `json:"domain_name"`
-	APIVersion                string            `json:"api_version"`
+	Sid                       *string           `json:"sid"`
+	AccountSid                *string           `json:"account_sid"`
+	DomainName                *string           `json:"domain_name"`
+	APIVersion                *string           `json:"api_version"`
 	FriendlyName              *string           `json:"friendly_name"`
 	AuthType                  *string           `json:"auth_type"`
 	VoiceURL                  *string           `json:"voice_url"`
@@ -33,9 +33,9 @@ type SIPDomain struct {
 	EmergencyCallerSid        *string           `json:"emergency_caller_sid"`
 	TransferCallerID          *string           `json:"transfer_caller_id"`
 	TransferMode              *string           `json:"transfer_mode"`
-	DateCreated               string            `json:"date_created"`
-	DateUpdated               string            `json:"date_updated"`
-	URI                       string            `json:"uri"`
+	DateCreated               *string           `json:"date_created"`
+	DateUpdated               *string           `json:"date_updated"`
+	URI                       *string           `json:"uri"`
 	SubresourceURIs           map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -47,12 +47,12 @@ type SIPDomainList struct {
 
 // SIPCredentialList is a named bag of SIP-digest credentials — "CL…".
 type SIPCredentialList struct {
-	Sid             string            `json:"sid"`
-	AccountSid      string            `json:"account_sid"`
+	Sid             *string           `json:"sid"`
+	AccountSid      *string           `json:"account_sid"`
 	FriendlyName    *string           `json:"friendly_name"`
-	DateCreated     string            `json:"date_created"`
-	DateUpdated     string            `json:"date_updated"`
-	URI             string            `json:"uri"`
+	DateCreated     *string           `json:"date_created"`
+	DateUpdated     *string           `json:"date_updated"`
+	URI             *string           `json:"uri"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -66,13 +66,13 @@ type SIPCredentialListList struct {
 // Password is never round-tripped on response; use Update with a new password to
 // rotate.
 type SIPCredential struct {
-	Sid               string `json:"sid"`
-	AccountSid        string `json:"account_sid"`
-	CredentialListSid string `json:"credential_list_sid"`
-	Username          string `json:"username"`
-	DateCreated       string `json:"date_created"`
-	DateUpdated       string `json:"date_updated"`
-	URI               string `json:"uri"`
+	Sid               *string `json:"sid"`
+	AccountSid        *string `json:"account_sid"`
+	CredentialListSid *string `json:"credential_list_sid"`
+	Username          *string `json:"username"`
+	DateCreated       *string `json:"date_created"`
+	DateUpdated       *string `json:"date_updated"`
+	URI               *string `json:"uri"`
 }
 
 // SIPCredentialPage is the paginated /Credentials response (named
@@ -85,12 +85,12 @@ type SIPCredentialPage struct {
 
 // SIPIpAccessControlList is a named bag of CIDR-bound IPs — "AL…".
 type SIPIpAccessControlList struct {
-	Sid             string            `json:"sid"`
-	AccountSid      string            `json:"account_sid"`
+	Sid             *string           `json:"sid"`
+	AccountSid      *string           `json:"account_sid"`
 	FriendlyName    *string           `json:"friendly_name"`
-	DateCreated     string            `json:"date_created"`
-	DateUpdated     string            `json:"date_updated"`
-	URI             string            `json:"uri"`
+	DateCreated     *string           `json:"date_created"`
+	DateUpdated     *string           `json:"date_updated"`
+	URI             *string           `json:"uri"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -103,15 +103,15 @@ type SIPIpAccessControlListList struct {
 
 // SIPIpAddress is a single CIDR-bound entry — "IP…".
 type SIPIpAddress struct {
-	Sid                    string `json:"sid"`
-	AccountSid             string `json:"account_sid"`
-	IpAccessControlListSid string `json:"ip_access_control_list_sid"`
-	FriendlyName           string `json:"friendly_name"`
-	IpAddress              string `json:"ip_address"`
-	CidrPrefixLength       int    `json:"cidr_prefix_length"`
-	DateCreated            string `json:"date_created"`
-	DateUpdated            string `json:"date_updated"`
-	URI                    string `json:"uri"`
+	Sid                    *string `json:"sid"`
+	AccountSid             *string `json:"account_sid"`
+	IpAccessControlListSid *string `json:"ip_access_control_list_sid"`
+	FriendlyName           *string `json:"friendly_name"`
+	IpAddress              *string `json:"ip_address"`
+	CidrPrefixLength       int     `json:"cidr_prefix_length"`
+	DateCreated            *string `json:"date_created"`
+	DateUpdated            *string `json:"date_updated"`
+	URI                    *string `json:"uri"`
 }
 
 // SIPIpAddressList is the paginated /IpAddresses response.
@@ -126,13 +126,13 @@ type SIPIpAddressList struct {
 // "AL…" for IP-ACL mappings); DomainSid records which domain the binding is
 // attached to.
 type SIPDomainMapping struct {
-	Sid          string  `json:"sid"`
-	AccountSid   string  `json:"account_sid"`
+	Sid          *string `json:"sid"`
+	AccountSid   *string `json:"account_sid"`
 	FriendlyName *string `json:"friendly_name"`
 	DomainSid    *string `json:"domain_sid"`
-	DateCreated  string  `json:"date_created"`
-	DateUpdated  string  `json:"date_updated"`
-	URI          string  `json:"uri"`
+	DateCreated  *string `json:"date_created"`
+	DateUpdated  *string `json:"date_updated"`
+	URI          *string `json:"uri"`
 }
 
 // SIPCredentialListMappingList is the paginated mapping-list response for
@@ -155,11 +155,11 @@ type SIPIpAccessControlListMappingList struct {
 // Unlike the historical mapping resources, this shape has no domain_sid or
 // uri property.
 type SIPAuthDomainMapping struct {
-	Sid          string  `json:"sid"`
-	AccountSid   string  `json:"account_sid"`
+	Sid          *string `json:"sid"`
+	AccountSid   *string `json:"account_sid"`
 	FriendlyName *string `json:"friendly_name"`
-	DateCreated  string  `json:"date_created"`
-	DateUpdated  string  `json:"date_updated"`
+	DateCreated  *string `json:"date_created"`
+	DateUpdated  *string `json:"date_updated"`
 }
 
 // SIPAuthDomainMappingList is the contents-keyed page returned by every
@@ -982,20 +982,20 @@ type SIPRegistrationsService struct{ c *Client }
 
 // SIPRegistrationContact is one registered contact binding of an AOR.
 type SIPRegistrationContact struct {
-	Contact    string `json:"contact"`
-	Received   string `json:"received,omitempty"`
-	Socket     string `json:"socket,omitempty"`
-	UserAgent  string `json:"user_agent,omitempty"`
-	ExpiresAt  string `json:"expires_at,omitempty"`
-	Registered bool   `json:"registered"`
+	Contact    string  `json:"contact"`
+	Received   *string `json:"received,omitempty"`
+	Socket     *string `json:"socket,omitempty"`
+	UserAgent  *string `json:"user_agent,omitempty"`
+	ExpiresAt  *string `json:"expires_at,omitempty"`
+	Registered bool    `json:"registered"`
 }
 
 // SIPRegistrationActiveCall is the call an AOR is currently on.
 type SIPRegistrationActiveCall struct {
-	CallSid   string `json:"call_sid"`
-	Direction string `json:"direction,omitempty"`
-	Remote    string `json:"remote,omitempty"`
-	Since     string `json:"since,omitempty"`
+	CallSid   string  `json:"call_sid"`
+	Direction *string `json:"direction,omitempty"`
+	Remote    *string `json:"remote,omitempty"`
+	Since     *string `json:"since,omitempty"`
 }
 
 // SIPRegistration is one address-of-record registered against a SIP
@@ -1007,9 +1007,9 @@ type SIPRegistration struct {
 	Domain         string                     `json:"domain"`
 	DomainSid      string                     `json:"domain_sid"`
 	Status         string                     `json:"status"`
-	CallerID       string                     `json:"caller_id,omitempty"`
-	UserAgent      string                     `json:"user_agent,omitempty"`
-	LastRegistered string                     `json:"last_registered,omitempty"`
+	CallerID       *string                    `json:"caller_id,omitempty"`
+	UserAgent      *string                    `json:"user_agent,omitempty"`
+	LastRegistered *string                    `json:"last_registered,omitempty"`
 	Contacts       []SIPRegistrationContact   `json:"contacts"`
 	ActiveCall     *SIPRegistrationActiveCall `json:"active_call,omitempty"`
 }

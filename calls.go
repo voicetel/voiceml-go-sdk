@@ -14,33 +14,33 @@ type CallsService struct{ c *Client }
 
 // Call is a Twilio-compatible Call resource.
 type Call struct {
-	Sid             string            `json:"sid"`
-	AccountSid      string            `json:"account_sid"`
-	APIVersion      string            `json:"api_version"`
-	To              string            `json:"to,omitempty"`
-	ToFormatted     string            `json:"to_formatted,omitempty"`
-	From            string            `json:"from,omitempty"`
-	FromFormatted   string            `json:"from_formatted,omitempty"`
-	ParentCallSid   string            `json:"parent_call_sid,omitempty"`
-	CallerName      string            `json:"caller_name,omitempty"`
-	StirVerstat     string            `json:"stir_verstat,omitempty"`
-	ForwardedFrom   string            `json:"forwarded_from,omitempty"`
+	Sid             *string           `json:"sid"`
+	AccountSid      *string           `json:"account_sid"`
+	APIVersion      *string           `json:"api_version"`
+	To              *string           `json:"to,omitempty"`
+	ToFormatted     *string           `json:"to_formatted,omitempty"`
+	From            *string           `json:"from,omitempty"`
+	FromFormatted   *string           `json:"from_formatted,omitempty"`
+	ParentCallSid   *string           `json:"parent_call_sid,omitempty"`
+	CallerName      *string           `json:"caller_name,omitempty"`
+	StirVerstat     *string           `json:"stir_verstat,omitempty"`
+	ForwardedFrom   *string           `json:"forwarded_from,omitempty"`
 	Status          CallStatus        `json:"status"`
-	Direction       CallDirection     `json:"direction"`
-	AnsweredBy      AnsweredBy        `json:"answered_by,omitempty"`
-	StartTime       string            `json:"start_time,omitempty"`
-	EndTime         string            `json:"end_time,omitempty"`
-	Duration        string            `json:"duration,omitempty"`
-	Price           string            `json:"price,omitempty"`
-	PriceUnit       string            `json:"price_unit,omitempty"`
-	PhoneNumberSid  string            `json:"phone_number_sid,omitempty"`
-	Annotation      string            `json:"annotation,omitempty"`
-	GroupSid        string            `json:"group_sid,omitempty"`
-	QueueTime       string            `json:"queue_time,omitempty"`
-	TrunkSid        string            `json:"trunk_sid,omitempty"`
-	DateCreated     string            `json:"date_created"`
-	DateUpdated     string            `json:"date_updated"`
-	URI             string            `json:"uri"`
+	Direction       *CallDirection    `json:"direction"`
+	AnsweredBy      *AnsweredBy       `json:"answered_by,omitempty"`
+	StartTime       *string           `json:"start_time,omitempty"`
+	EndTime         *string           `json:"end_time,omitempty"`
+	Duration        *string           `json:"duration,omitempty"`
+	Price           *string           `json:"price,omitempty"`
+	PriceUnit       *string           `json:"price_unit,omitempty"`
+	PhoneNumberSid  *string           `json:"phone_number_sid,omitempty"`
+	Annotation      *string           `json:"annotation,omitempty"`
+	GroupSid        *string           `json:"group_sid,omitempty"`
+	QueueTime       *string           `json:"queue_time,omitempty"`
+	TrunkSid        *string           `json:"trunk_sid,omitempty"`
+	DateCreated     *string           `json:"date_created"`
+	DateUpdated     *string           `json:"date_updated"`
+	URI             *string           `json:"uri"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -368,13 +368,13 @@ func (s *CallsService) DeleteRecording(ctx context.Context, callSid, recordingSi
 // Stream is a media-stream session on a call (REST equivalent of
 // <Start><Stream>). Status is "in-progress" or "stopped".
 type Stream struct {
-	Sid         string `json:"sid"`
-	AccountSid  string `json:"account_sid"`
-	CallSid     string `json:"call_sid"`
-	Name        string `json:"name,omitempty"`
-	Status      string `json:"status"`
-	URI         string `json:"uri"`
-	DateUpdated string `json:"date_updated,omitempty"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	CallSid     *string `json:"call_sid"`
+	Name        *string `json:"name,omitempty"`
+	Status      string  `json:"status"`
+	URI         *string `json:"uri"`
+	DateUpdated *string `json:"date_updated,omitempty"`
 }
 
 // StartStreamParams is the body for POST /Calls/{sid}/Streams. URL is the
@@ -448,13 +448,13 @@ func (s *CallsService) StopStream(ctx context.Context, callSid, streamSid string
 // SiprecSession is a SIPREC recording session on a call (REST equivalent
 // of <Start><Siprec>). Status is "in-progress" or "stopped".
 type SiprecSession struct {
-	Sid         string `json:"sid"`
-	AccountSid  string `json:"account_sid"`
-	CallSid     string `json:"call_sid"`
-	Name        string `json:"name,omitempty"`
-	Status      string `json:"status"`
-	URI         string `json:"uri"`
-	DateUpdated string `json:"date_updated,omitempty"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	CallSid     *string `json:"call_sid"`
+	Name        *string `json:"name,omitempty"`
+	Status      string  `json:"status"`
+	URI         *string `json:"uri"`
+	DateUpdated *string `json:"date_updated,omitempty"`
 }
 
 // StartSiprecParams is the body for POST /Calls/{sid}/Siprec.
@@ -532,13 +532,13 @@ func (s *CallsService) StopSiprec(ctx context.Context, callSid, siprecSid string
 // CallTranscription is a live per-call transcription session. Transcript
 // events stream via StatusCallback rather than this resource.
 type CallTranscription struct {
-	Sid         string `json:"sid"`
-	AccountSid  string `json:"account_sid"`
-	CallSid     string `json:"call_sid"`
-	Name        string `json:"name,omitempty"`
-	Status      string `json:"status"`
-	URI         string `json:"uri"`
-	DateUpdated string `json:"date_updated,omitempty"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	CallSid     *string `json:"call_sid"`
+	Name        *string `json:"name,omitempty"`
+	Status      string  `json:"status"`
+	URI         *string `json:"uri"`
+	DateUpdated *string `json:"date_updated,omitempty"`
 }
 
 // StartTranscriptionParams is the body for POST /Calls/{sid}/Transcriptions.
@@ -637,20 +637,20 @@ func (s *CallsService) StopTranscription(ctx context.Context, callSid, transcrip
 // MessageText, RequestMethod and RequestURL are empty for a notification a
 // verb raised with no request of its own.
 type Notification struct {
-	Sid           string `json:"sid"`
-	AccountSid    string `json:"account_sid"`
-	CallSid       string `json:"call_sid"`
-	APIVersion    string `json:"api_version"`
-	ErrorCode     string `json:"error_code"`
-	Log           string `json:"log"`
-	MessageDate   string `json:"message_date"`
-	MessageText   string `json:"message_text"`
-	MoreInfo      string `json:"more_info"`
-	RequestMethod string `json:"request_method"`
-	RequestURL    string `json:"request_url"`
-	URI           string `json:"uri"`
-	DateCreated   string `json:"date_created"`
-	DateUpdated   string `json:"date_updated"`
+	Sid           *string `json:"sid"`
+	AccountSid    *string `json:"account_sid"`
+	CallSid       *string `json:"call_sid"`
+	APIVersion    *string `json:"api_version"`
+	ErrorCode     *string `json:"error_code"`
+	Log           *string `json:"log"`
+	MessageDate   *string `json:"message_date"`
+	MessageText   *string `json:"message_text"`
+	MoreInfo      *string `json:"more_info"`
+	RequestMethod *string `json:"request_method"`
+	RequestURL    *string `json:"request_url"`
+	URI           *string `json:"uri"`
+	DateCreated   *string `json:"date_created"`
+	DateUpdated   *string `json:"date_updated"`
 }
 
 // NotificationFetch is a Notification as a single fetch returns it: the
@@ -694,8 +694,8 @@ type CallEventResponse struct {
 // CallEvent is one REST request/response recorded against a call (the
 // create and each update).
 type CallEvent struct {
-	Request  CallEventRequest  `json:"request"`
-	Response CallEventResponse `json:"response"`
+	Request  *CallEventRequest  `json:"request"`
+	Response *CallEventResponse `json:"response"`
 }
 
 // CallEventList is the paginated /Calls/{sid}/Events response.
@@ -806,11 +806,11 @@ func (s *CallsService) SendUserDefinedMessage(ctx context.Context, callSid strin
 // UserDefinedMessageSubscription describes a webhook subscribed to
 // user-defined messages sent by a Voice SDK client during a call.
 type UserDefinedMessageSubscription struct {
-	Sid         string `json:"sid"`
-	AccountSid  string `json:"account_sid"`
-	CallSid     string `json:"call_sid"`
-	DateCreated string `json:"date_created"`
-	URI         string `json:"uri"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	CallSid     *string `json:"call_sid"`
+	DateCreated *string `json:"date_created"`
+	URI         *string `json:"uri"`
 }
 
 // CreateUserDefinedMessageSubscriptionParams is the subscription request body.

@@ -14,26 +14,26 @@ type ApplicationsService struct{ c *Client }
 // SmsStatusCallback is its legacy alias. The Sms* URL fields are the inbound
 // SMS webhook configuration.
 type Application struct {
-	Sid                   string `json:"sid"`
-	AccountSid            string `json:"account_sid"`
-	FriendlyName          string `json:"friendly_name"`
-	APIVersion            string `json:"api_version"`
-	VoiceURL              string `json:"voice_url"`
-	VoiceMethod           string `json:"voice_method,omitempty"`
-	VoiceFallbackURL      string `json:"voice_fallback_url,omitempty"`
-	VoiceFallbackMethod   string `json:"voice_fallback_method,omitempty"`
-	VoiceCallerIDLookup   bool   `json:"voice_caller_id_lookup"`
-	StatusCallback        string `json:"status_callback,omitempty"`
-	StatusCallbackMethod  string `json:"status_callback_method,omitempty"`
-	MessageStatusCallback string `json:"message_status_callback,omitempty"`
-	SmsStatusCallback     string `json:"sms_status_callback,omitempty"`
-	SMSURL                string `json:"sms_url,omitempty"`
-	SMSMethod             string `json:"sms_method,omitempty"`
-	SMSFallbackURL        string `json:"sms_fallback_url,omitempty"`
-	SMSFallbackMethod     string `json:"sms_fallback_method,omitempty"`
-	DateCreated           string `json:"date_created"`
-	DateUpdated           string `json:"date_updated"`
-	URI                   string `json:"uri"`
+	Sid                   *string `json:"sid"`
+	AccountSid            *string `json:"account_sid"`
+	FriendlyName          *string `json:"friendly_name"`
+	APIVersion            *string `json:"api_version"`
+	VoiceURL              *string `json:"voice_url"`
+	VoiceMethod           *string `json:"voice_method,omitempty"`
+	VoiceFallbackURL      *string `json:"voice_fallback_url,omitempty"`
+	VoiceFallbackMethod   *string `json:"voice_fallback_method,omitempty"`
+	VoiceCallerIDLookup   *bool   `json:"voice_caller_id_lookup"`
+	StatusCallback        *string `json:"status_callback,omitempty"`
+	StatusCallbackMethod  *string `json:"status_callback_method,omitempty"`
+	MessageStatusCallback *string `json:"message_status_callback,omitempty"`
+	SmsStatusCallback     *string `json:"sms_status_callback,omitempty"`
+	SMSURL                *string `json:"sms_url,omitempty"`
+	SMSMethod             *string `json:"sms_method,omitempty"`
+	SMSFallbackURL        *string `json:"sms_fallback_url,omitempty"`
+	SMSFallbackMethod     *string `json:"sms_fallback_method,omitempty"`
+	DateCreated           *string `json:"date_created"`
+	DateUpdated           *string `json:"date_updated"`
+	URI                   *string `json:"uri"`
 	// PublicApplicationConnectEnabled is the Twilio Connect marketplace
 	// flag; nil when the server sends null.
 	PublicApplicationConnectEnabled *bool `json:"public_application_connect_enabled"`

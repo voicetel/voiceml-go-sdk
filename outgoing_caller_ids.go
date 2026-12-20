@@ -11,13 +11,13 @@ type OutgoingCallerIDsService struct{ c *Client }
 
 // OutgoingCallerID is a verified caller ID (PN...).
 type OutgoingCallerID struct {
-	Sid          string `json:"sid"`
-	AccountSid   string `json:"account_sid"`
-	FriendlyName string `json:"friendly_name"`
-	PhoneNumber  string `json:"phone_number"`
-	DateCreated  string `json:"date_created"`
-	DateUpdated  string `json:"date_updated"`
-	URI          string `json:"uri"`
+	Sid          *string `json:"sid"`
+	AccountSid   *string `json:"account_sid"`
+	FriendlyName *string `json:"friendly_name"`
+	PhoneNumber  *string `json:"phone_number"`
+	DateCreated  *string `json:"date_created"`
+	DateUpdated  *string `json:"date_updated"`
+	URI          *string `json:"uri"`
 }
 
 // OutgoingCallerIDList is the paginated /OutgoingCallerIds response.
@@ -29,11 +29,11 @@ type OutgoingCallerIDList struct {
 // ValidationRequest is returned by Create: the server places a verification
 // call to PhoneNumber, and the person answering enters ValidationCode.
 type ValidationRequest struct {
-	AccountSid     string `json:"account_sid"`
-	PhoneNumber    string `json:"phone_number"`
-	FriendlyName   string `json:"friendly_name"`
-	ValidationCode string `json:"validation_code"`
-	CallSid        string `json:"call_sid"`
+	AccountSid     *string `json:"account_sid"`
+	PhoneNumber    *string `json:"phone_number"`
+	FriendlyName   *string `json:"friendly_name"`
+	ValidationCode *string `json:"validation_code"`
+	CallSid        *string `json:"call_sid"`
 }
 
 // ListOutgoingCallerIDsParams are the filter / pagination query params for

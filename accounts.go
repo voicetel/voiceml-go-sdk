@@ -21,14 +21,14 @@ const (
 
 // Account is the authenticated account. Type is "Trial" or "Full".
 type Account struct {
-	Sid             string            `json:"sid"`
-	FriendlyName    string            `json:"friendly_name"`
+	Sid             *string           `json:"sid"`
+	FriendlyName    *string           `json:"friendly_name"`
 	Status          AccountStatus     `json:"status"`
 	Type            string            `json:"type"`
-	OwnerAccountSid string            `json:"owner_account_sid"`
-	DateCreated     string            `json:"date_created"`
-	DateUpdated     string            `json:"date_updated"`
-	URI             string            `json:"uri"`
+	OwnerAccountSid *string           `json:"owner_account_sid"`
+	DateCreated     *string           `json:"date_created"`
+	DateUpdated     *string           `json:"date_updated"`
+	URI             *string           `json:"uri"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -211,9 +211,9 @@ type BalanceService struct{ c *Client }
 
 // Balance is the account balance. VoiceML reports a static zero.
 type Balance struct {
-	AccountSid string `json:"account_sid"`
-	Balance    string `json:"balance"`
-	Currency   string `json:"currency"`
+	AccountSid *string `json:"account_sid"`
+	Balance    *string `json:"balance"`
+	Currency   *string `json:"currency"`
 }
 
 // Fetch returns the account balance. GET /Accounts/{AccountSid}/Balance.json.

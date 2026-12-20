@@ -83,7 +83,7 @@ func TestRoutesV2PhoneNumberFetch(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Fetch: %v", err)
 	}
-	if pn.Sid != rv2PnSid || pn.PhoneNumber != rv2PnNumber {
+	if voiceml.StringValue(pn.Sid) != rv2PnSid || voiceml.StringValue(pn.PhoneNumber) != rv2PnNumber {
 		t.Fatalf("payload: %+v", pn)
 	}
 	if pn.VoiceRegion == nil || *pn.VoiceRegion != "us1" {

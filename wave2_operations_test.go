@@ -107,7 +107,7 @@ func TestCreateFeedbackDecodes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if fb.Outcome != "confirmed" || fb.MessageSid != "SM0123456789abcdef0123456789abcdef" {
+	if fb.Outcome != "confirmed" || voiceml.StringValue(fb.MessageSid) != "SM0123456789abcdef0123456789abcdef" {
 		t.Fatalf("feedback: %+v", fb)
 	}
 	assertWire(t, "feedback body", string(rec.requests[0].Body), "Outcome=confirmed")

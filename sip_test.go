@@ -105,7 +105,7 @@ func TestSIPDomains(t *testing.T) {
 	ctx := context.Background()
 
 	out, err := c.SIP.Domains.List(ctx, voiceml.ListSIPParams{})
-	if err != nil || len(out.Domains) != 1 || out.Domains[0].DomainName != "ingress.example.com" {
+	if err != nil || len(out.Domains) != 1 || voiceml.StringValue(out.Domains[0].DomainName) != "ingress.example.com" {
 		t.Fatalf("List: %v / %+v", err, out)
 	}
 
@@ -116,7 +116,7 @@ func TestSIPDomains(t *testing.T) {
 		VoiceMethod:  voiceml.String("POST"),
 		Secure:       voiceml.Bool(true),
 	})
-	if err != nil || d.Sid != sipDomainSid {
+	if err != nil || voiceml.StringValue(d.Sid) != sipDomainSid {
 		t.Fatalf("Create: %v %+v", err, d)
 	}
 	body, _ := url.ParseQuery(string(rec.requests[1].Body))

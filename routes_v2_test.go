@@ -37,7 +37,7 @@ func TestRoutesV2SipDomainsFetch(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Fetch: %v", err)
 	}
-	if rv.Sid != rv2Sid || rv.SipDomain != rv2DomainName {
+	if voiceml.StringValue(rv.Sid) != rv2Sid || voiceml.StringValue(rv.SipDomain) != rv2DomainName {
 		t.Fatalf("unexpected payload: %+v", rv)
 	}
 	if rv.VoiceRegion == nil || *rv.VoiceRegion != "us1" {

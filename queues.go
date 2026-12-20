@@ -11,15 +11,15 @@ type QueuesService struct{ c *Client }
 // Queue is a Twilio-compatible Queue resource. MaxSize is the maximum
 // number of calls that can be in the queue (default 1000, maximum 5000).
 type Queue struct {
-	Sid             string `json:"sid"`
-	AccountSid      string `json:"account_sid"`
-	FriendlyName    string `json:"friendly_name"`
-	CurrentSize     int    `json:"current_size"`
-	MaxSize         int    `json:"max_size"`
-	AverageWaitTime int    `json:"average_wait_time"`
-	DateCreated     string `json:"date_created"`
-	DateUpdated     string `json:"date_updated"`
-	URI             string `json:"uri"`
+	Sid             *string `json:"sid"`
+	AccountSid      *string `json:"account_sid"`
+	FriendlyName    *string `json:"friendly_name"`
+	CurrentSize     int     `json:"current_size"`
+	MaxSize         int     `json:"max_size"`
+	AverageWaitTime int     `json:"average_wait_time"`
+	DateCreated     *string `json:"date_created"`
+	DateUpdated     *string `json:"date_updated"`
+	URI             *string `json:"uri"`
 }
 
 // QueueList is the paginated /Queues list response.
@@ -31,12 +31,12 @@ type QueueList struct {
 // QueueMember is one call waiting in a queue. WaitTime is seconds since
 // enqueue; Position is 1-based (1 = front of the queue).
 type QueueMember struct {
-	CallSid      string `json:"call_sid"`
-	QueueSid     string `json:"queue_sid"`
-	DateEnqueued string `json:"date_enqueued"`
-	WaitTime     int    `json:"wait_time"`
-	Position     int    `json:"position"`
-	URI          string `json:"uri"`
+	CallSid      *string `json:"call_sid"`
+	QueueSid     *string `json:"queue_sid"`
+	DateEnqueued *string `json:"date_enqueued"`
+	WaitTime     int     `json:"wait_time"`
+	Position     int     `json:"position"`
+	URI          *string `json:"uri"`
 }
 
 // QueueMemberList is the paginated /Queues/{sid}/Members list response.

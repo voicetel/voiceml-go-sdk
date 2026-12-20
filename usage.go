@@ -16,21 +16,21 @@ type UsageRecordsService struct{ c *Client }
 // no SDK-side enum restriction; the API also permits null, which decodes as the
 // empty string.
 type UsageRecord struct {
-	AccountSid      string            `json:"account_sid"`
-	APIVersion      string            `json:"api_version"`
-	AsOf            string            `json:"as_of"`
-	Category        string            `json:"category"`
-	Count           string            `json:"count"`
-	CountUnit       string            `json:"count_unit"`
-	Description     string            `json:"description"`
-	EndDate         string            `json:"end_date"`
-	Price           string            `json:"price"`
-	PriceUnit       string            `json:"price_unit"`
-	StartDate       string            `json:"start_date"`
+	AccountSid      *string           `json:"account_sid"`
+	APIVersion      *string           `json:"api_version"`
+	AsOf            *string           `json:"as_of"`
+	Category        *string           `json:"category"`
+	Count           *string           `json:"count"`
+	CountUnit       *string           `json:"count_unit"`
+	Description     *string           `json:"description"`
+	EndDate         *string           `json:"end_date"`
+	Price           *string           `json:"price"`
+	PriceUnit       *string           `json:"price_unit"`
+	StartDate       *string           `json:"start_date"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
-	URI             string            `json:"uri"`
-	Usage           string            `json:"usage"`
-	UsageUnit       string            `json:"usage_unit"`
+	URI             *string           `json:"uri"`
+	Usage           *string           `json:"usage"`
+	UsageUnit       *string           `json:"usage_unit"`
 }
 
 // UsageRecordList is the paginated /Usage/Records response.
