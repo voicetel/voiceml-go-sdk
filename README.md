@@ -30,7 +30,8 @@ The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/
 
 ## ✨ Features
 
-- **Complete coverage** — all 346 of the 346 operations in the VoiceML OpenAPI document, checked on every test run by a spec-driven contract test (method, path, host, auth and every request parameter).
+- **Verified source snapshot:** at [`fe78ae4`](https://github.com/voicetel/voiceml-go-sdk/commit/fe78ae4bf0fd645073ff2763321b7ef8e6ff5ef3), the spec-driven contract test covers **346 of 346 operations** in the vendored OpenAPI 0.9.8 document (method, path, host, auth and every request parameter).
+- **Offline conformance:** **229/229 fixtures** pass (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - **Typed requests and responses** — a params struct per request and a Go struct per response. Optional request fields are pointers (`*bool`, `*string`, `*int`) so "not set" and "zero" stay distinct.
 - **Context-aware** — every method takes `context.Context` first; cancellation and deadlines propagate to the HTTP layer and are returned unchanged.
 - **Safe retries** — idempotent requests retry on 429/5xx and network errors; creates (POST) are never re-sent after the server may have acted on them. `Retry-After` is honoured (seconds or HTTP-date, capped).
