@@ -138,6 +138,8 @@ type PricingMessagingCountry struct {
 }
 
 // PricingPhoneNumberCountry is the v1 per-country phone number price body.
+// Every field is nullable: an IsoCountry with no pricing data answers 200
+// with all five fields null (nil here) rather than a 404.
 type PricingPhoneNumberCountry struct {
 	Country           *string                   `json:"country"`
 	IsoCountry        *string                   `json:"iso_country"`
