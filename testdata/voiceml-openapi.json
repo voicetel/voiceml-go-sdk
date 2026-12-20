@@ -351,14 +351,14 @@
             ]
           },
           "owner_account_sid": {
-            "example": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+            "example": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "type": [
               "string",
               "null"
             ]
           },
           "sid": {
-            "example": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+            "example": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "type": [
               "string",
               "null"
@@ -1454,7 +1454,7 @@
       "Call": {
         "properties": {
           "account_sid": {
-            "example": "ACXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+            "example": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "type": [
               "string",
               "null"
@@ -1712,7 +1712,10 @@
               "parameters",
               "url"
             ],
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "response": {
             "properties": {
@@ -1739,7 +1742,10 @@
               "response_body",
               "response_code"
             ],
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1798,24 +1804,42 @@
         "description": "<Pay> REST companion resource. Twilio's response shape is\nintentionally minimal — runtime config (chargeAmount,\npaymentConnector, validCardTypes, etc.) is captured server-side\nbut not echoed back, and unlike most 2010 subresources the\nPayment view carries NO api_version: Twilio's payment-resource\nproperty table + response example and twilio-go v1.32.0's\nApiV2010AccountCallPayments model both list exactly these six\nfields (#357). `status` is tracked server-side for lifecycle\nmanagement but is intentionally not echoed.\n",
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "call_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_updated": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sid": {
             "example": "PK1234567890abcdef1234567890abcdef",
             "pattern": "^PK[a-f0-9]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5938,7 +5962,10 @@
           },
           "sid": {
             "example": "SKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -5998,7 +6025,10 @@
       "Media": {
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "content_type": {
             "description": "MIME type of the media (image/jpeg, image/png, …). Null when unknown at send time.",
@@ -6009,25 +6039,40 @@
           },
           "date_created": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_updated": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "parent_sid": {
             "description": "The Message SID this media item is attached to (SM/MM).",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sid": {
             "description": "Media item SID (ME + 32 hex).",
             "example": "ME0123456789abcdef0123456789abcdef",
             "pattern": "^ME[0-9a-f]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
             "description": "URI of this Media resource, relative to the API host.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -6090,18 +6135,30 @@
       "Message": {
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "api_version": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "body": {
             "description": "Message text. Empty string after a redaction update.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_sent": {
             "format": "date-time-rfc-2822",
@@ -6112,7 +6169,10 @@
           },
           "date_updated": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "direction": {
             "description": "All four values are live: `outbound-api` (REST send), `outbound-call` (message sent during a call), `outbound-reply` (reply to an inbound message — including the SIP MESSAGE hand-off of a messaging-TwiML `<Redirect>` to a `sip:`/`sips:` URI), `inbound` (received message).",
@@ -6140,7 +6200,10 @@
           },
           "from": {
             "description": "Source phone number; falls back to the tenant's configured default sender if omitted.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "messaging_service_sid": {
             "type": [
@@ -6150,11 +6213,17 @@
           },
           "num_media": {
             "description": "Count of media items attached to the message (#473), string-typed per Twilio. '0' for SMS-only messages.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "num_segments": {
             "description": "Per-message segment count as Twilio surfaces it — string-typed wire format.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "price": {
             "type": [
@@ -6170,8 +6239,11 @@
           },
           "sid": {
             "example": "SM0123456789abcdef0123456789abcdef",
-            "pattern": "^SM[0-9a-f]{32}$",
-            "type": "string"
+            "pattern": "^(SM|MM)[0-9a-fA-F]{32}$",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "description": "Production emits `queued`, `sent`, `failed`, `canceled`, `scheduled`, `receiving`, `received`, `delivered`, and `undelivered`; `sending`, `accepted`, and `read` are declared for SDK enum compatibility.",
@@ -6187,7 +6259,8 @@
               "accepted",
               "scheduled",
               "read",
-              "canceled"
+              "canceled",
+              "partially_delivered"
             ],
             "type": "string"
           },
@@ -6200,14 +6273,23 @@
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "to": {
             "description": "Destination phone number in E.164 form. On an `outbound-reply` row created by a messaging-TwiML `<Redirect>` to a SIP endpoint, this is the target `sip:`/`sips:` URI instead.",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -6232,19 +6314,31 @@
         "properties": {
           "account_sid": {
             "pattern": "^AC[0-9a-fA-F]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_updated": {
             "format": "date-time-rfc-2822",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "message_sid": {
             "pattern": "^(SM|MM)[0-9a-fA-F]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "outcome": {
             "enum": [
@@ -6254,7 +6348,10 @@
             "type": "string"
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -6638,7 +6735,10 @@
             "properties": {
               "secret": {
                 "description": "The key's secret. Shown here alone and never again: store it now.",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -6652,7 +6752,10 @@
         "description": "Twilio-compatible alert-log entry (#15). Rows are emitted when\nthe TwiML document fetch or parse fails; error_code/more_info\nfollow Twilio's own error dictionary (11200 HTTP retrieval\nfailure, 12100 document parse failure). uri is call-scoped\nwhen fetched via the /Calls/{CallSid}/Notifications route and\naccount-scoped via /Notifications, matching Twilio's own\nfixtures. api_version, message_text, request_method and\nrequest_url are null for a notification a verb raised with no\nrequest of its own (the 32650/32651 transcription refusals),\nas on Twilio (#229).\n",
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "api_version": {
             "type": [
@@ -6661,23 +6764,41 @@
             ]
           },
           "call_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_updated": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "error_code": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "log": {
             "description": "Twilio renders this numeric field as a string on the wire (\"0\"/\"1\").",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "message_date": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "message_text": {
             "type": [
@@ -6686,9 +6807,17 @@
             ]
           },
           "more_info": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "request_method": {
+            "enum": [
+              "GET",
+              "POST",
+              null
+            ],
             "type": [
               "string",
               "null"
@@ -6702,10 +6831,16 @@
           },
           "sid": {
             "pattern": "^NO[a-f0-9]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -9494,35 +9629,62 @@
         "description": "Async / post-recording transcription resource. Rows are created\nas a side effect of `<Record transcribe=\"true\">` and are read +\ndelete only. `transcription_text` is JSON `null` until `status`\nreaches `completed`.\n",
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "api_version": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_updated": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "duration": {
             "description": "Recording duration in whole seconds (string, per Twilio).",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "price": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "price_unit": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "recording_sid": {
             "pattern": "^RE[a-f0-9]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sid": {
             "example": "TR1234567890abcdef1234567890abcdef",
             "pattern": "^TR[a-f0-9]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "status": {
             "enum": [
@@ -9540,12 +9702,19 @@
           },
           "type": {
             "enum": [
-              "fast"
+              "fast",
+              null
             ],
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -9835,21 +10004,36 @@
         "description": "Subscription to user-defined messages sent from a Voice SDK client\nduring an active call (#406). Matches Twilio's\n`api.v2010.account.call.user_defined_message_subscription` schema\n(five fields, no `api_version`).\n",
         "properties": {
           "account_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "call_sid": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "date_created": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sid": {
             "example": "ZY1234567890abcdef1234567890abcdef",
             "pattern": "^ZY[a-f0-9]{32}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "uri": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -10648,7 +10832,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.4"
+    "version": "0.9.6"
   },
   "openapi": "3.1.0",
   "paths": {
