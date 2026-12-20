@@ -7405,23 +7405,39 @@
       "PricingPhoneNumberCountry": {
         "properties": {
           "country": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "iso_country": {
             "pattern": "^[A-Z]{2}$",
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "phone_number_prices": {
             "items": {
               "$ref": "#/components/schemas/PricingPhoneNumberPrice"
             },
-            "type": "array"
+            "type": [
+              "array",
+              "null"
+            ]
           },
           "price_unit": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "url": {
-            "type": "string"
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -10861,7 +10877,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.7"
+    "version": "0.9.8"
   },
   "openapi": "3.1.0",
   "paths": {

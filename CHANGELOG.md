@@ -6,10 +6,13 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
-## [0.9.7] - Unreleased
+## [0.9.8] - Unreleased
 
-Built against the canonical VoiceML OpenAPI 0.9.7 (346 operations;
-callBroadcast 44f768a2, fixture SHA-256 2a613b58…).
+Built against the canonical VoiceML OpenAPI 0.9.8 (346 operations;
+callBroadcast 1c81e1fa, fixture SHA-256 fb28d1cd…). Version 0.9.7 was never
+released; everything prepared for it (the corrected request fields and the
+nullable response fields below) ships in 0.9.8, together with the Pricing
+change under "Changed".
 
 ### Breaking changes
 
@@ -64,6 +67,12 @@ callBroadcast 44f768a2, fixture SHA-256 2a613b58…).
 ### Changed
 
 - Queue `MaxSize` documentation: the default is 1000 and the maximum 5000.
+- Pricing v1 phone number country (`PricingPhoneNumberCountry`, returned by
+  `Pricing.V1.PhoneNumbers.Countries.Fetch`): `country`, `iso_country`,
+  `phone_number_prices`, `price_unit` and `url` are now declared nullable.
+  An `IsoCountry` with no pricing data answers 200 with all five fields
+  `null`, not a 404; the SDK returns that body with every field `nil` (the
+  four strings are pointers, `PhoneNumberPrices` a nil slice).
 
 ## [0.9.5] - 2026-10-21
 
