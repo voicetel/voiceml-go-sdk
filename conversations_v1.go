@@ -722,9 +722,11 @@ func (p UpdateConfigAddressRequest) form() url.Values {
 // Either Identity or Address narrows the result; neither lists all
 // participant-conversation rows for the account.
 type ListParticipantConversationsParams struct {
-	Identity *string
-	Address  *string
-	PageSize *int
+	Identity  *string
+	Address   *string
+	PageSize  *int
+	Page      *int
+	PageToken *string
 }
 
 func (p ListParticipantConversationsParams) query() url.Values {
@@ -738,6 +740,7 @@ func (p ListParticipantConversationsParams) query() url.Values {
 	if p.PageSize != nil {
 		v.Set("PageSize", strconv.Itoa(*p.PageSize))
 	}
+	setCursor(v, p.Page, p.PageToken)
 	return v
 }
 

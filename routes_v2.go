@@ -9,14 +9,14 @@ import (
 // for a SIP domain. Keyed by domain name (not the SipDomain SID); the
 // account is resolved from HTTP Basic auth.
 type RoutesV2SipDomain struct {
-	Sid          string  `json:"sid"`
-	SipDomain    string  `json:"sip_domain"`
-	AccountSid   string  `json:"account_sid"`
+	Sid          *string `json:"sid"`
+	SipDomain    *string `json:"sip_domain"`
+	AccountSid   *string `json:"account_sid"`
 	FriendlyName *string `json:"friendly_name"`
 	VoiceRegion  *string `json:"voice_region"`
 	URL          *string `json:"url"`
-	DateCreated  string  `json:"date_created"`
-	DateUpdated  string  `json:"date_updated"`
+	DateCreated  *string `json:"date_created"`
+	DateUpdated  *string `json:"date_updated"`
 }
 
 // UpdateRoutesV2SipDomainParams is the body for POST /v2/SipDomains/{SipDomain}.
@@ -36,14 +36,14 @@ func (p UpdateRoutesV2SipDomainParams) form() url.Values {
 // RoutesV2PhoneNumber is the routes/v2 Inbound Processing Region binding
 // for a phone number (E.164 or PN sid). Account resolved from HTTP Basic auth.
 type RoutesV2PhoneNumber struct {
-	Sid          string  `json:"sid"`
-	PhoneNumber  string  `json:"phone_number"`
-	AccountSid   string  `json:"account_sid"`
+	Sid          *string `json:"sid"`
+	PhoneNumber  *string `json:"phone_number"`
+	AccountSid   *string `json:"account_sid"`
 	FriendlyName *string `json:"friendly_name"`
 	VoiceRegion  *string `json:"voice_region"`
 	URL          *string `json:"url"`
-	DateCreated  string  `json:"date_created"`
-	DateUpdated  string  `json:"date_updated"`
+	DateCreated  *string `json:"date_created"`
+	DateUpdated  *string `json:"date_updated"`
 }
 
 // UpdateRoutesV2PhoneNumberParams is the body for POST /v2/PhoneNumbers/{PhoneNumber}.

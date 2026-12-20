@@ -233,6 +233,9 @@ func (t *transport) send(ctx context.Context, opts requestOpts) (*http.Response,
 		if contentType != "" {
 			req.Header.Set("Content-Type", contentType)
 		}
+		if key, ok := IdempotencyKeyFromContext(ctx); ok && acceptsIdempotencyKey(opts.method, opts.path.path) {
+			req.Header.Set(idempotencyKeyHeader, key)
+		}
 
 		resp, err := t.httpClient.Do(req)
 		if err != nil {
@@ -551,4 +554,49 @@ func effectivePort(u *url.URL) string {
 		return "80"
 	}
 	return ""
+}
+
+// idempotencyKeyHeader is the optional replay-key request header.
+const idempotencyKeyHeader = "Idempotency-Key"
+
+// acceptsIdempotencyKey reports whether the operation declares the
+// Idempotency-Key header: every /2010-04-01 POST except the SIP Domain
+// Recording.json update. The /v1 and /v2 POSTs do not declare it.
+func acceptsIdempotencyKey(method, path string) bool {
+	if method != http.MethodPost || !strings.HasPrefix(path, "/2010-04-01/") {
+		return false
+	}
+	rest, isDomain := strings.CutPrefix(path, "/2010-04-01/Accounts/")
+	if !isDomain {
+		return true
+	}
+	parts := strings.Split(rest, "/")
+	return !(len(parts) == 5 && parts[1] == "SIP" && parts[2] == "Domains" && parts[4] == "Recording.json")
+}
+
+type idempotencyKeyCtx struct{}
+
+// WithIdempotencyKey returns a context that makes POST requests made with it
+// carry the Idempotency-Key header, on the operations that declare it (every
+// /2010-04-01 POST except the SIP Domain recording settings update). After a completed request answers 2xx,
+// 3xx or 4xx, a later POST with the same key and identical body bytes can
+// replay that response for up to 24 hours; reusing a key with a different
+// body answers 409 (error code 20040). Keys are scoped to the account, not
+// the URL, so use a distinct key per logical operation. The server neither
+// persists replay state across restarts nor coalesces concurrent requests,
+// so the header does not make retries safe on its own: the SDK's retry
+// policy for POST is unchanged. An empty key leaves ctx unchanged, and the
+// header is never sent on GET, PUT, DELETE or a /v1 or /v2 request.
+func WithIdempotencyKey(ctx context.Context, key string) context.Context {
+	if key == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, idempotencyKeyCtx{}, key)
+}
+
+// IdempotencyKeyFromContext returns the key WithIdempotencyKey stored in
+// ctx, if any.
+func IdempotencyKeyFromContext(ctx context.Context) (string, bool) {
+	key, ok := ctx.Value(idempotencyKeyCtx{}).(string)
+	return key, ok && key != ""
 }

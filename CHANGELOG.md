@@ -6,6 +6,65 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.7] - Unreleased
+
+Built against the canonical VoiceML OpenAPI 0.9.7 (346 operations;
+callBroadcast 44f768a2, fixture SHA-256 2a613b58…).
+
+### Breaking changes
+
+- Response fields the OpenAPI document declares nullable (`type: [T,
+  "null"]`) are now pointers: 281 struct fields across the response models,
+  including `Sid`, `AccountSid`, `DateCreated`, `DateUpdated`, `URI` and
+  `APIVersion` on most resources, and `NextPageURI` / `PreviousPageURI` on
+  the `/2010-04-01` `Page` envelope. A `nil` value means the server sent
+  `null` (or omitted the field). Read them with the new `StringValue`,
+  `BoolValue`, `IntValue` or generic `Value` helpers, for example
+  `voiceml.StringValue(call.Sid)`. A spec-driven test now fails if a
+  nullable response field cannot hold null.
+- `NotificationsService.Get` and `CallsService.GetNotification` return
+  `*NotificationFetch`, which embeds `Notification` and adds
+  `RequestVariables`, `ResponseBody` and `ResponseHeaders`.
+
+### Added
+
+- Participants create: `Beep`, `WaitURL`, `WaitMethod`, `MaxParticipants`,
+  `ConferenceRecord`, `ConferenceTrim`, `ConferenceRecordingStatusCallback`,
+  `ConferenceRecordingStatusCallbackMethod`,
+  `ConferenceRecordingStatusCallbackEvent` (repeated keys), `Record`,
+  `RecordingChannels`, `RecordingTrack`, `RecordingStatusCallback`,
+  `RecordingStatusCallbackMethod`, `Trim`, `MachineDetection`,
+  `MachineDetectionTimeout`, `MachineDetectionSpeechThreshold`,
+  `MachineDetectionSpeechEndThreshold`, `MachineDetectionSilenceTimeout`,
+  `AmdStatusCallback`, `AmdStatusCallbackMethod`.
+- Participants update: `AnnounceURL`, `AnnounceMethod`, `HoldURL`,
+  `HoldMethod`, `BeepOnExit`, `EndConferenceOnExit`.
+- `ConferencesService.Update` with `UpdateConferenceParams` (`Status` is
+  optional; `AnnounceURL`, `AnnounceMethod`). `End` is unchanged.
+- IncomingPhoneNumbers create and update: `VoiceCallerIDLookup`. The
+  Local / Mobile / TollFree creates (`CreateTypedIncomingPhoneNumberParams`)
+  take the full voice, SMS and status-callback routing set.
+- `RecordingsService.DownloadAudioWithParams` with `RecordingAudioParams`
+  (`RequestedChannels`).
+- `UpdateAccountParams.RetentionBackupEnabled` and Messaging Service
+  create / update `AdvancedOptOut` (VoiceML extensions).
+- `V1PageParams.Page` and `PageToken`, and the same pair on
+  `ListParticipantConversationsParams`,
+  `ListServiceParticipantConversationsParams` and
+  `ListServiceBindingsParams`, for the `/v1` and `/v2` lists that declare
+  them. The Assistants lists declare `PageSize` only and keep sending it
+  alone.
+- `Application.PublicApplicationConnectEnabled`.
+- `WithIdempotencyKey` / `IdempotencyKeyFromContext`: the optional
+  `Idempotency-Key` header on the 54 operations that declare it (every
+  `/2010-04-01` POST except the SIP Domain recording update). The retry
+  policy is unchanged.
+- Usage Records `category` and the `Category` filter are open strings.
+
+### Changed
+
+- Queue `MaxSize` documentation: the default is 1000 and the maximum 5000.
+
 ## [0.9.5] - 2026-10-21
 
 ### Added

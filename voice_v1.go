@@ -19,18 +19,40 @@ import (
 // pagination.go.
 // ---------------------------------------------------------------------------
 
-// V1PageParams are the shared list-query knobs the /v1 surface accepts. The
-// Twilio paginator key is `PageSize`.
+// V1PageParams are the shared list-query knobs the /v1 and /v2 surfaces
+// accept. PageSize bounds the page; Page and PageToken are the cursor pair
+// a page's next_page_url carries (Client.NextPage follows that link
+// verbatim, so they are rarely set by hand). The Assistants v1 lists
+// declare PageSize only and never send Page or PageToken.
 type V1PageParams struct {
-	PageSize *int
+	PageSize  *int
+	Page      *int
+	PageToken *string
 }
 
 func (p V1PageParams) query() url.Values {
+	v := p.pageSizeQuery()
+	setCursor(v, p.Page, p.PageToken)
+	return v
+}
+
+// pageSizeQuery encodes PageSize alone, for lists that declare no cursor.
+func (p V1PageParams) pageSizeQuery() url.Values {
 	v := url.Values{}
 	if p.PageSize != nil {
 		v.Set("PageSize", strconv.Itoa(*p.PageSize))
 	}
 	return v
+}
+
+// setCursor adds the optional Page / PageToken cursor pair.
+func setCursor(v url.Values, page *int, pageToken *string) {
+	if page != nil {
+		v.Set("Page", strconv.Itoa(*page))
+	}
+	if pageToken != nil {
+		v.Set("PageToken", *pageToken)
+	}
 }
 
 // ---------------------------------------------------------------------------

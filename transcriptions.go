@@ -16,19 +16,19 @@ type TranscriptionsService struct{ c *Client }
 // "in-progress", "completed" or "failed"; TranscriptionText is nil until
 // Status reaches "completed". Duration is whole seconds as a string.
 type Transcription struct {
-	Sid               string  `json:"sid"`
-	AccountSid        string  `json:"account_sid"`
+	Sid               *string `json:"sid"`
+	AccountSid        *string `json:"account_sid"`
 	Status            string  `json:"status"`
-	RecordingSid      string  `json:"recording_sid"`
-	Duration          string  `json:"duration,omitempty"`
+	RecordingSid      *string `json:"recording_sid"`
+	Duration          *string `json:"duration,omitempty"`
 	TranscriptionText *string `json:"transcription_text"`
-	Type              string  `json:"type"`
-	Price             string  `json:"price,omitempty"`
-	PriceUnit         string  `json:"price_unit,omitempty"`
-	APIVersion        string  `json:"api_version"`
-	URI               string  `json:"uri"`
-	DateCreated       string  `json:"date_created,omitempty"`
-	DateUpdated       string  `json:"date_updated,omitempty"`
+	Type              *string `json:"type"`
+	Price             *string `json:"price,omitempty"`
+	PriceUnit         *string `json:"price_unit,omitempty"`
+	APIVersion        *string `json:"api_version"`
+	URI               *string `json:"uri"`
+	DateCreated       *string `json:"date_created,omitempty"`
+	DateUpdated       *string `json:"date_updated,omitempty"`
 }
 
 // TranscriptionList is the paginated /Transcriptions and

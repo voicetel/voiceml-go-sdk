@@ -247,10 +247,10 @@ func assertKeyFields(t *testing.T, opID string, target any) {
 	t.Helper()
 	switch v := target.(type) {
 	case *voiceml.Call:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Call.Sid empty")
 		}
-		if v.AccountSid == "" {
+		if voiceml.StringValue(v.AccountSid) == "" {
 			t.Error("Call.AccountSid empty")
 		}
 	case *voiceml.CallList:
@@ -260,47 +260,47 @@ func assertKeyFields(t *testing.T, opID string, target any) {
 			t.Error("CallList.URI empty (expected on every Twilio list response)")
 		}
 	case *voiceml.Conference:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Conference.Sid empty")
 		}
 	case *voiceml.Recording:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Recording.Sid empty")
 		}
 	case *voiceml.Queue:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Queue.Sid empty")
 		}
 	case *voiceml.Application:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Application.Sid empty")
 		}
 	case *voiceml.IncomingPhoneNumber:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("IncomingPhoneNumber.Sid empty")
 		}
 	case *voiceml.Participant:
 		// Participant.Sid is CallSid; assert it is set.
-		if v.CallSid == "" {
+		if voiceml.StringValue(v.CallSid) == "" {
 			t.Error("Participant.CallSid empty")
 		}
 	case *voiceml.Stream:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Stream.Sid empty")
 		}
 	case *voiceml.SiprecSession:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("SiprecSession.Sid empty")
 		}
 	case *voiceml.CallTranscription:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("CallTranscription.Sid empty")
 		}
 	case *voiceml.Message:
-		if v.Sid == "" {
+		if voiceml.StringValue(v.Sid) == "" {
 			t.Error("Message.Sid empty")
 		}
-		if v.AccountSid == "" {
+		if voiceml.StringValue(v.AccountSid) == "" {
 			t.Error("Message.AccountSid empty")
 		}
 	case *voiceml.MessageList:

@@ -82,7 +82,7 @@ func TestIterateFollowsNextPageURIVerbatim(t *testing.T) {
 	it := ps.client(t).Calls.Iterate(context.Background(), voiceml.ListCallsParams{PageSize: voiceml.Int(2)})
 	var sids []string
 	for it.Next() {
-		sids = append(sids, it.Current().Sid)
+		sids = append(sids, voiceml.StringValue(it.Current().Sid))
 	}
 	if err := it.Err(); err != nil {
 		t.Fatalf("Iterate: %v", err)

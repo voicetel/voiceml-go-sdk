@@ -2,7 +2,7 @@
 
 The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection API — with strongly-typed, context-aware Go.
 
-![Version](https://img.shields.io/badge/version-0.9.5-blue)
+![Version](https://img.shields.io/badge/version-0.9.7-blue)
 ![Go](https://img.shields.io/badge/go-1.21%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-green)
 ![Typed](https://img.shields.io/badge/typed-native%20structs-blue)
@@ -30,7 +30,7 @@ The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/
 
 ## ✨ Features
 
-- **Complete coverage** — all 333 of the 333 operations in the VoiceML OpenAPI document, checked on every test run by a spec-driven contract test (method, path, host, auth and every request parameter).
+- **Complete coverage** — all 346 of the 346 operations in the VoiceML OpenAPI document, checked on every test run by a spec-driven contract test (method, path, host, auth and every request parameter).
 - **Typed requests and responses** — a params struct per request and a Go struct per response. Optional request fields are pointers (`*bool`, `*string`, `*int`) so "not set" and "zero" stay distinct.
 - **Context-aware** — every method takes `context.Context` first; cancellation and deadlines propagate to the HTTP layer and are returned unchanged.
 - **Safe retries** — idempotent requests retry on 429/5xx and network errors; creates (POST) are never re-sent after the server may have acted on them. `Retry-After` is honoured (seconds or HTTP-date, capped).
@@ -80,14 +80,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(call.Sid, call.Status)
+	fmt.Println(voiceml.StringValue(call.Sid), call.Status)
 
 	queues, err := c.Queues.List(ctx, voiceml.ListPageParams{PageSize: voiceml.Int(50)})
 	if err != nil {
 		log.Fatal(err)
 	}
 	for _, q := range queues.Queues {
-		fmt.Println(q.FriendlyName, q.CurrentSize)
+		fmt.Println(voiceml.StringValue(q.FriendlyName), q.CurrentSize)
 	}
 }
 ```
@@ -108,7 +108,7 @@ acct, err := c.Accounts.Fetch(ctx)
 if err != nil {
 	log.Fatal(err)
 }
-fmt.Println(acct.FriendlyName, acct.Status)
+fmt.Println(voiceml.StringValue(acct.FriendlyName), acct.Status)
 ```
 
 `ClientOptions`, `Client` and `RequestValidator` redact the key when printed with `fmt`, marshalled to JSON or logged with `log/slog`.
@@ -170,7 +170,7 @@ if err != nil {
 }
 
 // On a live call, open a Pay session:
-payment, err := c.Calls.StartPayment(ctx, call.Sid, voiceml.CreatePaymentParams{
+payment, err := c.Calls.StartPayment(ctx, voiceml.StringValue(call.Sid), voiceml.CreatePaymentParams{
 	ChargeAmount:   voiceml.String("19.99"),
 	Currency:       voiceml.String("USD"),
 	StatusCallback: voiceml.String("https://example.com/pay-status"),
@@ -178,7 +178,7 @@ payment, err := c.Calls.StartPayment(ctx, call.Sid, voiceml.CreatePaymentParams{
 if err != nil {
 	log.Fatal(err)
 }
-fmt.Println(payment.Sid)
+fmt.Println(voiceml.StringValue(payment.Sid))
 
 // Send an MMS: Body, MediaURL or both.
 msg, err := c.Messages.Create(ctx, voiceml.CreateMessageParams{
@@ -190,7 +190,7 @@ msg, err := c.Messages.Create(ctx, voiceml.CreateMessageParams{
 if err != nil {
 	log.Fatal(err)
 }
-fmt.Println(msg.Sid, msg.Status)
+fmt.Println(voiceml.StringValue(msg.Sid), msg.Status)
 ```
 
 Path parameters (SIDs, phone numbers, domain names) are percent-encoded, so a value such as `+14155550100` or one containing `/` or `?` cannot change which resource a request addresses. An empty SID is rejected with `*voiceml.ValidationError` before anything is sent.
@@ -251,6 +251,21 @@ A POST is **never** retried after a 5xx, a read timeout or a connection reset, b
 - `Retry-After` is honoured as delta-seconds or an HTTP-date. A value above `voiceml.MaxRetryAfter` (60 s) is not waited out: the error is returned at once, with the requested delay in `APIError.RetryAfter`.
 - Otherwise the delay is exponential with full jitter: a random wait up to 0.5 s, 1 s, 2 s … capped at 8 s.
 
+Every `/2010-04-01` POST (except the SIP Domain recording settings update) accepts an optional `Idempotency-Key` header. Attach one with `voiceml.WithIdempotencyKey`: a repeat of the same request with the same key and identical body within 24 hours can replay the first response, and reusing a key with a different body answers 409 (code 20040). Keys are scoped to the account, so use one per logical operation. The header does not change the retry policy above.
+
+```go
+ictx := voiceml.WithIdempotencyKey(ctx, "order-1042-sms")
+msg, err := c.Messages.Create(ictx, voiceml.CreateMessageParams{
+	To:   "+14155550100",
+	From: voiceml.String("+14155550101"),
+	Body: voiceml.String("Your order shipped"),
+})
+if err != nil {
+	log.Fatal(err)
+}
+fmt.Println(voiceml.StringValue(msg.Sid))
+```
+
 ```go
 c, err := voiceml.NewClient(voiceml.ClientOptions{
 	AccountSid: os.Getenv("VOICEML_ACCOUNT_SID"),
@@ -288,7 +303,7 @@ List methods return one page: a `*…List` struct embedding the pagination envel
 it := c.Calls.Iterate(ctx, voiceml.ListCallsParams{Status: "completed", PageSize: voiceml.Int(100)})
 for it.Next() {
 	call := it.Current()
-	fmt.Println(call.Sid, call.Duration)
+	fmt.Println(voiceml.StringValue(call.Sid), voiceml.StringValue(call.Duration))
 }
 if err := it.Err(); err != nil {
 	log.Fatal(err)
@@ -302,7 +317,7 @@ for call, err := range c.Calls.Iterate(ctx, voiceml.ListCallsParams{}).All() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(call.Sid)
+	fmt.Println(voiceml.StringValue(call.Sid))
 }
 ```
 
@@ -315,7 +330,7 @@ if err != nil {
 }
 for {
 	for _, r := range page.Recordings {
-		fmt.Println(r.Sid)
+		fmt.Println(voiceml.StringValue(r.Sid))
 	}
 	var next voiceml.RecordingList
 	more, err := c.NextPage(ctx, page, &next)
@@ -412,6 +427,19 @@ params := voiceml.UpdateParticipantParams{
 	Hold:  voiceml.Bool(true),
 }
 fmt.Println(voiceml.String("text"), voiceml.Int(42), voiceml.Date(time.Now()), params)
+```
+
+Response fields the OpenAPI document declares nullable are pointers too (`Call.Sid`, `Message.Body`, `Page.NextPageURI`, …): `nil` means the server sent `null` or omitted the field. `voiceml.StringValue`, `voiceml.BoolValue`, `voiceml.IntValue` and the generic `voiceml.Value` return the zero value for `nil`:
+
+```go
+call, err := c.Calls.Get(ctx, "CA0123456789abcdef0123456789abcdef")
+if err != nil {
+	log.Fatal(err)
+}
+if call.EndTime == nil {
+	fmt.Println("still in progress")
+}
+fmt.Println(voiceml.StringValue(call.Sid))
 ```
 
 Booleans are sent as `true` / `false`, list parameters (`StatusCallbackEvent`, `MediaURL`, …) as repeated keys, date-only filters as `YYYY-MM-DD` (`voiceml.Date` formats a `time.Time` in UTC), and date-time parameters as RFC 3339 (`voiceml.Time`).

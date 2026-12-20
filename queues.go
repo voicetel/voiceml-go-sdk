@@ -8,17 +8,18 @@ import (
 // QueuesService is the /Queues resource group plus queue members.
 type QueuesService struct{ c *Client }
 
-// Queue is a Twilio-compatible Queue resource.
+// Queue is a Twilio-compatible Queue resource. MaxSize is the maximum
+// number of calls that can be in the queue (default 1000, maximum 5000).
 type Queue struct {
-	Sid             string `json:"sid"`
-	AccountSid      string `json:"account_sid"`
-	FriendlyName    string `json:"friendly_name"`
-	CurrentSize     int    `json:"current_size"`
-	MaxSize         int    `json:"max_size"`
-	AverageWaitTime int    `json:"average_wait_time"`
-	DateCreated     string `json:"date_created"`
-	DateUpdated     string `json:"date_updated"`
-	URI             string `json:"uri"`
+	Sid             *string `json:"sid"`
+	AccountSid      *string `json:"account_sid"`
+	FriendlyName    *string `json:"friendly_name"`
+	CurrentSize     int     `json:"current_size"`
+	MaxSize         int     `json:"max_size"`
+	AverageWaitTime int     `json:"average_wait_time"`
+	DateCreated     *string `json:"date_created"`
+	DateUpdated     *string `json:"date_updated"`
+	URI             *string `json:"uri"`
 }
 
 // QueueList is the paginated /Queues list response.
@@ -30,12 +31,12 @@ type QueueList struct {
 // QueueMember is one call waiting in a queue. WaitTime is seconds since
 // enqueue; Position is 1-based (1 = front of the queue).
 type QueueMember struct {
-	CallSid      string `json:"call_sid"`
-	QueueSid     string `json:"queue_sid"`
-	DateEnqueued string `json:"date_enqueued"`
-	WaitTime     int    `json:"wait_time"`
-	Position     int    `json:"position"`
-	URI          string `json:"uri"`
+	CallSid      *string `json:"call_sid"`
+	QueueSid     *string `json:"queue_sid"`
+	DateEnqueued *string `json:"date_enqueued"`
+	WaitTime     int     `json:"wait_time"`
+	Position     int     `json:"position"`
+	URI          *string `json:"uri"`
 }
 
 // QueueMemberList is the paginated /Queues/{sid}/Members list response.
@@ -46,7 +47,8 @@ type QueueMemberList struct {
 
 // CreateQueueParams is the body for POST /Queues. FriendlyName is required;
 // the server is idempotent on FriendlyName (creating with the same name
-// returns the existing queue).
+// returns the existing queue). MaxSize is 1-5000; omitted, the queue holds
+// up to 1000 calls.
 type CreateQueueParams struct {
 	FriendlyName string `form:"FriendlyName"`
 	MaxSize      *int   `form:"MaxSize"`
@@ -59,7 +61,8 @@ func (p CreateQueueParams) form() url.Values {
 	return v
 }
 
-// UpdateQueueParams is the body for POST /Queues/{sid}.
+// UpdateQueueParams is the body for POST /Queues/{sid}. MaxSize is 1-5000;
+// omitted, it is left unchanged.
 type UpdateQueueParams struct {
 	FriendlyName *string `form:"FriendlyName"`
 	MaxSize      *int    `form:"MaxSize"`

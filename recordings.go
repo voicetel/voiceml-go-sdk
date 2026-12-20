@@ -14,24 +14,24 @@ type RecordingsService struct{ c *Client }
 // Recording is a Twilio-compatible Recording resource. Fields populated
 // depend on the endpoint that produced it.
 type Recording struct {
-	Sid               string          `json:"sid"`
-	AccountSid        string          `json:"account_sid"`
-	CallSid           string          `json:"call_sid"`
-	ConferenceSid     string          `json:"conference_sid,omitempty"`
+	Sid               *string         `json:"sid"`
+	AccountSid        *string         `json:"account_sid"`
+	CallSid           *string         `json:"call_sid"`
+	ConferenceSid     *string         `json:"conference_sid,omitempty"`
 	Status            RecordingStatus `json:"status"`
 	Source            RecordingSource `json:"source,omitempty"`
 	Channels          *int            `json:"channels,omitempty"`
-	Duration          string          `json:"duration,omitempty"`
-	Track             string          `json:"track,omitempty"`
-	APIVersion        string          `json:"api_version,omitempty"`
-	URI               string          `json:"uri,omitempty"`
-	MediaURL          string          `json:"media_url,omitempty"`
+	Duration          *string         `json:"duration,omitempty"`
+	Track             *string         `json:"track,omitempty"`
+	APIVersion        *string         `json:"api_version,omitempty"`
+	URI               *string         `json:"uri,omitempty"`
+	MediaURL          *string         `json:"media_url,omitempty"`
 	ErrorCode         *int            `json:"error_code"`
-	DateCreated       string          `json:"date_created,omitempty"`
-	DateUpdated       string          `json:"date_updated,omitempty"`
-	StartTime         string          `json:"start_time,omitempty"`
-	Price             string          `json:"price,omitempty"`
-	PriceUnit         string          `json:"price_unit,omitempty"`
+	DateCreated       *string         `json:"date_created,omitempty"`
+	DateUpdated       *string         `json:"date_updated,omitempty"`
+	StartTime         *string         `json:"start_time,omitempty"`
+	Price             *string         `json:"price,omitempty"`
+	PriceUnit         *string         `json:"price_unit,omitempty"`
 	EncryptionDetails map[string]any  `json:"encryption_details,omitempty"`
 	SubresourceURIs   map[string]any  `json:"subresource_uris,omitempty"`
 }
@@ -214,9 +214,35 @@ const maxAudioBytes = 1 << 30
 //
 // The caller must Close the returned Download's Body.
 func (s *RecordingsService) DownloadAudio(ctx context.Context, recordingSid string) (*Download, error) {
+	return s.DownloadAudioWithParams(ctx, recordingSid, nil)
+}
+
+// RecordingAudioParams are the query params for GET /Recordings/{sid}.wav.
+// RequestedChannels selects the presentation: 2 serves the dual-channel file
+// (400, code 16113, when the recording has none), 1 a mono downmix; absent
+// or any other integer serves the presentation the recording was created
+// with.
+type RecordingAudioParams struct {
+	RequestedChannels *int
+}
+
+func (p RecordingAudioParams) query() url.Values {
+	v := url.Values{}
+	setIntP(v, "RequestedChannels", p.RequestedChannels)
+	return v
+}
+
+// DownloadAudioWithParams is DownloadAudio with query params. Pass nil for
+// none. The caller must Close the returned Download's Body.
+func (s *RecordingsService) DownloadAudioWithParams(ctx context.Context, recordingSid string, params *RecordingAudioParams) (*Download, error) {
+	var q url.Values
+	if params != nil {
+		q = params.query()
+	}
 	return s.c.t.download(ctx, requestOpts{
 		method: "GET",
 		path:   s.c.pathfExt(".wav", "Recordings", recordingSid),
+		query:  q,
 		accept: "audio/*, */*",
 	})
 }

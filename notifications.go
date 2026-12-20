@@ -55,8 +55,8 @@ func (s *NotificationsService) Iterate(ctx context.Context, params ListNotificat
 }
 
 // Get fetches a single account notification. GET /Notifications/{Sid}.
-func (s *NotificationsService) Get(ctx context.Context, notificationSid string) (*Notification, error) {
-	var out Notification
+func (s *NotificationsService) Get(ctx context.Context, notificationSid string) (*NotificationFetch, error) {
+	var out NotificationFetch
 	err := s.c.t.do(ctx, requestOpts{
 		method: "GET",
 		path:   s.c.pathf("Notifications", notificationSid),

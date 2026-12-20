@@ -14,25 +14,25 @@ type MessagesService struct{ c *Client }
 // Twilio-compatible message states ("queued", "sent", "delivered",
 // "failed", ...); treat unknown values as opaque.
 type Message struct {
-	Sid                 string            `json:"sid"`
-	AccountSid          string            `json:"account_sid"`
-	APIVersion          string            `json:"api_version"`
-	To                  string            `json:"to"`
-	From                string            `json:"from"`
-	Body                string            `json:"body"`
+	Sid                 *string           `json:"sid"`
+	AccountSid          *string           `json:"account_sid"`
+	APIVersion          *string           `json:"api_version"`
+	To                  *string           `json:"to"`
+	From                *string           `json:"from"`
+	Body                *string           `json:"body"`
 	Status              string            `json:"status"`
-	NumSegments         string            `json:"num_segments"`
-	NumMedia            string            `json:"num_media"`
+	NumSegments         *string           `json:"num_segments"`
+	NumMedia            *string           `json:"num_media"`
 	Direction           string            `json:"direction"`
 	Price               *string           `json:"price"`
 	PriceUnit           *string           `json:"price_unit"`
 	ErrorCode           *int              `json:"error_code"`
 	ErrorMessage        *string           `json:"error_message"`
 	MessagingServiceSid *string           `json:"messaging_service_sid"`
-	DateCreated         string            `json:"date_created"`
-	DateUpdated         string            `json:"date_updated"`
+	DateCreated         *string           `json:"date_created"`
+	DateUpdated         *string           `json:"date_updated"`
 	DateSent            *string           `json:"date_sent"`
-	URI                 string            `json:"uri"`
+	URI                 *string           `json:"uri"`
 	SubresourceURIs     map[string]string `json:"subresource_uris,omitempty"`
 }
 
@@ -217,12 +217,12 @@ func (s *MessagesService) Delete(ctx context.Context, sid string) error {
 // Message. Outcome is "confirmed" or "unconfirmed"; treat unknown values
 // as opaque.
 type MessageFeedback struct {
-	AccountSid  string `json:"account_sid"`
-	MessageSid  string `json:"message_sid"`
-	Outcome     string `json:"outcome"`
-	DateCreated string `json:"date_created"`
-	DateUpdated string `json:"date_updated"`
-	URI         string `json:"uri"`
+	AccountSid  *string `json:"account_sid"`
+	MessageSid  *string `json:"message_sid"`
+	Outcome     string  `json:"outcome"`
+	DateCreated *string `json:"date_created"`
+	DateUpdated *string `json:"date_updated"`
+	URI         *string `json:"uri"`
 }
 
 // CreateMessageFeedbackParams is the body for POST
@@ -259,13 +259,13 @@ func (s *MessagesService) CreateFeedback(ctx context.Context, messageSid string,
 // MessageMedia is one media item attached to a message (ME...). ParentSid
 // is the message SID; ContentType is nil when unknown at send time.
 type MessageMedia struct {
-	Sid         string  `json:"sid"`
-	AccountSid  string  `json:"account_sid"`
-	ParentSid   string  `json:"parent_sid"`
+	Sid         *string `json:"sid"`
+	AccountSid  *string `json:"account_sid"`
+	ParentSid   *string `json:"parent_sid"`
 	ContentType *string `json:"content_type"`
-	DateCreated string  `json:"date_created"`
-	DateUpdated string  `json:"date_updated"`
-	URI         string  `json:"uri"`
+	DateCreated *string `json:"date_created"`
+	DateUpdated *string `json:"date_updated"`
+	URI         *string `json:"uri"`
 }
 
 // MessageMediaList is the paginated /Messages/{sid}/Media response.

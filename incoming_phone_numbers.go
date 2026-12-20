@@ -25,18 +25,18 @@ type IncomingPhoneNumberCapabilities struct {
 // `*string` so callers can distinguish "server emitted empty string" from
 // "field absent in this response".
 type IncomingPhoneNumber struct {
-	Sid          string `json:"sid"`
-	AccountSid   string `json:"account_sid"`
-	PhoneNumber  string `json:"phone_number"`
-	FriendlyName string `json:"friendly_name,omitempty"`
-	APIVersion   string `json:"api_version"`
-	URI          string `json:"uri"`
+	Sid          *string `json:"sid"`
+	AccountSid   *string `json:"account_sid"`
+	PhoneNumber  *string `json:"phone_number"`
+	FriendlyName *string `json:"friendly_name,omitempty"`
+	APIVersion   *string `json:"api_version"`
+	URI          *string `json:"uri"`
 
 	Origin *string `json:"origin,omitempty"`
 	Beta   *bool   `json:"beta,omitempty"`
 	Type   *string `json:"type,omitempty"`
 
-	Capabilities IncomingPhoneNumberCapabilities `json:"capabilities"`
+	Capabilities *IncomingPhoneNumberCapabilities `json:"capabilities"`
 
 	VoiceURL            *string `json:"voice_url,omitempty"`
 	VoiceMethod         *string `json:"voice_method,omitempty"`
@@ -66,8 +66,8 @@ type IncomingPhoneNumber struct {
 
 	Status          *string           `json:"status,omitempty"`
 	SubresourceURIs map[string]string `json:"subresource_uris,omitempty"`
-	DateCreated     string            `json:"date_created,omitempty"`
-	DateUpdated     string            `json:"date_updated,omitempty"`
+	DateCreated     *string           `json:"date_created,omitempty"`
+	DateUpdated     *string           `json:"date_updated,omitempty"`
 }
 
 // IncomingPhoneNumbersList is the paginated /IncomingPhoneNumbers list response.
@@ -132,6 +132,7 @@ type CreateIncomingPhoneNumberParams struct {
 	VoiceApplicationSid  *string `form:"VoiceApplicationSid"`
 	StatusCallback       *string `form:"StatusCallback"`
 	StatusCallbackMethod *string `form:"StatusCallbackMethod"`
+	VoiceCallerIDLookup  *bool   `form:"VoiceCallerIdLookup"`
 }
 
 func (p CreateIncomingPhoneNumberParams) form() url.Values {
@@ -143,17 +144,28 @@ func (p CreateIncomingPhoneNumberParams) form() url.Values {
 	setStringP(v, "VoiceFallbackMethod", p.VoiceFallbackMethod)
 	setSmsRouting(v, p.SmsURL, p.SmsMethod, p.SmsFallbackURL, p.SmsFallbackMethod, p.SmsApplicationSid)
 	setStatusCallbackRouting(v, p.VoiceApplicationSid, p.StatusCallback, p.StatusCallbackMethod)
+	setBoolP(v, "VoiceCallerIdLookup", p.VoiceCallerIDLookup)
 	return v
 }
 
 // CreateTypedIncomingPhoneNumberParams is the body for POST
-// /IncomingPhoneNumbers/{Local,Mobile,TollFree}. PhoneNumber is required.
-// These endpoints accept only the primary voice webhook; configure fallback
-// and SMS routing afterwards with Update.
+// /IncomingPhoneNumbers/{Local,Mobile,TollFree}. PhoneNumber is required;
+// the routing fields are the same as CreateIncomingPhoneNumberParams'.
 type CreateTypedIncomingPhoneNumberParams struct {
-	PhoneNumber string  `form:"PhoneNumber"`
-	VoiceURL    *string `form:"VoiceUrl"`
-	VoiceMethod *string `form:"VoiceMethod"`
+	PhoneNumber          string  `form:"PhoneNumber"`
+	VoiceURL             *string `form:"VoiceUrl"`
+	VoiceMethod          *string `form:"VoiceMethod"`
+	VoiceFallbackURL     *string `form:"VoiceFallbackUrl"`
+	VoiceFallbackMethod  *string `form:"VoiceFallbackMethod"`
+	SmsURL               *string `form:"SmsUrl"`
+	SmsMethod            *string `form:"SmsMethod"`
+	SmsFallbackURL       *string `form:"SmsFallbackUrl"`
+	SmsFallbackMethod    *string `form:"SmsFallbackMethod"`
+	SmsApplicationSid    *string `form:"SmsApplicationSid"`
+	VoiceApplicationSid  *string `form:"VoiceApplicationSid"`
+	StatusCallback       *string `form:"StatusCallback"`
+	StatusCallbackMethod *string `form:"StatusCallbackMethod"`
+	VoiceCallerIDLookup  *bool   `form:"VoiceCallerIdLookup"`
 }
 
 func (p CreateTypedIncomingPhoneNumberParams) form() url.Values {
@@ -161,6 +173,11 @@ func (p CreateTypedIncomingPhoneNumberParams) form() url.Values {
 	v.Set("PhoneNumber", p.PhoneNumber)
 	setStringP(v, "VoiceUrl", p.VoiceURL)
 	setStringP(v, "VoiceMethod", p.VoiceMethod)
+	setStringP(v, "VoiceFallbackUrl", p.VoiceFallbackURL)
+	setStringP(v, "VoiceFallbackMethod", p.VoiceFallbackMethod)
+	setSmsRouting(v, p.SmsURL, p.SmsMethod, p.SmsFallbackURL, p.SmsFallbackMethod, p.SmsApplicationSid)
+	setStatusCallbackRouting(v, p.VoiceApplicationSid, p.StatusCallback, p.StatusCallbackMethod)
+	setBoolP(v, "VoiceCallerIdLookup", p.VoiceCallerIDLookup)
 	return v
 }
 
@@ -179,6 +196,7 @@ type UpdateIncomingPhoneNumberParams struct {
 	VoiceApplicationSid  *string `form:"VoiceApplicationSid"`
 	StatusCallback       *string `form:"StatusCallback"`
 	StatusCallbackMethod *string `form:"StatusCallbackMethod"`
+	VoiceCallerIDLookup  *bool   `form:"VoiceCallerIdLookup"`
 }
 
 func (p UpdateIncomingPhoneNumberParams) form() url.Values {
@@ -189,6 +207,7 @@ func (p UpdateIncomingPhoneNumberParams) form() url.Values {
 	setStringP(v, "VoiceFallbackMethod", p.VoiceFallbackMethod)
 	setSmsRouting(v, p.SmsURL, p.SmsMethod, p.SmsFallbackURL, p.SmsFallbackMethod, p.SmsApplicationSid)
 	setStatusCallbackRouting(v, p.VoiceApplicationSid, p.StatusCallback, p.StatusCallbackMethod)
+	setBoolP(v, "VoiceCallerIdLookup", p.VoiceCallerIDLookup)
 	return v
 }
 

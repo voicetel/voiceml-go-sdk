@@ -23,7 +23,7 @@ func TestPagerAllRangeOverFunc(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		sids = append(sids, call.Sid)
+		sids = append(sids, voiceml.StringValue(call.Sid))
 	}
 	if len(sids) != 3 {
 		t.Fatalf("got %v", sids)

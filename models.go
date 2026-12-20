@@ -131,3 +131,24 @@ func Int(i int) *int { return &i }
 // String returns a pointer to s. Use when constructing request structs with
 // optional string fields. (For required string fields, pass the value directly.)
 func String(s string) *string { return &s }
+
+// StringValue returns *p, or "" when p is nil (the server sent null or
+// omitted the field). Response fields the spec declares nullable are
+// pointers; use StringValue, BoolValue, IntValue or Value when the zero
+// value is an acceptable stand-in for null.
+func StringValue(p *string) string { return Value(p) }
+
+// BoolValue returns *p, or false when p is nil.
+func BoolValue(p *bool) bool { return Value(p) }
+
+// IntValue returns *p, or 0 when p is nil.
+func IntValue(p *int) int { return Value(p) }
+
+// Value returns *p, or the zero value of T when p is nil.
+func Value[T any](p *T) T {
+	if p == nil {
+		var zero T
+		return zero
+	}
+	return *p
+}
