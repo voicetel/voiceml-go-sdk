@@ -9810,22 +9810,7 @@
             ]
           },
           "category": {
-            "description": "The usage category. VoiceML reports exactly this set — the categories its product surface can accrue — each listed in every window even when zero, as the upstream API does.",
-            "enum": [
-              "calls",
-              "calls-inbound",
-              "calls-outbound",
-              "mms",
-              "mms-inbound",
-              "mms-outbound",
-              "sms",
-              "sms-inbound",
-              "sms-inbound-longcode",
-              "sms-outbound",
-              "sms-outbound-longcode",
-              "totalprice",
-              null
-            ],
+            "description": "The category of usage. For more information, see [Usage Categories](https://www.twilio.com/docs/usage/api/usage-record#usage-categories).",
             "type": [
               "string",
               "null"
@@ -10832,7 +10817,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.6"
+    "version": "0.9.7"
   },
   "openapi": "3.1.0",
   "paths": {

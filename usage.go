@@ -12,10 +12,9 @@ import (
 type UsageRecordsService struct{ c *Client }
 
 // UsageRecord is one category's usage over a window. Count, Usage and Price
-// are decimal strings as the API renders them. Category is one of calls,
-// calls-inbound, calls-outbound, mms, mms-inbound, mms-outbound, sms,
-// sms-inbound, sms-inbound-longcode, sms-outbound, sms-outbound-longcode or
-// totalprice.
+// are decimal strings as the API renders them. Category is an open string with
+// no SDK-side enum restriction; the API also permits null, which decodes as the
+// empty string.
 type UsageRecord struct {
 	AccountSid      string            `json:"account_sid"`
 	APIVersion      string            `json:"api_version"`
@@ -41,6 +40,7 @@ type UsageRecordList struct {
 }
 
 // ListUsageRecordsParams are the query params shared by every usage window.
+// Category is an open string sent verbatim, without SDK-side enum validation.
 // StartDate / EndDate are inclusive YYYY-MM-DD dates (see Date) or offsets
 // such as "-30days". IncludeSubaccounts is accepted but has no effect:
 // VoiceML accounts have no subaccounts.
