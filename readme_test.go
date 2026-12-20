@@ -75,7 +75,7 @@ func TestREADMESnippetsCompile(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	write("go.mod", fmt.Sprintf("module readme.example\n\ngo 1.21\n\nrequire github.com/voicetel/voiceml-go-sdk v0.0.0\n\nreplace github.com/voicetel/voiceml-go-sdk => %s\n", repo))
+	write("go.mod", fmt.Sprintf("module readme.example\n\ngo 1.26\n\nrequire github.com/voicetel/voiceml-go-sdk v0.0.0\n\nreplace github.com/voicetel/voiceml-go-sdk => %s\n", repo))
 	for i, m := range blocks {
 		code := m[1]
 		if strings.HasPrefix(strings.TrimSpace(code), "package main") {

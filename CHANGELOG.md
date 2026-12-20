@@ -6,7 +6,20 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
-## [0.9.8] - Unreleased
+## [0.9.9] - Unreleased
+
+Built against the canonical VoiceML OpenAPI 0.9.9 (346 operations;
+callBroadcast 05ac138d). The only SDK-visible change from 0.9.8 is a new
+recording-create request field.
+
+### Added
+
+- `StartRecordingParams.Trim` for POST /Calls/{sid}/Recordings: `trim-silence`
+  trims leading and trailing silence from the finished recording. The REST
+  default is `do-not-trim` (unlike the `<Record>` TwiML verb); any other value
+  trims nothing.
+
+## [0.9.8] - 2026-12-20
 
 Built against the canonical VoiceML OpenAPI 0.9.8 (346 operations;
 callBroadcast 1c81e1fa, fixture SHA-256 fb28d1cd…). Version 0.9.7 was never
