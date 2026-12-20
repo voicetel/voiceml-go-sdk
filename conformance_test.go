@@ -27,13 +27,14 @@ import (
 )
 
 type conformanceEntry struct {
-	Resource    string `json:"resource"`
-	Method      string `json:"method"`
-	Status      string `json:"status"`
-	OperationID string `json:"operation_id"`
-	ExampleName string `json:"example_name"`
-	Path        string `json:"path"`
-	File        string `json:"file"`
+	Resource    string            `json:"resource"`
+	Method      string            `json:"method"`
+	Status      string            `json:"status"`
+	OperationID string            `json:"operation_id"`
+	ExampleName string            `json:"example_name"`
+	Path        string            `json:"path"`
+	File        string            `json:"file"`
+	Headers     map[string]string `json:"headers"`
 }
 
 func TestTwilioFixtureConformance(t *testing.T) {
@@ -53,6 +54,15 @@ func TestTwilioFixtureConformance(t *testing.T) {
 	if len(entries) == 0 {
 		t.Fatal("empty fixture corpus")
 	}
+	errorCount := 0
+	for _, entry := range entries {
+		if fixtureStatus(t, entry) >= 400 {
+			errorCount++
+		}
+	}
+	if errorCount != len(expectedErrorFixtures) {
+		t.Fatalf("error fixture count = %d, want %d explicit expectations", errorCount, len(expectedErrorFixtures))
+	}
 
 	t.Logf("running conformance against %d fixtures from %s", len(entries), root)
 
@@ -66,6 +76,11 @@ func TestTwilioFixtureConformance(t *testing.T) {
 			data, err := os.ReadFile(filepath.Join(root, e.File))
 			if err != nil {
 				t.Fatalf("read fixture: %v", err)
+			}
+			status := fixtureStatus(t, e)
+			if status >= 400 {
+				assertErrorFixture(t, e, status, data)
+				return
 			}
 			target := pickConformanceTarget(e.OperationID)
 			if target == nil {
