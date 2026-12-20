@@ -60,6 +60,11 @@ type UpdateAccountParams struct {
 	AwsSecretAccessKey  *string
 	AwsKmsKeyID         *string
 	AllowCidr           []string
+	// RetentionBackupEnabled (VoiceML extension): upload each call, message,
+	// recording and payment record to the account's S3 bucket before
+	// retention deletes it. Takes effect only when the Aws* fields are
+	// complete. The server default is false.
+	RetentionBackupEnabled *bool
 }
 
 // body renders the update as the JSON object the endpoint accepts. JSON
@@ -92,6 +97,9 @@ func (p UpdateAccountParams) body() map[string]any {
 	put("AwsKmsKeyId", p.AwsKmsKeyID)
 	if p.AllowCidr != nil {
 		b["AllowCidr"] = p.AllowCidr
+	}
+	if p.RetentionBackupEnabled != nil {
+		b["RetentionBackupEnabled"] = *p.RetentionBackupEnabled
 	}
 	return b
 }

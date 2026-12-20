@@ -8,7 +8,8 @@ import (
 // QueuesService is the /Queues resource group plus queue members.
 type QueuesService struct{ c *Client }
 
-// Queue is a Twilio-compatible Queue resource.
+// Queue is a Twilio-compatible Queue resource. MaxSize is the maximum
+// number of calls that can be in the queue (default 1000, maximum 5000).
 type Queue struct {
 	Sid             string `json:"sid"`
 	AccountSid      string `json:"account_sid"`
@@ -46,7 +47,8 @@ type QueueMemberList struct {
 
 // CreateQueueParams is the body for POST /Queues. FriendlyName is required;
 // the server is idempotent on FriendlyName (creating with the same name
-// returns the existing queue).
+// returns the existing queue). MaxSize is 1-5000; omitted, the queue holds
+// up to 1000 calls.
 type CreateQueueParams struct {
 	FriendlyName string `form:"FriendlyName"`
 	MaxSize      *int   `form:"MaxSize"`
@@ -59,7 +61,8 @@ func (p CreateQueueParams) form() url.Values {
 	return v
 }
 
-// UpdateQueueParams is the body for POST /Queues/{sid}.
+// UpdateQueueParams is the body for POST /Queues/{sid}. MaxSize is 1-5000;
+// omitted, it is left unchanged.
 type UpdateQueueParams struct {
 	FriendlyName *string `form:"FriendlyName"`
 	MaxSize      *int    `form:"MaxSize"`

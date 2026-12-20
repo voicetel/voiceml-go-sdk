@@ -51,8 +51,8 @@ type MessagingService struct {
 	Usecase                   *string `json:"usecase"`
 	UseInboundWebhookOnNumber *bool   `json:"use_inbound_webhook_on_number"`
 	// AdvancedOptOut reports whether inbound webhooks carry
-	// OptOutType=START|STOP|HELP for keyword matches (a VoiceML extension,
-	// read-only over the API).
+	// OptOutType=START|STOP|HELP for keyword matches (a VoiceML extension;
+	// set it with the AdvancedOptOut create / update parameter).
 	AdvancedOptOut *bool `json:"advanced_opt_out,omitempty"`
 }
 
@@ -86,6 +86,9 @@ type CreateMessagingServiceParams struct {
 	ValidityPeriod            *int
 	Usecase                   *string
 	UseInboundWebhookOnNumber *bool
+	// AdvancedOptOut (VoiceML extension): when true, the inbound webhook
+	// carries OptOutType=START|STOP|HELP for keyword matches.
+	AdvancedOptOut *bool
 }
 
 func (p CreateMessagingServiceParams) form() url.Values {
@@ -107,6 +110,7 @@ func (p CreateMessagingServiceParams) form() url.Values {
 		ValidityPeriod:            p.ValidityPeriod,
 		Usecase:                   p.Usecase,
 		UseInboundWebhookOnNumber: p.UseInboundWebhookOnNumber,
+		AdvancedOptOut:            p.AdvancedOptOut,
 	})
 	return v
 }
@@ -130,6 +134,9 @@ type UpdateMessagingServiceParams struct {
 	ValidityPeriod            *int
 	Usecase                   *string
 	UseInboundWebhookOnNumber *bool
+	// AdvancedOptOut (VoiceML extension): when true, the inbound webhook
+	// carries OptOutType=START|STOP|HELP for keyword matches.
+	AdvancedOptOut *bool
 }
 
 func (p UpdateMessagingServiceParams) form() url.Values {
@@ -151,6 +158,7 @@ func (p UpdateMessagingServiceParams) form() url.Values {
 		ValidityPeriod:            p.ValidityPeriod,
 		Usecase:                   p.Usecase,
 		UseInboundWebhookOnNumber: p.UseInboundWebhookOnNumber,
+		AdvancedOptOut:            p.AdvancedOptOut,
 	})
 	return v
 }
@@ -173,6 +181,9 @@ type messagingServiceOptional struct {
 	ValidityPeriod            *int
 	Usecase                   *string
 	UseInboundWebhookOnNumber *bool
+	// AdvancedOptOut (VoiceML extension): when true, the inbound webhook
+	// carries OptOutType=START|STOP|HELP for keyword matches.
+	AdvancedOptOut *bool
 }
 
 func setMessagingServiceOptional(v url.Values, o messagingServiceOptional) {
@@ -191,6 +202,7 @@ func setMessagingServiceOptional(v url.Values, o messagingServiceOptional) {
 	setInt(v, "ValidityPeriod", o.ValidityPeriod)
 	setStr(v, "Usecase", o.Usecase)
 	setBool(v, "UseInboundWebhookOnNumber", o.UseInboundWebhookOnNumber)
+	setBool(v, "AdvancedOptOut", o.AdvancedOptOut)
 }
 
 // ---------------------------------------------------------------------------

@@ -57,8 +57,8 @@ type ParticipantList struct {
 	Participants []Participant `json:"participants"`
 }
 
-// EndConferenceParams is the body for POST /Conferences/{sid}. v1 supports
-// only Status="completed".
+// EndConferenceParams is the body End sends to POST /Conferences/{sid};
+// Status is "completed". Use Update for announcements.
 type EndConferenceParams struct {
 	Status string `form:"Status"`
 }
@@ -72,11 +72,23 @@ func (p EndConferenceParams) form() url.Values {
 // UpdateParticipantParams is the body for POST
 // /Conferences/{sid}/Participants/{call_sid}. At least one of Muted / Hold
 // must be set.
+//
+// AnnounceURL is played (audio) or run (TwiML with Play, Say, Pause or
+// Redirect) to the participant; the server refuses it before the conference
+// starts and while the participant is on hold. HoldURL is played or run
+// while the participant is on hold. AnnounceMethod defaults to POST and
+// HoldMethod to GET.
 type UpdateParticipantParams struct {
-	Muted          *bool   `form:"Muted"`
-	Hold           *bool   `form:"Hold"`
-	Coaching       *bool   `form:"Coaching"`
-	CallSidToCoach *string `form:"CallSidToCoach"`
+	Muted               *bool   `form:"Muted"`
+	Hold                *bool   `form:"Hold"`
+	Coaching            *bool   `form:"Coaching"`
+	CallSidToCoach      *string `form:"CallSidToCoach"`
+	AnnounceURL         *string `form:"AnnounceUrl"`
+	AnnounceMethod      *string `form:"AnnounceMethod"`
+	HoldURL             *string `form:"HoldUrl"`
+	HoldMethod          *string `form:"HoldMethod"`
+	BeepOnExit          *bool   `form:"BeepOnExit"`
+	EndConferenceOnExit *bool   `form:"EndConferenceOnExit"`
 }
 
 func (p UpdateParticipantParams) form() url.Values {
@@ -85,6 +97,30 @@ func (p UpdateParticipantParams) form() url.Values {
 	setBoolP(v, "Hold", p.Hold)
 	setBoolP(v, "Coaching", p.Coaching)
 	setStringP(v, "CallSidToCoach", p.CallSidToCoach)
+	setStringP(v, "AnnounceUrl", p.AnnounceURL)
+	setStringP(v, "AnnounceMethod", p.AnnounceMethod)
+	setStringP(v, "HoldUrl", p.HoldURL)
+	setStringP(v, "HoldMethod", p.HoldMethod)
+	setBoolP(v, "BeepOnExit", p.BeepOnExit)
+	setBoolP(v, "EndConferenceOnExit", p.EndConferenceOnExit)
+	return v
+}
+
+// UpdateConferenceParams is the body for POST /Conferences/{sid}. Every
+// field is optional: Status "completed" ends the conference; AnnounceURL is
+// played (audio) or run (TwiML with Play, Say, Pause or Redirect) to the
+// whole conference, fetched with AnnounceMethod (default POST).
+type UpdateConferenceParams struct {
+	Status         *string `form:"Status"`
+	AnnounceURL    *string `form:"AnnounceUrl"`
+	AnnounceMethod *string `form:"AnnounceMethod"`
+}
+
+func (p UpdateConferenceParams) form() url.Values {
+	v := url.Values{}
+	setStringP(v, "Status", p.Status)
+	setStringP(v, "AnnounceUrl", p.AnnounceURL)
+	setStringP(v, "AnnounceMethod", p.AnnounceMethod)
 	return v
 }
 
@@ -142,6 +178,45 @@ type CreateParticipantParams struct {
 	ConferenceStatusCallback       *string `form:"ConferenceStatusCallback"`
 	ConferenceStatusCallbackMethod *string `form:"ConferenceStatusCallbackMethod"`
 	ConferenceStatusCallbackEvent  *string `form:"ConferenceStatusCallbackEvent"`
+
+	// Conference settings, applied when this participant creates the
+	// conference. Beep is "true", "false", "onEnter" or "onExit";
+	// ConferenceRecord is "true", "false", "record-from-start" or
+	// "do-not-record"; ConferenceTrim is "trim-silence" or "do-not-trim";
+	// MaxParticipants is 2-250. WaitURL is played (audio) or run (TwiML)
+	// while the conference waits to start; an empty value plays nothing.
+	// ConferenceRecordingStatusCallbackEvent values are sent as repeated
+	// keys (in-progress, completed, failed, absent).
+	Beep                                    *string  `form:"Beep"`
+	WaitURL                                 *string  `form:"WaitUrl"`
+	WaitMethod                              *string  `form:"WaitMethod"`
+	MaxParticipants                         *int     `form:"MaxParticipants"`
+	ConferenceRecord                        *string  `form:"ConferenceRecord"`
+	ConferenceTrim                          *string  `form:"ConferenceTrim"`
+	ConferenceRecordingStatusCallback       *string  `form:"ConferenceRecordingStatusCallback"`
+	ConferenceRecordingStatusCallbackMethod *string  `form:"ConferenceRecordingStatusCallbackMethod"`
+	ConferenceRecordingStatusCallbackEvent  []string `form:"ConferenceRecordingStatusCallbackEvent"`
+
+	// Participant call recording. RecordingChannels is "mono" or "dual";
+	// RecordingTrack is "inbound", "outbound" or "both"; Trim is
+	// "trim-silence" or "do-not-trim".
+	Record                        *bool   `form:"Record"`
+	RecordingChannels             *string `form:"RecordingChannels"`
+	RecordingTrack                *string `form:"RecordingTrack"`
+	RecordingStatusCallback       *string `form:"RecordingStatusCallback"`
+	RecordingStatusCallbackMethod *string `form:"RecordingStatusCallbackMethod"`
+	Trim                          *string `form:"Trim"`
+
+	// Answering-machine detection on the participant's call (always
+	// asynchronous). MachineDetection is "Enable" or "DetectMessageEnd";
+	// the verdict is requested at AmdStatusCallback.
+	MachineDetection                   *string `form:"MachineDetection"`
+	MachineDetectionTimeout            *int    `form:"MachineDetectionTimeout"`
+	MachineDetectionSpeechThreshold    *int    `form:"MachineDetectionSpeechThreshold"`
+	MachineDetectionSpeechEndThreshold *int    `form:"MachineDetectionSpeechEndThreshold"`
+	MachineDetectionSilenceTimeout     *int    `form:"MachineDetectionSilenceTimeout"`
+	AmdStatusCallback                  *string `form:"AmdStatusCallback"`
+	AmdStatusCallbackMethod            *string `form:"AmdStatusCallbackMethod"`
 }
 
 func (p CreateParticipantParams) form() url.Values {
@@ -163,6 +238,30 @@ func (p CreateParticipantParams) form() url.Values {
 	setStringP(v, "ConferenceStatusCallback", p.ConferenceStatusCallback)
 	setStringP(v, "ConferenceStatusCallbackMethod", p.ConferenceStatusCallbackMethod)
 	setStringP(v, "ConferenceStatusCallbackEvent", p.ConferenceStatusCallbackEvent)
+	setStringP(v, "Beep", p.Beep)
+	setStringP(v, "WaitUrl", p.WaitURL)
+	setStringP(v, "WaitMethod", p.WaitMethod)
+	setIntP(v, "MaxParticipants", p.MaxParticipants)
+	setStringP(v, "ConferenceRecord", p.ConferenceRecord)
+	setStringP(v, "ConferenceTrim", p.ConferenceTrim)
+	setStringP(v, "ConferenceRecordingStatusCallback", p.ConferenceRecordingStatusCallback)
+	setStringP(v, "ConferenceRecordingStatusCallbackMethod", p.ConferenceRecordingStatusCallbackMethod)
+	for _, e := range p.ConferenceRecordingStatusCallbackEvent {
+		v.Add("ConferenceRecordingStatusCallbackEvent", e)
+	}
+	setBoolP(v, "Record", p.Record)
+	setStringP(v, "RecordingChannels", p.RecordingChannels)
+	setStringP(v, "RecordingTrack", p.RecordingTrack)
+	setStringP(v, "RecordingStatusCallback", p.RecordingStatusCallback)
+	setStringP(v, "RecordingStatusCallbackMethod", p.RecordingStatusCallbackMethod)
+	setStringP(v, "Trim", p.Trim)
+	setStringP(v, "MachineDetection", p.MachineDetection)
+	setIntP(v, "MachineDetectionTimeout", p.MachineDetectionTimeout)
+	setIntP(v, "MachineDetectionSpeechThreshold", p.MachineDetectionSpeechThreshold)
+	setIntP(v, "MachineDetectionSpeechEndThreshold", p.MachineDetectionSpeechEndThreshold)
+	setIntP(v, "MachineDetectionSilenceTimeout", p.MachineDetectionSilenceTimeout)
+	setStringP(v, "AmdStatusCallback", p.AmdStatusCallback)
+	setStringP(v, "AmdStatusCallbackMethod", p.AmdStatusCallbackMethod)
 	return v
 }
 
@@ -234,6 +333,21 @@ func (s *ConferencesService) End(ctx context.Context, conferenceSid string, para
 		method: "POST",
 		path:   s.c.pathf("Conferences", conferenceSid),
 		form:   body.form(),
+	}, &out)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// Update changes a conference: end it (Status "completed") or play an
+// announcement to every participant. POST /Conferences/{sid}.
+func (s *ConferencesService) Update(ctx context.Context, conferenceSid string, params UpdateConferenceParams) (*Conference, error) {
+	var out Conference
+	err := s.c.t.do(ctx, requestOpts{
+		method: "POST",
+		path:   s.c.pathf("Conferences", conferenceSid),
+		form:   params.form(),
 	}, &out)
 	if err != nil {
 		return nil, err

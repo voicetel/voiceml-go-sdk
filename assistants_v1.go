@@ -567,7 +567,7 @@ func (s *AssistantsV1Service) DeleteTool(ctx context.Context, toolID string) err
 func (s *AssistantsV1Service) ListAssistantTools(ctx context.Context, assistantID string, params V1PageParams) (*AssistantsV1ToolList, error) {
 	var out AssistantsV1ToolList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Tools"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Tools"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}
@@ -658,7 +658,7 @@ func (s *AssistantsV1Service) FetchKnowledgeStatus(ctx context.Context, knowledg
 func (s *AssistantsV1Service) ListKnowledgeChunks(ctx context.Context, knowledgeID string, params V1PageParams) (*AssistantsV1KnowledgeChunkList, error) {
 	var out AssistantsV1KnowledgeChunkList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Knowledge", knowledgeID, "Chunks"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Knowledge", knowledgeID, "Chunks"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}
@@ -670,7 +670,7 @@ func (s *AssistantsV1Service) ListKnowledgeChunks(ctx context.Context, knowledge
 func (s *AssistantsV1Service) ListAssistantKnowledge(ctx context.Context, assistantID string, params V1PageParams) (*AssistantsV1KnowledgeList, error) {
 	var out AssistantsV1KnowledgeList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Knowledge"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Knowledge"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}
@@ -710,7 +710,7 @@ func (s *AssistantsV1Service) SendMessage(ctx context.Context, assistantID strin
 func (s *AssistantsV1Service) ListSessions(ctx context.Context, params V1PageParams) (*AssistantsV1SessionList, error) {
 	var out AssistantsV1SessionList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Sessions"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Sessions"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}
@@ -732,7 +732,7 @@ func (s *AssistantsV1Service) FetchSession(ctx context.Context, sessionID string
 func (s *AssistantsV1Service) ListSessionMessages(ctx context.Context, sessionID string, params V1PageParams) (*AssistantsV1MessageList, error) {
 	var out AssistantsV1MessageList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Sessions", sessionID, "Messages"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Sessions", sessionID, "Messages"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}
@@ -745,7 +745,7 @@ func (s *AssistantsV1Service) ListSessionMessages(ctx context.Context, sessionID
 func (s *AssistantsV1Service) ListAssistantFeedback(ctx context.Context, assistantID string, params V1PageParams) (*AssistantsV1FeedbackList, error) {
 	var out AssistantsV1FeedbackList
 	if err := s.c.t.do(ctx, requestOpts{
-		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Feedbacks"), query: params.query(),
+		method: "GET", path: apiRoute("/v1", "Assistants", assistantID, "Feedbacks"), query: params.pageSizeQuery(),
 	}, &out); err != nil {
 		return nil, err
 	}

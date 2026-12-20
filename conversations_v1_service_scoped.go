@@ -566,9 +566,11 @@ func (p CreateServiceConversationWithParticipantsRequest) form() url.Values {
 // ListServiceParticipantConversationsParams is the query for GET
 // /v1/Services/{ChatServiceSid}/ParticipantConversations.
 type ListServiceParticipantConversationsParams struct {
-	Identity *string
-	Address  *string
-	PageSize *int
+	Identity  *string
+	Address   *string
+	PageSize  *int
+	Page      *int
+	PageToken *string
 }
 
 func (p ListServiceParticipantConversationsParams) query() url.Values {
@@ -582,6 +584,7 @@ func (p ListServiceParticipantConversationsParams) query() url.Values {
 	if p.PageSize != nil {
 		v.Set("PageSize", strconv.Itoa(*p.PageSize))
 	}
+	setCursor(v, p.Page, p.PageToken)
 	return v
 }
 
@@ -591,6 +594,8 @@ type ListServiceBindingsParams struct {
 	BindingType *string
 	Identity    *string
 	PageSize    *int
+	Page        *int
+	PageToken   *string
 }
 
 func (p ListServiceBindingsParams) query() url.Values {
@@ -604,6 +609,7 @@ func (p ListServiceBindingsParams) query() url.Values {
 	if p.PageSize != nil {
 		v.Set("PageSize", strconv.Itoa(*p.PageSize))
 	}
+	setCursor(v, p.Page, p.PageToken)
 	return v
 }
 

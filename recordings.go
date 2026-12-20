@@ -214,9 +214,35 @@ const maxAudioBytes = 1 << 30
 //
 // The caller must Close the returned Download's Body.
 func (s *RecordingsService) DownloadAudio(ctx context.Context, recordingSid string) (*Download, error) {
+	return s.DownloadAudioWithParams(ctx, recordingSid, nil)
+}
+
+// RecordingAudioParams are the query params for GET /Recordings/{sid}.wav.
+// RequestedChannels selects the presentation: 2 serves the dual-channel file
+// (400, code 16113, when the recording has none), 1 a mono downmix; absent
+// or any other integer serves the presentation the recording was created
+// with.
+type RecordingAudioParams struct {
+	RequestedChannels *int
+}
+
+func (p RecordingAudioParams) query() url.Values {
+	v := url.Values{}
+	setIntP(v, "RequestedChannels", p.RequestedChannels)
+	return v
+}
+
+// DownloadAudioWithParams is DownloadAudio with query params. Pass nil for
+// none. The caller must Close the returned Download's Body.
+func (s *RecordingsService) DownloadAudioWithParams(ctx context.Context, recordingSid string, params *RecordingAudioParams) (*Download, error) {
+	var q url.Values
+	if params != nil {
+		q = params.query()
+	}
 	return s.c.t.download(ctx, requestOpts{
 		method: "GET",
 		path:   s.c.pathfExt(".wav", "Recordings", recordingSid),
+		query:  q,
 		accept: "audio/*, */*",
 	})
 }

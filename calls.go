@@ -653,6 +653,16 @@ type Notification struct {
 	DateUpdated   string `json:"date_updated"`
 }
 
+// NotificationFetch is a Notification as a single fetch returns it: the
+// list fields plus the stored request / response detail, each nil when the
+// server stored none (JSON null).
+type NotificationFetch struct {
+	Notification
+	RequestVariables *string `json:"request_variables"`
+	ResponseBody     *string `json:"response_body"`
+	ResponseHeaders  *string `json:"response_headers"`
+}
+
 // NotificationList is the paginated /Notifications (account) and
 // /Calls/{sid}/Notifications response.
 type NotificationList struct {
@@ -722,8 +732,8 @@ func (s *CallsService) IterateNotifications(ctx context.Context, callSid string,
 
 // GetNotification fetches one notification recorded for this call.
 // GET /Calls/{sid}/Notifications/{sid}.
-func (s *CallsService) GetNotification(ctx context.Context, callSid, notificationSid string) (*Notification, error) {
-	var out Notification
+func (s *CallsService) GetNotification(ctx context.Context, callSid, notificationSid string) (*NotificationFetch, error) {
+	var out NotificationFetch
 	err := s.c.t.do(ctx, requestOpts{
 		method: "GET",
 		path:   s.c.pathf("Calls", callSid, "Notifications", notificationSid),

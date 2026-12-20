@@ -34,6 +34,9 @@ type Application struct {
 	DateCreated           string `json:"date_created"`
 	DateUpdated           string `json:"date_updated"`
 	URI                   string `json:"uri"`
+	// PublicApplicationConnectEnabled is the Twilio Connect marketplace
+	// flag; nil when the server sends null.
+	PublicApplicationConnectEnabled *bool `json:"public_application_connect_enabled"`
 }
 
 // ApplicationList is the paginated /Applications list response.
