@@ -156,6 +156,7 @@ type UpdateCallParams struct {
 	StatusCallback       *string  `form:"StatusCallback"`
 	StatusCallbackMethod *string  `form:"StatusCallbackMethod"`
 	StatusCallbackEvent  []string `form:"StatusCallbackEvent"`
+	TimeLimit            *int     `form:"TimeLimit"`
 }
 
 func (p UpdateCallParams) form() url.Values {
@@ -171,6 +172,7 @@ func (p UpdateCallParams) form() url.Values {
 	for _, s := range p.StatusCallbackEvent {
 		v.Add("StatusCallbackEvent", s)
 	}
+	setIntP(v, "TimeLimit", p.TimeLimit)
 	return v
 }
 
