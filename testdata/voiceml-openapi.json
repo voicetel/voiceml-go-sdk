@@ -10650,6 +10650,59 @@
         ],
         "type": "object"
       },
+      "VoiceV1ExportDay": {
+        "properties": {
+          "create_date": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "day": {
+            "format": "date",
+            "type": "string"
+          },
+          "friendly_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "redirect_to": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "VoiceV1ExportDayList": {
+        "properties": {
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/VoiceV1ExportDay"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/VoiceV1Meta"
+          }
+        },
+        "required": [
+          "days",
+          "meta"
+        ],
+        "type": "object"
+      },
       "VoiceV1IpRecord": {
         "properties": {
           "account_sid": {
@@ -10882,7 +10935,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.11"
+    "version": "0.9.12"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -22322,6 +22375,65 @@
         }
       ]
     },
+    "/v1/Archives/{Date}/Calls/{Sid}": {
+      "delete": {
+        "description": "Deletes the archived call record from Bulk Export. This does not\nalso delete the record from the Voice API. Unknown calls and\nrepeated deletion are idempotent 204 responses.\n",
+        "operationId": "voice.v1.archives.delete",
+        "responses": {
+          "204": {
+            "description": "The archived call was deleted or was already absent."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "20004 — the requested resource does not support the attempted HTTP method."
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Delete an archived call record from Bulk Export",
+        "tags": [
+          "VoiceV1ArchivedCall"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "The date of the Call in UTC.",
+          "in": "path",
+          "name": "Date",
+          "required": true,
+          "schema": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        {
+          "description": "The Twilio-provided Call SID to delete from Bulk Export.",
+          "in": "path",
+          "name": "Sid",
+          "required": true,
+          "schema": {
+            "pattern": "^CA[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/v1/Assistants": {
       "get": {
         "operationId": "assistants.v1.assistants.list",
@@ -26398,6 +26510,68 @@
           "VoiceV1HighriskSpecialPrefix"
         ]
       }
+    },
+    "/v1/Exports/Calls/Days": {
+      "get": {
+        "operationId": "voice.v1.exportDays.list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceV1ExportDayList"
+                }
+              }
+            },
+            "description": "A page of exported Calls days."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "List exported Calls days",
+        "tags": [
+          "VoiceV1ExportDay"
+        ]
+      }
+    },
+    "/v1/Exports/Calls/Days/{Day}": {
+      "get": {
+        "operationId": "voice.v1.exportDays.fetch",
+        "responses": {
+          "302": {
+            "description": "Redirect to a presigned gzip JSON-lines Day file."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Fetch a Calls Day file",
+        "tags": [
+          "VoiceV1ExportDay"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "The UTC day of the exported Calls file.",
+          "in": "path",
+          "name": "Day",
+          "required": true,
+          "schema": {
+            "format": "date",
+            "type": "string"
+          }
+        }
+      ]
     },
     "/v1/IpRecords": {
       "get": {
@@ -32698,6 +32872,16 @@
       "x-displayName": "Voice v1 / BulkCountryUpdates"
     },
     {
+      "description": "Delete an archived call record from Bulk Export under\n`/v1/Archives/{Date}/Calls/{Sid}`. This does not delete the live\nVoice API call record. Twilio-compatible tag.\n",
+      "name": "VoiceV1ArchivedCall",
+      "x-displayName": "Voice v1 / Archived Calls"
+    },
+    {
+      "description": "List and fetch gzip JSON-lines Calls Day files from Bulk Export.\nTwilio-compatible tag.\n",
+      "name": "VoiceV1ExportDay",
+      "x-displayName": "Voice v1 / Export Days"
+    },
+    {
       "description": "The Conversations v1 Conversation resource — create/list/fetch/\nupdate/delete under `/v1/Conversations` on the\nconversations.twilio.com surface. A stateful messaging thread. No\n`/Accounts/{AccountSid}` segment; account resolves from HTTP Basic\nauth. Twilio-compatible tag.\n",
       "name": "ConversationsV1Conversation",
       "x-displayName": "Conversations v1 / Conversations"
@@ -32996,7 +33180,10 @@
     },
     {
       "name": "Voice v1 — Archived Calls",
-      "tags": null
+      "tags": [
+        "VoiceV1ArchivedCall",
+        "VoiceV1ExportDay"
+      ]
     },
     {
       "name": "Conversations v1",
