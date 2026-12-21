@@ -239,7 +239,8 @@ type Client struct {
 	ConversationsV1 *ConversationsV1Service
 
 	// VoiceV1 — the Voice /v1 surface: ByocTrunks, ConnectionPolicies
-	// (+ nested Targets), DialingPermissions Settings, SourceIpMappings, IpRecords.
+	// (+ nested Targets), DialingPermissions Settings, SourceIpMappings, IpRecords,
+	// archived-call deletion, and Calls Day export list/fetch.
 	VoiceV1 *VoiceV1Service
 
 	// AssistantsV1 — the AI-Assistants surface under /v1/Assistants:

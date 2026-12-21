@@ -6,6 +6,21 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.12] - 2026-12-21
+
+Built against the canonical VoiceML OpenAPI 0.9.12 (197 paths, 349 operations;
+canonical snapshot SHA-256 3cb336e0cd924800f115af7d96371df3162a150b580ff4475e35befb3206d139,
+fixture SHA-256 d299809f…).
+
+### Added
+
+- `VoiceV1Service.DeleteArchivedCall` for `DELETE /v1/Archives/{Date}/Calls/{Sid}`.
+  It deletes only the archived Bulk Export record; unknown calls and repeated
+  deletion are idempotent `204` responses.
+- `VoiceV1Service.ListExportDays` and `VoiceV1Service.FetchExportDay` for
+  `GET /v1/Exports/Calls/Days` and `GET /v1/Exports/Calls/Days/{Day}`. The fetch
+  follows the presigned gzip JSON-lines redirect without forwarding credentials.
+
 ## [0.9.11] - 2026-12-21
 
 Built against the canonical VoiceML OpenAPI 0.9.11 (346 operations;

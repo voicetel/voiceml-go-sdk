@@ -59,6 +59,23 @@ func setCursor(v url.Values, page *int, pageToken *string) {
 // Response models.
 // ---------------------------------------------------------------------------
 
+// VoiceV1ExportDay describes one exported Calls Day file in Bulk Export.
+// CreateDate, FriendlyName and RedirectTo are nullable in the API response.
+type VoiceV1ExportDay struct {
+	CreateDate   *string `json:"create_date"`
+	Day          string  `json:"day"`
+	FriendlyName *string `json:"friendly_name"`
+	RedirectTo   *string `json:"redirect_to"`
+	ResourceType string  `json:"resource_type"`
+	Size         int     `json:"size"`
+}
+
+// VoiceV1ExportDayList is the paginated /v1/Exports/Calls/Days response.
+type VoiceV1ExportDayList struct {
+	Days []VoiceV1ExportDay `json:"days"`
+	Meta VoiceV1Meta        `json:"meta"`
+}
+
 // VoiceV1IpRecord is a standalone allowed source IP (IL...) bound to the
 // authenticated account. Pair with VoiceV1SourceIpMapping to route by source.
 type VoiceV1IpRecord struct {
@@ -402,6 +419,42 @@ func (p ListVoiceV1DialingPermissionsCountriesParams) query() url.Values {
 // c.VoiceV1. Methods are named verb+resource (Twilio-style) so the surface
 // stays flat for IDE discovery.
 type VoiceV1Service struct{ c *Client }
+
+// --- Archived Calls --------------------------------------------------------
+
+// DeleteArchivedCall deletes an archived call record from Bulk Export.
+// DELETE /v1/Archives/{Date}/Calls/{Sid}; Date is the call's UTC date. This
+// does not delete the live Voice API call record. Unknown calls and repeated
+// deletion are idempotent 204 responses.
+func (s *VoiceV1Service) DeleteArchivedCall(ctx context.Context, date, callSid string) error {
+	return s.c.t.do(ctx, requestOpts{
+		method: "DELETE", path: apiRoute("/v1", "Archives", date, "Calls", callSid),
+	}, nil)
+}
+
+// --- Export Days -----------------------------------------------------------
+
+// ListExportDays lists the available exported Calls Day files.
+// GET /v1/Exports/Calls/Days.
+func (s *VoiceV1Service) ListExportDays(ctx context.Context) (*VoiceV1ExportDayList, error) {
+	var out VoiceV1ExportDayList
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "Exports", "Calls", "Days"),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// FetchExportDay fetches the exported Calls Day file for day (UTC, YYYY-MM-DD).
+// GET /v1/Exports/Calls/Days/{Day} answers 302 to a presigned gzip JSON-lines
+// file. The SDK follows the redirect without your credentials; the caller must
+// Close the returned Download's Body.
+func (s *VoiceV1Service) FetchExportDay(ctx context.Context, day string) (*Download, error) {
+	return s.c.t.download(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "Exports", "Calls", "Days", day), accept: "*/*",
+	})
+}
 
 // --- IpRecords -------------------------------------------------------------
 

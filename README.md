@@ -2,7 +2,7 @@
 
 The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection API — with strongly-typed, context-aware Go.
 
-![Version](https://img.shields.io/badge/version-0.9.11-blue)
+![Version](https://img.shields.io/badge/version-0.9.12-blue)
 ![Go](https://img.shields.io/badge/go-1.26%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-green)
 ![Typed](https://img.shields.io/badge/typed-native%20structs-blue)
@@ -30,7 +30,7 @@ The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/
 
 ## ✨ Features
 
-- **Verified source snapshot:** at [`68af44d`](https://github.com/voicetel/voiceml-go-sdk/commit/68af44d8f8548b0ca3470fc09650ce0309c5fb19), the spec-driven contract test covers **346 of 346 operations** in the vendored OpenAPI 0.9.11 document (method, path, host, auth and every request parameter).
+- **Verified source snapshot:** canonical OpenAPI 0.9.12 (`3cb336e0…`); the spec-driven contract test covers **349 of 349 operations** in the vendored document (method, path, host, auth and every request parameter).
 - **Offline conformance:** **229/229 fixtures** pass (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - **Typed requests and responses** — a params struct per request and a Go struct per response. Optional request fields are pointers (`*bool`, `*string`, `*int`) so "not set" and "zero" stay distinct.
 - **Context-aware** — every method takes `context.Context` first; cancellation and deadlines propagate to the HTTP layer and are returned unchanged.
@@ -137,7 +137,7 @@ fmt.Println(voiceml.StringValue(acct.FriendlyName), acct.Status)
 | `c.Exports` | `/Exports` | daily archives: list, download |
 | `c.SIP` | `/SIP` | Domains, CredentialLists + Credentials, IpAccessControlLists + IpAddresses, Registrations, and the domain mappings (historical, Auth/Calls, Auth/Registrations) |
 | `c.RoutesV2` | `/v2` | Inbound Processing Region for SIP domains and phone numbers |
-| `c.VoiceV1` | `/v1` | BYOC trunks, connection policies + targets, dialing-permission settings, IP records, source-IP mappings |
+| `c.VoiceV1` | `/v1` | BYOC trunks, connection policies + targets, dialing-permission settings, IP records, source-IP mappings, archived-call deletion, Calls Day export list/fetch |
 | `c.ConversationsV1` | `/v1` (conversations host) | conversations, messages, participants, webhooks, receipts, roles, users, push credentials, configuration, addresses, services and their service-scoped resources |
 | `c.MessagingV1.Services` | `/v1/Services` (messaging host) | Messaging Services (`MG…`) CRUD and their sender pool (`ListPhoneNumbers`, `CreatePhoneNumber`, `FetchPhoneNumber`, `DeletePhoneNumber`) |
 | `c.AssistantsV1` | `/v1` | assistants, tools, knowledge, sessions, messages, feedback, policies |
