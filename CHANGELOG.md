@@ -6,7 +6,28 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
-## [0.9.9] - Unreleased
+## [0.9.11] - 2026-12-21
+
+Built against the canonical VoiceML OpenAPI 0.9.11 (346 operations;
+callBroadcast 05fcfa40, fixture SHA-256 0798892b…), including the 0.9.10
+Message Feedback contract update.
+
+### Added
+
+- `UpdateCallParams.TimeLimit` for POST /Calls/{sid}: optional integer that
+  re-arms the call's maximum duration from answer; `-1` removes the cap.
+- `CreateParticipantParams.Byoc` for conference participant create: optional
+  BYOC trunk SID used when `To` is a telephone number.
+
+### Changed
+
+- `CreateMessageFeedbackParams.Outcome` is now a required `string` (was
+  `*string`). Message Feedback create answers 200; a missing or invalid
+  `Outcome` is 400/70002 or 400/20001, and an unknown message is 400/code 0.
+- Documentation updates for Call `Byoc`/`AsyncAmd` and Stream/Siprec/
+  Transcription `Track`.
+
+## [0.9.9] - 2026-12-20
 
 Built against the canonical VoiceML OpenAPI 0.9.9 (346 operations;
 callBroadcast 05ac138d). The only SDK-visible change from 0.9.8 is a new

@@ -175,6 +175,7 @@ type CreateParticipantParams struct {
 	StatusCallback                 *string `form:"StatusCallback"`
 	StatusCallbackMethod           *string `form:"StatusCallbackMethod"`
 	StatusCallbackEvent            *string `form:"StatusCallbackEvent"`
+	Byoc                           *string `form:"Byoc"`
 	ConferenceStatusCallback       *string `form:"ConferenceStatusCallback"`
 	ConferenceStatusCallbackMethod *string `form:"ConferenceStatusCallbackMethod"`
 	ConferenceStatusCallbackEvent  *string `form:"ConferenceStatusCallbackEvent"`
@@ -235,6 +236,7 @@ func (p CreateParticipantParams) form() url.Values {
 	setStringP(v, "StatusCallback", p.StatusCallback)
 	setStringP(v, "StatusCallbackMethod", p.StatusCallbackMethod)
 	setStringP(v, "StatusCallbackEvent", p.StatusCallbackEvent)
+	setStringP(v, "Byoc", p.Byoc)
 	setStringP(v, "ConferenceStatusCallback", p.ConferenceStatusCallback)
 	setStringP(v, "ConferenceStatusCallbackMethod", p.ConferenceStatusCallbackMethod)
 	setStringP(v, "ConferenceStatusCallbackEvent", p.ConferenceStatusCallbackEvent)

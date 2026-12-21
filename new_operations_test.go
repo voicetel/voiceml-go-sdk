@@ -153,7 +153,7 @@ func TestNewOperationsWire(t *testing.T) {
 		{"monitor.v1.alerts.fetch", func() error { _, err := c.MonitorAlerts.Fetch(ctx, "NO1"); return err },
 			wireCall{"default", "GET", "/v1/Alerts/NO1", "", "", ""}},
 		{"messages.feedback.create", func() error {
-			_, err := c.Messages.CreateFeedback(ctx, "SM1", voiceml.CreateMessageFeedbackParams{Outcome: voiceml.String("confirmed")})
+			_, err := c.Messages.CreateFeedback(ctx, "SM1", voiceml.CreateMessageFeedbackParams{Outcome: "confirmed"})
 			return err
 		}, wireCall{"default", "POST", acct + "/Messages/SM1/Feedback.json", form, "Outcome=confirmed", ""}},
 		{"accounts.rotateKey", func() error { _, err := c.Accounts.RotateKey(ctx); return err },

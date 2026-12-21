@@ -103,7 +103,7 @@ func TestCreateFeedbackDecodes(t *testing.T) {
 	}, nil)
 	defer cleanup()
 	fb, err := c.Messages.CreateFeedback(context.Background(), "SM0123456789abcdef0123456789abcdef",
-		voiceml.CreateMessageFeedbackParams{Outcome: voiceml.String("confirmed")})
+		voiceml.CreateMessageFeedbackParams{Outcome: "confirmed"})
 	if err != nil {
 		t.Fatal(err)
 	}

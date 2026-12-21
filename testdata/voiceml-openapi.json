@@ -5325,7 +5325,8 @@
             "type": "string"
           },
           "AsyncAmd": {
-            "description": "Twilio compatibility — AMD on VoiceML is always async; this flag is accepted but redundant.",
+            "default": false,
+            "description": "`true` runs your TwiML at the answer and reports the detection to `AsyncAmdStatusCallback`. `false` runs it once the detection has a result, with `AnsweredBy` in the request.",
             "type": "boolean"
           },
           "AsyncAmdStatusCallback": {
@@ -5336,7 +5337,7 @@
             "type": "string"
           },
           "Byoc": {
-            "description": "Twilio BYOC Trunk SID. Accepted-and-ignored — VoiceML routes via gateways configured at deploy time.",
+            "description": "SID of a BYOC trunk (`BY...`) to route this call with, when `To` is a telephone number. A malformed SID answers 400/21300.",
             "type": "string"
           },
           "CallReason": {
@@ -9838,6 +9839,10 @@
             "description": "Swaps the live call's StatusCallback HTTP method.",
             "type": "string"
           },
+          "TimeLimit": {
+            "description": "Re-arms the call's maximum duration: an absolute cap counted from the ANSWER, accepted above the elapsed time and at most 14400; -1 removes the cap (#736).",
+            "type": "integer"
+          },
           "Twiml": {
             "description": "Inline TwiML body. Wins over `Url`.",
             "type": "string"
@@ -10877,7 +10882,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.9"
+    "version": "0.9.11"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -12543,7 +12548,7 @@
                     "type": "string"
                   },
                   "Track": {
-                    "description": "Accepted for SDK compatibility; not validated and (for Streams) not applied.",
+                    "description": "Accepted, but has no effect.",
                     "enum": [
                       "inbound_track",
                       "outbound_track",
@@ -12704,7 +12709,8 @@
                     "type": "string"
                   },
                   "Track": {
-                    "description": "Accepted for SDK compatibility; not validated and (for Streams) not applied.",
+                    "default": "inbound_track",
+                    "description": "Which audio the stream carries: the caller's (`inbound_track`), what the caller hears (`outbound_track`), or both, as separate media messages (`both_tracks`).",
                     "enum": [
                       "inbound_track",
                       "outbound_track",
@@ -12900,7 +12906,8 @@
                     "type": "string"
                   },
                   "Track": {
-                    "description": "Accepted for SDK compatibility; not validated and (for Streams) not applied.",
+                    "default": "both_tracks",
+                    "description": "Which audio is transcribed: the caller's (`inbound_track`), what the caller hears (`outbound_track`), or both (`both_tracks`).",
                     "enum": [
                       "inbound_track",
                       "outbound_track",
@@ -13619,6 +13626,10 @@
                   "Beep": {
                     "default": "true",
                     "description": "`true`, `false`, `onEnter` or `onExit`. Play a beep to the conference when the participant joins or leaves.",
+                    "type": "string"
+                  },
+                  "Byoc": {
+                    "description": "SID of a BYOC trunk (`BY...`) to route this call with, when `To` is a telephone number. A malformed SID answers 400/16002.",
                     "type": "string"
                   },
                   "CallSidToCoach": {
@@ -16456,7 +16467,7 @@
         }
       ],
       "post": {
-        "description": "Accepts a delivery-quality report for an outbound message and\nechoes it back as the Feedback resource, so SDK feedback flows\ncomplete against the documented `subresource_uris` link.\n",
+        "description": "Accepts a delivery-quality report for an outbound message and\nechoes it back as the Feedback resource, so SDK feedback flows\ncomplete against the documented `subresource_uris` link. A missing\n`Outcome` is 400 with code 70002; any value other than `confirmed`\nor `unconfirmed` is 400 with code 20001; an unknown message is 400\nwith code 0.\n",
         "operationId": "messages.feedback.create",
         "parameters": [
           {
@@ -16469,7 +16480,7 @@
               "schema": {
                 "properties": {
                   "Outcome": {
-                    "description": "Any value other than `confirmed`, including an omitted value, is echoed as `unconfirmed`; feedback is not persisted.",
+                    "description": "Required. `confirmed` or `unconfirmed`; feedback is not persisted.",
                     "enum": [
                       "confirmed",
                       "unconfirmed"
@@ -16477,6 +16488,9 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "Outcome"
+                ],
                 "type": "object"
               }
             },
@@ -16484,7 +16498,7 @@
               "schema": {
                 "properties": {
                   "Outcome": {
-                    "description": "Any value other than `confirmed`, including an omitted value, is echoed as `unconfirmed`; feedback is not persisted.",
+                    "description": "Required. `confirmed` or `unconfirmed`; feedback is not persisted.",
                     "enum": [
                       "confirmed",
                       "unconfirmed"
@@ -16492,14 +16506,17 @@
                     "type": "string"
                   }
                 },
+                "required": [
+                  "Outcome"
+                ],
                 "type": "object"
               }
             }
           },
-          "required": false
+          "required": true
         },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16507,7 +16524,7 @@
                 }
               }
             },
-            "description": "The created Feedback resource."
+            "description": "The Feedback resource."
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -32681,11 +32698,6 @@
       "x-displayName": "Voice v1 / BulkCountryUpdates"
     },
     {
-      "description": "The Voice v1 archived-call deletion endpoint —\n`DELETE /v1/Archives/{Date}/Calls/{Sid}`. Twilio-compatible tag.\n",
-      "name": "VoiceV1ArchivedCall",
-      "x-displayName": "Voice v1 / Archived Calls"
-    },
-    {
       "description": "The Conversations v1 Conversation resource — create/list/fetch/\nupdate/delete under `/v1/Conversations` on the\nconversations.twilio.com surface. A stateful messaging thread. No\n`/Accounts/{AccountSid}` segment; account resolves from HTTP Basic\nauth. Twilio-compatible tag.\n",
       "name": "ConversationsV1Conversation",
       "x-displayName": "Conversations v1 / Conversations"
@@ -32984,9 +32996,7 @@
     },
     {
       "name": "Voice v1 — Archived Calls",
-      "tags": [
-        "VoiceV1ArchivedCall"
-      ]
+      "tags": null
     },
     {
       "name": "Conversations v1",

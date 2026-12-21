@@ -226,15 +226,15 @@ type MessageFeedback struct {
 }
 
 // CreateMessageFeedbackParams is the body for POST
-// /Messages/{Sid}/Feedback.json. Outcome is "confirmed" or "unconfirmed";
-// any other value (or none) is treated as "unconfirmed" by the server.
+// /Messages/{Sid}/Feedback.json. Outcome is required and must be
+// "confirmed" or "unconfirmed".
 type CreateMessageFeedbackParams struct {
-	Outcome *string `form:"Outcome"`
+	Outcome string `form:"Outcome"`
 }
 
 func (p CreateMessageFeedbackParams) form() url.Values {
 	v := url.Values{}
-	setStringP(v, "Outcome", p.Outcome)
+	v.Set("Outcome", p.Outcome)
 	return v
 }
 
