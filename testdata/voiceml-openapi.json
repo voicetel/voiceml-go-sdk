@@ -2163,7 +2163,7 @@
       },
       "ConversationsV1ConfigAddressList": {
         "properties": {
-          "addresses": {
+          "address_configurations": {
             "items": {
               "$ref": "#/components/schemas/ConversationsV1ConfigAddress"
             },
@@ -2174,7 +2174,7 @@
           }
         },
         "required": [
-          "addresses",
+          "address_configurations",
           "meta"
         ],
         "type": "object"
@@ -2567,6 +2567,55 @@
         ],
         "type": "object"
       },
+      "ConversationsV1ConversationMessageChannelMetadata": {
+        "properties": {
+          "conversation_sid": {
+            "maxLength": 34,
+            "minLength": 34,
+            "pattern": "^CH[0-9a-fA-F]{32}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "message_sid": {
+            "maxLength": 34,
+            "minLength": 34,
+            "pattern": "^IM[0-9a-fA-F]{32}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "conversation_sid",
+          "message_sid",
+          "type",
+          "data",
+          "url"
+        ],
+        "type": "object"
+      },
       "ConversationsV1ConversationMessageList": {
         "properties": {
           "messages": {
@@ -2665,9 +2714,13 @@
               "failed",
               "delivered",
               "undelivered",
-              "sent"
+              "sent",
+              null
             ],
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "url": {
             "format": "uri",
@@ -3985,9 +4038,13 @@
               "failed",
               "delivered",
               "undelivered",
-              "sent"
+              "sent",
+              null
             ],
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "url": {
             "format": "uri",
@@ -9397,7 +9454,9 @@
         "description": "Single-use device provisioning activation code minted for one SIP\nCredential. VoiceML extension.\n",
         "properties": {
           "code": {
-            "example": "AB12-CD34",
+            "example": "AB23-CDEF",
+            "maxLength": 9,
+            "minLength": 9,
             "pattern": "^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$",
             "type": "string"
           },
@@ -10961,7 +11020,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.13"
+    "version": "0.9.16"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -25285,6 +25344,57 @@
         ]
       }
     },
+    "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata": {
+      "get": {
+        "description": "The channel data of a message. For a chat message `type` and `data`\nare null, as on live Twilio (2026-12-21).\n",
+        "operationId": "conversations.v1.conversations.messages.channelMetadata.fetch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ConversationMessageChannelMetadata"
+                }
+              }
+            },
+            "description": "The channel metadata."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Fetch a message's channel metadata",
+        "tags": [
+          "ConversationsV1ConversationMessageChannelMetadata"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "ConversationSid",
+          "required": true,
+          "schema": {
+            "pattern": "^CH[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "MessageSid",
+          "required": true,
+          "schema": {
+            "pattern": "^IM[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts": {
       "get": {
         "description": "Paginated list of the message's per-channel delivery receipts (read-only).",
@@ -25801,6 +25911,13 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "properties": {
+                  "Configuration.Filters": {
+                    "description": "Events sent to a `webhook` target; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "Configuration.FlowSid": {
                     "type": "string"
                   },
@@ -25813,6 +25930,13 @@
                   },
                   "Configuration.ReplayAfter": {
                     "type": "integer"
+                  },
+                  "Configuration.Triggers": {
+                    "description": "Words that fire a `trigger` target on onMessageAdded; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   },
                   "Configuration.Url": {
                     "type": "string"
@@ -25972,6 +26096,13 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "properties": {
+                  "Configuration.Filters": {
+                    "description": "Events sent to a `webhook` target; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "Configuration.FlowSid": {
                     "type": "string"
                   },
@@ -25981,6 +26112,17 @@
                       "POST"
                     ],
                     "type": "string"
+                  },
+                  "Configuration.ReplayAfter": {
+                    "description": "Accepted and ignored on an update, as on Twilio.",
+                    "type": "integer"
+                  },
+                  "Configuration.Triggers": {
+                    "description": "Words that fire a `trigger` target on onMessageAdded; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   },
                   "Configuration.Url": {
                     "type": "string"
@@ -29429,6 +29571,66 @@
         ]
       }
     },
+    "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata": {
+      "get": {
+        "description": "The channel data of a message. For a chat message `type` and `data`\nare null, as on live Twilio (2026-12-21).\n",
+        "operationId": "conversations.v1.services.conversations.messages.channelMetadata.fetch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ConversationMessageChannelMetadata"
+                }
+              }
+            },
+            "description": "The channel metadata."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Fetch a message's channel metadata",
+        "tags": [
+          "ConversationsV1ConversationMessageChannelMetadata"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "ChatServiceSid",
+          "required": true,
+          "schema": {
+            "pattern": "^IS[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "ConversationSid",
+          "required": true,
+          "schema": {
+            "pattern": "^CH[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "MessageSid",
+          "required": true,
+          "schema": {
+            "pattern": "^IM[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        }
+      ]
+    },
     "/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts": {
       "get": {
         "operationId": "conversations.v1.services.conversations.messages.receipts.list",
@@ -29898,6 +30100,13 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "properties": {
+                  "Configuration.Filters": {
+                    "description": "Events sent to a `webhook` target; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "Configuration.FlowSid": {
                     "type": "string"
                   },
@@ -29907,6 +30116,17 @@
                       "POST"
                     ],
                     "type": "string"
+                  },
+                  "Configuration.ReplayAfter": {
+                    "description": "Accepted and ignored on an update, as on Twilio.",
+                    "type": "integer"
+                  },
+                  "Configuration.Triggers": {
+                    "description": "Words that fire a `trigger` target on onMessageAdded; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   },
                   "Configuration.Url": {
                     "type": "string"
@@ -30045,6 +30265,13 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "properties": {
+                  "Configuration.Filters": {
+                    "description": "Events sent to a `webhook` target; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "Configuration.FlowSid": {
                     "type": "string"
                   },
@@ -30054,6 +30281,17 @@
                       "POST"
                     ],
                     "type": "string"
+                  },
+                  "Configuration.ReplayAfter": {
+                    "description": "Accepted and ignored on an update, as on Twilio.",
+                    "type": "integer"
+                  },
+                  "Configuration.Triggers": {
+                    "description": "Words that fire a `trigger` target on onMessageAdded; required for it.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
                   },
                   "Configuration.Url": {
                     "type": "string"
@@ -30894,6 +31132,141 @@
           }
         }
       ]
+    },
+    "/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}": {
+      "delete": {
+        "operationId": "conversations.v1.services.users.userConversations.delete",
+        "responses": {
+          "204": {
+            "description": "The user was removed from the conversation."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Remove a User from a service's Conversation",
+        "tags": [
+          "ConversationsV1ServiceUserConversation"
+        ]
+      },
+      "get": {
+        "operationId": "conversations.v1.services.users.userConversations.fetch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ServiceUserConversation"
+                }
+              }
+            },
+            "description": "The UserConversation."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Fetch a service-scoped User Conversation",
+        "tags": [
+          "ConversationsV1ServiceUserConversation"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "ChatServiceSid",
+          "required": true,
+          "schema": {
+            "pattern": "^IS[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "UserSid",
+          "required": true,
+          "schema": {
+            "pattern": "^US[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "ConversationSid",
+          "required": true,
+          "schema": {
+            "pattern": "^CH[0-9a-fA-F]{32}$",
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "conversations.v1.services.users.userConversations.update",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "LastReadMessageIndex": {
+                    "type": "integer"
+                  },
+                  "LastReadTimestamp": {
+                    "type": "string"
+                  },
+                  "NotificationLevel": {
+                    "enum": [
+                      "default",
+                      "muted"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ServiceUserConversation"
+                }
+              }
+            },
+            "description": "The updated UserConversation."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "summary": "Update a service-scoped User Conversation",
+        "tags": [
+          "ConversationsV1ServiceUserConversation"
+        ]
+      }
     },
     "/v1/Sessions": {
       "get": {
@@ -33008,6 +33381,11 @@
       "description": "The Conversations v1 Conversation Message Receipt resource —\nread-only list/fetch under\n`/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts`.\nPer-channel delivery receipts. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationMessageReceipt",
       "x-displayName": "Conversations v1 / Message Receipts"
+    },
+    {
+      "description": "The channel data of a Conversations message, under\n`/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/ChannelMetadata`.\nRead-only. Twilio-compatible tag.\n",
+      "name": "ConversationsV1ConversationMessageChannelMetadata",
+      "x-displayName": "Conversations v1 / Message Channel Metadata"
     },
     {
       "description": "The Conversations v1 Conversation Scoped Webhook resource —\ncreate/list/fetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Webhooks`. A conversation-scoped\nwebhook/trigger/studio target. Twilio-compatible tag.\n",

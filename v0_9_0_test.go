@@ -1014,7 +1014,7 @@ func TestConversationsV1Paths(t *testing.T) {
 			},
 		},
 		{
-			name: "ListConfigAddresses", listShape: map[string]any{"addresses": []any{}, "meta": map[string]any{}},
+			name: "ListConfigAddresses", listShape: map[string]any{"address_configurations": []any{}, "meta": map[string]any{}},
 			method: "GET", path: "/v1/Configuration/Addresses",
 			invoke: func(c *voiceml.Client) error {
 				_, err := c.ConversationsV1.ListConfigAddresses(context.Background(), voiceml.V1PageParams{})

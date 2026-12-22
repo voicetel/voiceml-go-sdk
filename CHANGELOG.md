@@ -6,6 +6,44 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.16] - 2026-12-22
+
+Built against the canonical VoiceML OpenAPI 0.9.16 (201 paths, 355 operations;
+canonical snapshot SHA-256 7c12f4e936b6905174dfcddd998a8d61d9882e025eb0220715269d88f8e8eff1;
+vendored fixture SHA-256 83f186d65a77fd566070c725fceb89ac23855bd47ebb48d4918a760928cefd2e
+after the established public base-URL substitution). This release includes the SDK-visible changes
+introduced in OpenAPI 0.9.14, 0.9.15 and 0.9.16.
+
+### Added
+
+- `FetchMessageChannelMetadata` and `FetchServiceMessageChannelMetadata` fetch account- and
+  service-scoped Message ChannelMetadata into the typed
+  `ConversationsV1ConversationMessageChannelMetadata` model on the Conversations host.
+- `FetchServiceUserConversation`, `UpdateServiceUserConversation` and
+  `DeleteServiceUserConversation` operate on
+  `/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}`. Updates use
+  `UpdateServiceUserConversationRequest`, with optional `LastReadMessageIndex`,
+  `LastReadTimestamp` and `NotificationLevel` fields, and return
+  `ConversationsV1ServiceUserConversation`.
+- Account- and service-scoped Conversation webhook create and update requests support repeated
+  `Configuration.Filters` and `Configuration.Triggers` plus `Configuration.ReplayAfter`. Their
+  dotted form names and value types match the API contract; updates accept `ReplayAfter` too.
+
+### Breaking changes
+
+- `ConversationsV1ConversationMessageReceipt.Status` and
+  `ConversationsV1ServiceConversationMessageReceipt.Status` are now `*string`, preserving an API
+  `null` distinctly from an empty status.
+- `ConversationsV1ConfigAddressList.Addresses` is replaced by `AddressConfigurations`, decoded
+  from the required `address_configurations` response property.
+
+### Changed
+
+- The SIP provisioning-code schema uses the valid `AB23-CDEF` example and documents its
+  nine-character minimum/maximum length and allowed-character pattern.
+- Contract expectations now cover all 355 operations across 201 paths. Exactly 55 operations
+  continue to declare `Idempotency-Key` support.
+
 ## [0.9.13] - 2026-12-22
 
 Built against the canonical VoiceML OpenAPI 0.9.13 (198 paths, 350 operations;

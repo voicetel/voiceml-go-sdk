@@ -109,7 +109,7 @@ type ConversationsV1ServiceConversationMessageReceipt struct {
 	MessageSid        *string `json:"message_sid"`
 	ChannelMessageSid *string `json:"channel_message_sid"`
 	ParticipantSid    *string `json:"participant_sid"`
-	Status            string  `json:"status"`
+	Status            *string `json:"status"`
 	ErrorCode         int     `json:"error_code"`
 	DateCreated       *string `json:"date_created"`
 	DateUpdated       *string `json:"date_updated"`
@@ -444,10 +444,13 @@ func (p UpdateServiceParticipantRequest) form() url.Values {
 // CreateServiceScopedWebhookRequest is the body for POST .../Webhooks.
 // Target is required.
 type CreateServiceScopedWebhookRequest struct {
-	Target               string  `form:"Target"`
-	ConfigurationURL     *string `form:"Configuration.Url"`
-	ConfigurationMethod  *string `form:"Configuration.Method"`
-	ConfigurationFlowSid *string `form:"Configuration.FlowSid"`
+	Target                   string   `form:"Target"`
+	ConfigurationURL         *string  `form:"Configuration.Url"`
+	ConfigurationMethod      *string  `form:"Configuration.Method"`
+	ConfigurationFlowSid     *string  `form:"Configuration.FlowSid"`
+	ConfigurationFilters     []string `form:"Configuration.Filters"`
+	ConfigurationTriggers    []string `form:"Configuration.Triggers"`
+	ConfigurationReplayAfter *int     `form:"Configuration.ReplayAfter"`
 }
 
 func (p CreateServiceScopedWebhookRequest) form() url.Values {
@@ -456,15 +459,21 @@ func (p CreateServiceScopedWebhookRequest) form() url.Values {
 	setStr(v, "Configuration.Url", p.ConfigurationURL)
 	setStr(v, "Configuration.Method", p.ConfigurationMethod)
 	setStr(v, "Configuration.FlowSid", p.ConfigurationFlowSid)
+	addStrings(v, "Configuration.Filters", p.ConfigurationFilters)
+	addStrings(v, "Configuration.Triggers", p.ConfigurationTriggers)
+	setInt(v, "Configuration.ReplayAfter", p.ConfigurationReplayAfter)
 	return v
 }
 
 // UpdateServiceScopedWebhookRequest is the body for POST
 // .../Webhooks/{WebhookSid}.
 type UpdateServiceScopedWebhookRequest struct {
-	ConfigurationURL     *string `form:"Configuration.Url"`
-	ConfigurationMethod  *string `form:"Configuration.Method"`
-	ConfigurationFlowSid *string `form:"Configuration.FlowSid"`
+	ConfigurationURL         *string  `form:"Configuration.Url"`
+	ConfigurationMethod      *string  `form:"Configuration.Method"`
+	ConfigurationFlowSid     *string  `form:"Configuration.FlowSid"`
+	ConfigurationFilters     []string `form:"Configuration.Filters"`
+	ConfigurationTriggers    []string `form:"Configuration.Triggers"`
+	ConfigurationReplayAfter *int     `form:"Configuration.ReplayAfter"`
 }
 
 func (p UpdateServiceScopedWebhookRequest) form() url.Values {
@@ -472,6 +481,9 @@ func (p UpdateServiceScopedWebhookRequest) form() url.Values {
 	setStr(v, "Configuration.Url", p.ConfigurationURL)
 	setStr(v, "Configuration.Method", p.ConfigurationMethod)
 	setStr(v, "Configuration.FlowSid", p.ConfigurationFlowSid)
+	addStrings(v, "Configuration.Filters", p.ConfigurationFilters)
+	addStrings(v, "Configuration.Triggers", p.ConfigurationTriggers)
+	setInt(v, "Configuration.ReplayAfter", p.ConfigurationReplayAfter)
 	return v
 }
 
@@ -533,6 +545,22 @@ func (p UpdateServiceUserRequest) form() url.Values {
 	setStr(v, "FriendlyName", p.FriendlyName)
 	setStr(v, "Attributes", p.Attributes)
 	setStr(v, "RoleSid", p.RoleSid)
+	return v
+}
+
+// UpdateServiceUserConversationRequest is the body for POST
+// /v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations/{ConversationSid}.
+type UpdateServiceUserConversationRequest struct {
+	LastReadMessageIndex *int    `form:"LastReadMessageIndex"`
+	LastReadTimestamp    *string `form:"LastReadTimestamp"`
+	NotificationLevel    *string `form:"NotificationLevel"`
+}
+
+func (p UpdateServiceUserConversationRequest) form() url.Values {
+	v := url.Values{}
+	setInt(v, "LastReadMessageIndex", p.LastReadMessageIndex)
+	setStr(v, "LastReadTimestamp", p.LastReadTimestamp)
+	setStr(v, "NotificationLevel", p.NotificationLevel)
 	return v
 }
 
@@ -798,6 +826,18 @@ func (s *ConversationsV1Service) DeleteServiceMessage(ctx context.Context, chatS
 	}, nil)
 }
 
+// FetchServiceMessageChannelMetadata retrieves channel-specific metadata for a
+// service-scoped Message.
+func (s *ConversationsV1Service) FetchServiceMessageChannelMetadata(ctx context.Context, chatServiceSid, conversationSid, messageSid string) (*ConversationsV1ConversationMessageChannelMetadata, error) {
+	var out ConversationsV1ConversationMessageChannelMetadata
+	if err := s.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "Services", chatServiceSid, "Conversations", conversationSid, "Messages", messageSid, "ChannelMetadata"),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // --- ServiceConversationMessageReceipt -------------------------------------
 
 // ListServiceMessageReceipts returns a single page of a service-scoped
@@ -959,7 +999,7 @@ func (s *ConversationsV1Service) ListServiceParticipantConversations(ctx context
 	return &out, nil
 }
 
-// --- ServiceUserConversation (list-only, nested under /Users/{UserSid}) ----
+// --- ServiceUserConversation (nested under /Users/{UserSid}) ----------------
 
 // ListServiceUserConversations returns a single page of a User's
 // conversations within a Chat Service realm.
@@ -971,6 +1011,37 @@ func (s *ConversationsV1Service) ListServiceUserConversations(ctx context.Contex
 		return nil, err
 	}
 	return &out, nil
+}
+
+// FetchServiceUserConversation retrieves a User's membership in a
+// service-scoped Conversation.
+func (s *ConversationsV1Service) FetchServiceUserConversation(ctx context.Context, chatServiceSid, userSid, conversationSid string) (*ConversationsV1ServiceUserConversation, error) {
+	var out ConversationsV1ServiceUserConversation
+	if err := s.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateServiceUserConversation updates a User's notification level and read
+// marker in a service-scoped Conversation.
+func (s *ConversationsV1Service) UpdateServiceUserConversation(ctx context.Context, chatServiceSid, userSid, conversationSid string, params UpdateServiceUserConversationRequest) (*ConversationsV1ServiceUserConversation, error) {
+	var out ConversationsV1ServiceUserConversation
+	if err := s.t.do(ctx, requestOpts{
+		method: "POST", path: apiRoute("/v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid), form: params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteServiceUserConversation removes a User from a service-scoped Conversation.
+func (s *ConversationsV1Service) DeleteServiceUserConversation(ctx context.Context, chatServiceSid, userSid, conversationSid string) error {
+	return s.t.do(ctx, requestOpts{
+		method: "DELETE", path: apiRoute("/v1", "Services", chatServiceSid, "Users", userSid, "Conversations", conversationSid),
+	}, nil)
 }
 
 // --- ServiceRole -----------------------------------------------------------
