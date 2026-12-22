@@ -11,7 +11,7 @@ import (
 func TestOpenAPI0913CreateProvisionCode(t *testing.T) {
 	payload := map[string]any{
 		"sid":        "PG77777777777777777777777777777777",
-		"code":       "AB12-CD34",
+		"code":       "AB23-CDEF",
 		"expires_at": "2027-01-21T10:00:00Z",
 	}
 	c, rec, done := newClient(t, []handlerStep{
@@ -29,7 +29,7 @@ func TestOpenAPI0913CreateProvisionCode(t *testing.T) {
 		t.Fatalf("CreateProvisionCode: %v", err)
 	}
 	if code.Sid != "PG77777777777777777777777777777777" ||
-		code.Code != "AB12-CD34" ||
+		code.Code != "AB23-CDEF" ||
 		code.ExpiresAt != "2027-01-21T10:00:00Z" {
 		t.Fatalf("CreateProvisionCode response = %+v", code)
 	}

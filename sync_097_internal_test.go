@@ -67,8 +67,8 @@ func TestIdempotencyKeyMatchesSpec(t *testing.T) {
 			}
 		}
 	}
-	if ops != 350 || declared == 0 {
-		t.Errorf("checked %d operations, %d declare the header", ops, declared)
+	if ops != 355 || declared != 55 {
+		t.Errorf("checked %d operations, %d declare the header; want 355 operations and 55 declaring operations", ops, declared)
 	}
 	t.Logf("%d of %d operations declare Idempotency-Key", declared, ops)
 }

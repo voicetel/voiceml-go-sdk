@@ -73,6 +73,16 @@ type ConversationsV1ConversationMessageList struct {
 	Meta     VoiceV1Meta                          `json:"meta"`
 }
 
+// ConversationsV1ConversationMessageChannelMetadata describes the channel-specific
+// data associated with a Conversation Message.
+type ConversationsV1ConversationMessageChannelMetadata struct {
+	ConversationSid *string        `json:"conversation_sid"`
+	MessageSid      *string        `json:"message_sid"`
+	Type            *string        `json:"type"`
+	Data            map[string]any `json:"data"`
+	URL             *string        `json:"url"`
+}
+
 // ConversationsV1ConversationParticipant is a chat or SMS participant in a
 // Conversation (MB...). Identity is set for chat; MessagingBinding is set
 // for SMS/WhatsApp.
@@ -106,7 +116,7 @@ type ConversationsV1ConversationMessageReceipt struct {
 	MessageSid        *string `json:"message_sid"`
 	ChannelMessageSid *string `json:"channel_message_sid"`
 	ParticipantSid    *string `json:"participant_sid"`
-	Status            string  `json:"status"`
+	Status            *string `json:"status"`
 	ErrorCode         int     `json:"error_code"`
 	DateCreated       *string `json:"date_created"`
 	DateUpdated       *string `json:"date_updated"`
@@ -243,8 +253,8 @@ type ConversationsV1ConfigAddress struct {
 
 // ConversationsV1ConfigAddressList is the paginated /v1/Configuration/Addresses response.
 type ConversationsV1ConfigAddressList struct {
-	Addresses []ConversationsV1ConfigAddress `json:"addresses"`
-	Meta      VoiceV1Meta                    `json:"meta"`
+	AddressConfigurations []ConversationsV1ConfigAddress `json:"address_configurations"`
+	Meta                  VoiceV1Meta                    `json:"meta"`
 }
 
 // ConversationsV1ParticipantConversation describes one participant's
@@ -486,11 +496,13 @@ func (p UpdateParticipantRequest) form() url.Values {
 // CreateScopedWebhookRequest is the body for POST
 // /v1/Conversations/{ConversationSid}/Webhooks. Target is required.
 type CreateScopedWebhookRequest struct {
-	Target                   string  `form:"Target"`
-	ConfigurationURL         *string `form:"Configuration.Url"`
-	ConfigurationMethod      *string `form:"Configuration.Method"`
-	ConfigurationFlowSid     *string `form:"Configuration.FlowSid"`
-	ConfigurationReplayAfter *int    `form:"Configuration.ReplayAfter"`
+	Target                   string   `form:"Target"`
+	ConfigurationURL         *string  `form:"Configuration.Url"`
+	ConfigurationMethod      *string  `form:"Configuration.Method"`
+	ConfigurationFlowSid     *string  `form:"Configuration.FlowSid"`
+	ConfigurationFilters     []string `form:"Configuration.Filters"`
+	ConfigurationTriggers    []string `form:"Configuration.Triggers"`
+	ConfigurationReplayAfter *int     `form:"Configuration.ReplayAfter"`
 }
 
 func (p CreateScopedWebhookRequest) form() url.Values {
@@ -499,6 +511,8 @@ func (p CreateScopedWebhookRequest) form() url.Values {
 	setStr(v, "Configuration.Url", p.ConfigurationURL)
 	setStr(v, "Configuration.Method", p.ConfigurationMethod)
 	setStr(v, "Configuration.FlowSid", p.ConfigurationFlowSid)
+	addStrings(v, "Configuration.Filters", p.ConfigurationFilters)
+	addStrings(v, "Configuration.Triggers", p.ConfigurationTriggers)
 	setInt(v, "Configuration.ReplayAfter", p.ConfigurationReplayAfter)
 	return v
 }
@@ -506,9 +520,12 @@ func (p CreateScopedWebhookRequest) form() url.Values {
 // UpdateScopedWebhookRequest is the body for POST
 // /v1/Conversations/{ConversationSid}/Webhooks/{WebhookSid}.
 type UpdateScopedWebhookRequest struct {
-	ConfigurationURL     *string `form:"Configuration.Url"`
-	ConfigurationMethod  *string `form:"Configuration.Method"`
-	ConfigurationFlowSid *string `form:"Configuration.FlowSid"`
+	ConfigurationURL         *string  `form:"Configuration.Url"`
+	ConfigurationMethod      *string  `form:"Configuration.Method"`
+	ConfigurationFlowSid     *string  `form:"Configuration.FlowSid"`
+	ConfigurationFilters     []string `form:"Configuration.Filters"`
+	ConfigurationTriggers    []string `form:"Configuration.Triggers"`
+	ConfigurationReplayAfter *int     `form:"Configuration.ReplayAfter"`
 }
 
 func (p UpdateScopedWebhookRequest) form() url.Values {
@@ -516,6 +533,9 @@ func (p UpdateScopedWebhookRequest) form() url.Values {
 	setStr(v, "Configuration.Url", p.ConfigurationURL)
 	setStr(v, "Configuration.Method", p.ConfigurationMethod)
 	setStr(v, "Configuration.FlowSid", p.ConfigurationFlowSid)
+	addStrings(v, "Configuration.Filters", p.ConfigurationFilters)
+	addStrings(v, "Configuration.Triggers", p.ConfigurationTriggers)
+	setInt(v, "Configuration.ReplayAfter", p.ConfigurationReplayAfter)
 	return v
 }
 
@@ -895,6 +915,17 @@ func (s *ConversationsV1Service) DeleteMessage(ctx context.Context, conversation
 	return s.t.do(ctx, requestOpts{
 		method: "DELETE", path: apiRoute("/v1", "Conversations", conversationSid, "Messages", messageSid),
 	}, nil)
+}
+
+// FetchMessageChannelMetadata retrieves a Message's channel-specific metadata.
+func (s *ConversationsV1Service) FetchMessageChannelMetadata(ctx context.Context, conversationSid, messageSid string) (*ConversationsV1ConversationMessageChannelMetadata, error) {
+	var out ConversationsV1ConversationMessageChannelMetadata
+	if err := s.t.do(ctx, requestOpts{
+		method: "GET", path: apiRoute("/v1", "Conversations", conversationSid, "Messages", messageSid, "ChannelMetadata"),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // --- Conversation Participants ---------------------------------------------
