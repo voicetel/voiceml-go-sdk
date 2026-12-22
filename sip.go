@@ -83,6 +83,15 @@ type SIPCredentialPage struct {
 	Credentials []SIPCredential `json:"credentials"`
 }
 
+// SIPProvisionCode is a single-use device provisioning activation code for one
+// SIP credential. This VoiceML extension returns the code once; ExpiresAt is
+// an RFC 3339 timestamp.
+type SIPProvisionCode struct {
+	Sid       string `json:"sid"`
+	Code      string `json:"code"`
+	ExpiresAt string `json:"expires_at"`
+}
+
 // SIPIpAccessControlList is a named bag of CIDR-bound IPs — "AL…".
 type SIPIpAccessControlList struct {
 	Sid             *string           `json:"sid"`
@@ -336,6 +345,19 @@ type UpdateSIPCredentialParams struct {
 func (p UpdateSIPCredentialParams) form() url.Values {
 	v := url.Values{}
 	v.Set("Password", p.Password)
+	return v
+}
+
+// CreateSIPProvisionCodeParams is the body for
+// POST .../Credentials/{Sid}/ProvisionCodes.json. Domain is required and
+// accepts either a bare label or a full <label>.vml.voice.tel name.
+type CreateSIPProvisionCodeParams struct {
+	Domain string `form:"Domain"`
+}
+
+func (p CreateSIPProvisionCodeParams) form() url.Values {
+	v := url.Values{}
+	v.Set("Domain", p.Domain)
 	return v
 }
 
@@ -851,6 +873,21 @@ func (s *SIPCredentialListsService) DeleteCredential(ctx context.Context, creden
 	return s.c.t.do(ctx, requestOpts{
 		method: "DELETE", path: s.c.pathf("SIP", "CredentialLists", credentialListSid, "Credentials", credentialSid),
 	}, nil)
+}
+
+// CreateProvisionCode mints a single-use 30-day activation code that lets a
+// SIP device configure itself through this VoiceML extension. Attach an
+// optional replay key to ctx with WithIdempotencyKey.
+func (s *SIPCredentialListsService) CreateProvisionCode(ctx context.Context, credentialListSid, credentialSid string, params CreateSIPProvisionCodeParams) (*SIPProvisionCode, error) {
+	var out SIPProvisionCode
+	if err := s.c.t.do(ctx, requestOpts{
+		method: "POST",
+		path:   s.c.pathf("SIP", "CredentialLists", credentialListSid, "Credentials", credentialSid, "ProvisionCodes"),
+		form:   params.form(),
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // ---------------------------------------------------------------------------
