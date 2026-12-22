@@ -9393,6 +9393,32 @@
         ],
         "type": "object"
       },
+      "SipProvisionCode": {
+        "description": "Single-use device provisioning activation code minted for one SIP\nCredential. VoiceML extension.\n",
+        "properties": {
+          "code": {
+            "example": "AB12-CD34",
+            "pattern": "^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$",
+            "type": "string"
+          },
+          "expires_at": {
+            "example": "2027-01-21T10:00:00Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "sid": {
+            "example": "PG0123456789abcdef0123456789abcdef",
+            "pattern": "^PG[0-9a-f]{32}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sid",
+          "code",
+          "expires_at"
+        ],
+        "type": "object"
+      },
       "SipRegistration": {
         "properties": {
           "active_call": {
@@ -10935,7 +10961,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.12"
+    "version": "0.9.13"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -18803,6 +18829,88 @@
           }
         },
         "summary": "Update a SIP Credential (rotate Password; Username is immutable)",
+        "tags": [
+          "Api20100401SipCredential"
+        ]
+      }
+    },
+    "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes.json": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AccountSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipParentCredentialListSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipCredentialSid"
+        }
+      ],
+      "post": {
+        "description": "VoiceML extension: mints a single-use activation code that lets a\nSIP device configure itself through `POST /v1/provision`. The code\nis valid for 30 days and can be redeemed by one device. Not part of\nTwilio's API surface.\n",
+        "operationId": "sip_credentials.provision_codes.create",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "Domain": {
+                    "description": "Bare provisioning domain label under vml.voice.tel (for example `acme`), or the full `<label>.vml.voice.tel` name.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SipProvisionCode"
+                }
+              }
+            },
+            "description": "Provisioning activation code (shown once)."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/IdempotencyConflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Provisioning is not enabled or SIP credentials are not configured."
+          }
+        },
+        "summary": "Mint a device provisioning activation code for a SIP Credential",
         "tags": [
           "Api20100401SipCredential"
         ]

@@ -1,4 +1,4 @@
-// SIP Trunking smoke tests — verify wire shapes for all 45 SIP operations.
+// SIP Trunking smoke tests — verify wire shapes for all 46 SIP operations.
 
 package voiceml_test
 
