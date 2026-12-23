@@ -6,6 +6,21 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.18] - 2026-12-23
+
+This release includes the canonical 0.9.18 API changes.
+
+### Changed
+
+- Messaging Service `inbound_request_url`, `fallback_url`, and `status_callback`
+  are nullable until a request names them.
+- Messaging Service responses now include `links` and
+  `us_app_to_person_registered`.
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.18
+  (canonical snapshot SHA-256 `fc6d20a8236c8d7811d8d9248cab55c6265654582e135c7bdc02adbe6cd5a47c`;
+  vendored fixture SHA-256 `ef341c7028efe37568ae24e171aec9a6c1df06e9ef29768dad10357c26084eb1`),
+  covering 201 paths and 355 operations.
+
 ## [0.9.17] - 2026-12-22
 
 Built against canonical OpenAPI 0.9.17 (201 paths, 355 operations).

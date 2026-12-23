@@ -6509,7 +6509,11 @@
             "type": "boolean"
           },
           "fallback_url": {
-            "type": "string"
+            "description": "null until a request names it; \"\" once named empty (as on Twilio).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "friendly_name": {
             "type": "string"
@@ -6522,7 +6526,19 @@
             "type": "string"
           },
           "inbound_request_url": {
-            "type": "string"
+            "description": "null until a request names it; \"\" once named empty (as on Twilio).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "links": {
+            "additionalProperties": {
+              "format": "uri",
+              "type": "string"
+            },
+            "description": "The service's sub-resources: alpha_senders, channel_senders, destination_alpha_senders, messages, phone_numbers, short_codes, us_app_to_person, us_app_to_person_usecases.",
+            "type": "object"
           },
           "mms_converter": {
             "type": "boolean"
@@ -6546,7 +6562,11 @@
             "type": "boolean"
           },
           "status_callback": {
-            "type": "string"
+            "description": "null until a request names it; \"\" once named empty (as on Twilio).",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "sticky_sender": {
             "type": "boolean"
@@ -6557,6 +6577,9 @@
           "url": {
             "format": "uri",
             "type": "string"
+          },
+          "us_app_to_person_registered": {
+            "type": "boolean"
           },
           "use_inbound_webhook_on_number": {
             "type": "boolean"
@@ -11020,7 +11043,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML \u2014 Twilio-compatible REST API",
-    "version": "0.9.17"
+    "version": "0.9.18"
   },
   "openapi": "3.1.0",
   "paths": {

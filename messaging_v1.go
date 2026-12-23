@@ -53,7 +53,9 @@ type MessagingService struct {
 	// AdvancedOptOut reports whether inbound webhooks carry
 	// OptOutType=START|STOP|HELP for keyword matches (a VoiceML extension;
 	// set it with the AdvancedOptOut create / update parameter).
-	AdvancedOptOut *bool `json:"advanced_opt_out,omitempty"`
+	AdvancedOptOut          *bool             `json:"advanced_opt_out,omitempty"`
+	Links                   map[string]string `json:"links"`
+	UsAppToPersonRegistered *bool             `json:"us_app_to_person_registered"`
 }
 
 // MessagingServiceList is the paginated /v1/Services response on the messaging
