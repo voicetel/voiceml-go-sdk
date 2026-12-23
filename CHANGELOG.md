@@ -6,6 +6,19 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.17] - 2026-12-22
+
+Built against canonical OpenAPI 0.9.17 (201 paths, 355 operations).
+
+### Changed
+
+- Archive deletion (`DELETE /v1/Archives/{Date}/Calls/{Sid}`) is documented as
+  asynchronous: a 204 acknowledges the deletion and the archive files are
+  rewritten asynchronously. The operation also documents a 503 response when
+  archive deletion is not configured on the deployment.
+- `GET /v1/Exports/Calls/Days` documents a 404 response when the deployment has
+  no exported-day store.
+
 ## [0.9.16] - 2026-12-22
 
 Built against the canonical VoiceML OpenAPI 0.9.16 (201 paths, 355 operations;

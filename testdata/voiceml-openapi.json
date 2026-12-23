@@ -12,7 +12,7 @@
         }
       },
       "ApplicationSid": {
-        "description": "Twilio-compatible Application SID — literal \"AP\" + 32 hex chars\n(34 total). Server-generated on `POST /Applications`.\n",
+        "description": "Twilio-compatible Application SID \u2014 literal \"AP\" + 32 hex chars\n(34 total). Server-generated on `POST /Applications`.\n",
         "in": "path",
         "name": "ApplicationSid",
         "required": true,
@@ -32,7 +32,7 @@
         }
       },
       "ConferenceSid": {
-        "description": "Twilio-compatible Conference SID — literal `CF` + 32 hex chars\n(34 total). Server-generated lazily on first\n`<Dial><Conference>` dispatch (or on first appearance in\na `GET /Conferences` list); cleared when the conference\nends. The v0.19.x namespaced form\n(`<AccountSid>__<friendly>`) is still accepted on input\nfor migration safety, but the response always emits the\nCF shape.\n",
+        "description": "Twilio-compatible Conference SID \u2014 literal `CF` + 32 hex chars\n(34 total). Server-generated lazily on first\n`<Dial><Conference>` dispatch (or on first appearance in\na `GET /Conferences` list); cleared when the conference\nends. The v0.19.x namespaced form\n(`<AccountSid>__<friendly>`) is still accepted on input\nfor migration safety, but the response always emits the\nCF shape.\n",
         "in": "path",
         "name": "ConferenceSid",
         "required": true,
@@ -95,7 +95,7 @@
         }
       },
       "PhoneNumberSid": {
-        "description": "Twilio-compatible IncomingPhoneNumber identifier — literal `PN` +\n32 lowercase hex characters (34 total). Server-generated when\nthe DID is first claimed by an account; stable for the row's\nlifetime on this account. The legacy E.164 path shape\n(`/IncomingPhoneNumbers/+14155550100`) is still accepted on\ninput during the v0.5.x soft-transition window — same\nprecedent as `ConferenceSid` which accepts both canonical and\nlegacy forms. Responses always emit the `PN…` form on the\n`sid` field regardless of which key resolved the request.\n",
+        "description": "Twilio-compatible IncomingPhoneNumber identifier \u2014 literal `PN` +\n32 lowercase hex characters (34 total). Server-generated when\nthe DID is first claimed by an account; stable for the row's\nlifetime on this account. The legacy E.164 path shape\n(`/IncomingPhoneNumbers/+14155550100`) is still accepted on\ninput during the v0.5.x soft-transition window \u2014 same\nprecedent as `ConferenceSid` which accepts both canonical and\nlegacy forms. Responses always emit the `PN\u2026` form on the\n`sid` field regardless of which key resolved the request.\n",
         "in": "path",
         "name": "PhoneNumberSid",
         "required": true,
@@ -105,7 +105,7 @@
         }
       },
       "QueueSid": {
-        "description": "Twilio-compatible Queue SID — literal \"QU\" + 32 hex chars (34\ntotal). Server-generated on `POST /Queues`.\n",
+        "description": "Twilio-compatible Queue SID \u2014 literal \"QU\" + 32 hex chars (34\ntotal). Server-generated on `POST /Queues`.\n",
         "in": "path",
         "name": "QueueSid",
         "required": true,
@@ -135,7 +135,7 @@
         }
       },
       "SipCredentialListSid": {
-        "description": "Twilio-compatible SIP CredentialList SID — literal \"CL\" + 32 hex\nchars (34 total). Server-generated on `POST /SIP/CredentialLists`.\nAlso names the parent list in the Credentials sub-resource path.\n",
+        "description": "Twilio-compatible SIP CredentialList SID \u2014 literal \"CL\" + 32 hex\nchars (34 total). Server-generated on `POST /SIP/CredentialLists`.\nAlso names the parent list in the Credentials sub-resource path.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -145,7 +145,7 @@
         }
       },
       "SipCredentialSid": {
-        "description": "Twilio-compatible SIP Credential SID — literal \"CR\" + 32 hex\nchars (34 total). Server-generated on\n`POST /SIP/CredentialLists/{CredentialListSid}/Credentials`.\n",
+        "description": "Twilio-compatible SIP Credential SID \u2014 literal \"CR\" + 32 hex\nchars (34 total). Server-generated on\n`POST /SIP/CredentialLists/{CredentialListSid}/Credentials`.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -155,7 +155,7 @@
         }
       },
       "SipDomainSid": {
-        "description": "Twilio-compatible SIP Domain SID — literal \"SD\" + 32 hex chars\n(34 total). Server-generated on `POST /SIP/Domains`.\n",
+        "description": "Twilio-compatible SIP Domain SID \u2014 literal \"SD\" + 32 hex chars\n(34 total). Server-generated on `POST /SIP/Domains`.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -165,7 +165,7 @@
         }
       },
       "SipIpAccessControlListSid": {
-        "description": "Twilio-compatible SIP IpAccessControlList SID — literal \"AL\" +\n32 hex chars (34 total). Server-generated on\n`POST /SIP/IpAccessControlLists`. Also names the parent list in\nthe IpAddresses sub-resource path.\n",
+        "description": "Twilio-compatible SIP IpAccessControlList SID \u2014 literal \"AL\" +\n32 hex chars (34 total). Server-generated on\n`POST /SIP/IpAccessControlLists`. Also names the parent list in\nthe IpAddresses sub-resource path.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -175,7 +175,7 @@
         }
       },
       "SipIpAddressSid": {
-        "description": "Twilio-compatible SIP IpAddress SID — literal \"IP\" + 32 hex\nchars (34 total). Server-generated on\n`POST /SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses`.\n",
+        "description": "Twilio-compatible SIP IpAddress SID \u2014 literal \"IP\" + 32 hex\nchars (34 total). Server-generated on\n`POST /SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses`.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -185,7 +185,7 @@
         }
       },
       "SipMappingListSid": {
-        "description": "The mapped list's SID on a SIP Domain mapping leaf. A\nCredentialList mapping carries a `CL…` sid; an\nIpAccessControlList mapping carries an `AL…` sid. The mapping's\nown `sid` IS the mapped list's sid (Twilio semantics).\n",
+        "description": "The mapped list's SID on a SIP Domain mapping leaf. A\nCredentialList mapping carries a `CL\u2026` sid; an\nIpAccessControlList mapping carries an `AL\u2026` sid. The mapping's\nown `sid` IS the mapped list's sid (Twilio semantics).\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -195,7 +195,7 @@
         }
       },
       "SipParentCredentialListSid": {
-        "description": "Twilio-compatible SIP CredentialList SID — literal \"CL\" + 32 hex\nchars (34 total). Names the parent CredentialList in the\nCredentials sub-resource path. Matches Twilio's\n`CredentialListSid` path-parameter name.\n",
+        "description": "Twilio-compatible SIP CredentialList SID \u2014 literal \"CL\" + 32 hex\nchars (34 total). Names the parent CredentialList in the\nCredentials sub-resource path. Matches Twilio's\n`CredentialListSid` path-parameter name.\n",
         "in": "path",
         "name": "CredentialListSid",
         "required": true,
@@ -205,7 +205,7 @@
         }
       },
       "SipParentDomainSid": {
-        "description": "Twilio-compatible SIP Domain SID — literal \"SD\" + 32 hex chars\n(34 total). Names the parent Domain in a Domain mapping\nsub-resource path. Matches Twilio's `DomainSid` path-parameter\nname for the nested mapping surfaces.\n",
+        "description": "Twilio-compatible SIP Domain SID \u2014 literal \"SD\" + 32 hex chars\n(34 total). Names the parent Domain in a Domain mapping\nsub-resource path. Matches Twilio's `DomainSid` path-parameter\nname for the nested mapping surfaces.\n",
         "in": "path",
         "name": "DomainSid",
         "required": true,
@@ -215,7 +215,7 @@
         }
       },
       "SipParentIpAccessControlListSid": {
-        "description": "Twilio-compatible SIP IpAccessControlList SID — literal \"AL\" +\n32 hex chars (34 total). Names the parent IpAccessControlList in\nthe IpAddresses sub-resource path. Matches Twilio's\n`IpAccessControlListSid` path-parameter name.\n",
+        "description": "Twilio-compatible SIP IpAccessControlList SID \u2014 literal \"AL\" +\n32 hex chars (34 total). Names the parent IpAccessControlList in\nthe IpAddresses sub-resource path. Matches Twilio's\n`IpAccessControlListSid` path-parameter name.\n",
         "in": "path",
         "name": "IpAccessControlListSid",
         "required": true,
@@ -225,7 +225,7 @@
         }
       },
       "SubresourceSid": {
-        "description": "Twilio-compatible subresource SID — used by Streams (`MZ` prefix),\nSiprec (`SR` prefix), and Transcriptions (`GT` prefix). The\nregex covers all three subresources mounted under\n`/Calls/{CallSid}/{Streams|Siprec|Transcriptions}/{Sid}`.\n",
+        "description": "Twilio-compatible subresource SID \u2014 used by Streams (`MZ` prefix),\nSiprec (`SR` prefix), and Transcriptions (`GT` prefix). The\nregex covers all three subresources mounted under\n`/Calls/{CallSid}/{Streams|Siprec|Transcriptions}/{Sid}`.\n",
         "in": "path",
         "name": "Sid",
         "required": true,
@@ -703,7 +703,7 @@
             ]
           },
           "voice_url": {
-            "description": "TwiML URL fetched when <Dial><Application>SID</Application></Dial> dispatches. No web server needed — host your VoiceML documents free on voiceml.org's CDN.",
+            "description": "TwiML URL fetched when <Dial><Application>SID</Application></Dial> dispatches. No web server needed \u2014 host your VoiceML documents free on voiceml.org's CDN.",
             "example": "https://voiceml.org/your-app/voice.xml",
             "type": [
               "string",
@@ -1468,7 +1468,7 @@
             ]
           },
           "annotation": {
-            "description": "Twilio compatibility — always null. Returned by live Twilio on the Call resource though absent from twilio-oai (#51).",
+            "description": "Twilio compatibility \u2014 always null. Returned by live Twilio on the Call resource though absent from twilio-oai (#51).",
             "type": [
               "string",
               "null"
@@ -1571,7 +1571,7 @@
             ]
           },
           "group_sid": {
-            "description": "Twilio compatibility — always empty.",
+            "description": "Twilio compatibility \u2014 always empty.",
             "type": [
               "string",
               "null"
@@ -1585,7 +1585,7 @@
             ]
           },
           "phone_number_sid": {
-            "description": "Twilio compatibility — always empty.",
+            "description": "Twilio compatibility \u2014 always empty.",
             "type": [
               "string",
               "null"
@@ -1671,7 +1671,7 @@
             ]
           },
           "trunk_sid": {
-            "description": "Twilio compatibility — always empty.",
+            "description": "Twilio compatibility \u2014 always empty.",
             "type": [
               "string",
               "null"
@@ -1697,7 +1697,7 @@
         "type": "object"
       },
       "CallEvent": {
-        "description": "Twilio-compatible per-call lifecycle event (#15). One row per\nREST request/response against a call (create + each update),\nrecorded by recordCallEvent. List-only — Twilio's Events\nresource has no fetch-by-id operation.\n",
+        "description": "Twilio-compatible per-call lifecycle event (#15). One row per\nREST request/response against a call (create + each update),\nrecorded by recordCallEvent. List-only \u2014 Twilio's Events\nresource has no fetch-by-id operation.\n",
         "properties": {
           "request": {
             "properties": {
@@ -1808,7 +1808,7 @@
         "type": "object"
       },
       "CallPayment": {
-        "description": "<Pay> REST companion resource. Twilio's response shape is\nintentionally minimal — runtime config (chargeAmount,\npaymentConnector, validCardTypes, etc.) is captured server-side\nbut not echoed back, and unlike most 2010 subresources the\nPayment view carries NO api_version: Twilio's payment-resource\nproperty table + response example and twilio-go v1.32.0's\nApiV2010AccountCallPayments model both list exactly these six\nfields (#357). `status` is tracked server-side for lifecycle\nmanagement but is intentionally not echoed.\n",
+        "description": "<Pay> REST companion resource. Twilio's response shape is\nintentionally minimal \u2014 runtime config (chargeAmount,\npaymentConnector, validCardTypes, etc.) is captured server-side\nbut not echoed back, and unlike most 2010 subresources the\nPayment view carries NO api_version: Twilio's payment-resource\nproperty table + response example and twilio-go v1.32.0's\nApiV2010AccountCallPayments model both list exactly these six\nfields (#357). `status` is tracked server-side for lifecycle\nmanagement but is intentionally not echoed.\n",
         "properties": {
           "account_sid": {
             "type": [
@@ -1860,7 +1860,7 @@
         "type": "object"
       },
       "CallTranscription": {
-        "description": "Live per-call transcription resource (REST equivalent of\n`<Start><Transcription>`). Distinct from any post-recording\ntranscription resource — events are streamed via the\nStatusCallback URL while the call is live.\n",
+        "description": "Live per-call transcription resource (REST equivalent of\n`<Start><Transcription>`). Distinct from any post-recording\ntranscription resource \u2014 events are streamed via the\nStatusCallback URL while the call is live.\n",
         "properties": {
           "account_sid": {
             "type": [
@@ -1963,7 +1963,7 @@
             ]
           },
           "member_count": {
-            "description": "VoiceML extension — count of current participants. Always present; emitted as `0` on the synthesised end-conference response.",
+            "description": "VoiceML extension \u2014 count of current participants. Always present; emitted as `0` on the synthesised end-conference response.",
             "type": "integer"
           },
           "reason_conference_ended": {
@@ -1982,7 +1982,7 @@
             ]
           },
           "region": {
-            "description": "Twilio edge region label. Defaults to `us1`; reserved\nfor operator-overridable region taxonomy in a future\nrelease. Informational — VoiceML does not route\nby region today.\n",
+            "description": "Twilio edge region label. Defaults to `us1`; reserved\nfor operator-overridable region taxonomy in a future\nrelease. Informational \u2014 VoiceML does not route\nby region today.\n",
             "type": [
               "string",
               "null"
@@ -2009,7 +2009,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Map of `participants` and `recordings` URIs — Twilio-compatible.",
+            "description": "Map of `participants` and `recordings` URIs \u2014 Twilio-compatible.",
             "type": [
               "object",
               "null"
@@ -5378,7 +5378,7 @@
       "CreateCallRequest": {
         "properties": {
           "ApplicationSid": {
-            "description": "References a stored Application resource. Its `VoiceUrl` /\n`VoiceMethod` / `VoiceFallbackUrl` / `VoiceFallbackMethod` /\n`StatusCallback{,Method,Event}` fields fill any per-call\nrequest field that's empty. Per-call values always win —\nthe Application provides defaults, not overrides.\nCross-tenant Application lookups return 404 with the same\nshape as a nonexistent sid.\n",
+            "description": "References a stored Application resource. Its `VoiceUrl` /\n`VoiceMethod` / `VoiceFallbackUrl` / `VoiceFallbackMethod` /\n`StatusCallback{,Method,Event}` fields fill any per-call\nrequest field that's empty. Per-call values always win \u2014\nthe Application provides defaults, not overrides.\nCross-tenant Application lookups return 404 with the same\nshape as a nonexistent sid.\n",
             "type": "string"
           },
           "AsyncAmd": {
@@ -5410,7 +5410,7 @@
             "type": "string"
           },
           "CallerId": {
-            "description": "Twilio compatibility — accepted but ignored. VoiceML always uses `From` as the caller ID on the originating leg; `CallerId` does not override it.",
+            "description": "Twilio compatibility \u2014 accepted but ignored. VoiceML always uses `From` as the caller ID on the originating leg; `CallerId` does not override it.",
             "type": "string"
           },
           "ClientNotificationUrl": {
@@ -5493,7 +5493,7 @@
             "type": "string"
           },
           "RecordingTrack": {
-            "description": "`inbound` records only the audio the call receives, `outbound` only the audio it sends — always one channel; `both` (default) records both.",
+            "description": "`inbound` records only the audio the call receives, `outbound` only the audio it sends \u2014 always one channel; `both` (default) records both.",
             "enum": [
               "inbound",
               "outbound",
@@ -5502,7 +5502,7 @@
             "type": "string"
           },
           "SendDigits": {
-            "description": "DTMF burst played after answer — charset `0-9*#wW` (`w`=500ms, `W`=1s pause). Wired into the originate.",
+            "description": "DTMF burst played after answer \u2014 charset `0-9*#wW` (`w`=500ms, `W`=1s pause). Wired into the originate.",
             "type": "string"
           },
           "SipAuthPassword": {
@@ -5555,7 +5555,7 @@
             "type": "string"
           },
           "Twiml": {
-            "description": "Inline TwiML body — alternative to `Url`. If both are set,\n`Twiml` wins (matches Twilio's documented precedence).\n",
+            "description": "Inline TwiML body \u2014 alternative to `Url`. If both are set,\n`Twiml` wins (matches Twilio's documented precedence).\n",
             "type": "string"
           },
           "Url": {
@@ -5614,7 +5614,7 @@
         "type": "object"
       },
       "IncomingPhoneNumber": {
-        "description": "Tenant-self-serve view of an assigned DID. Twilio-compatible —\n`sid` is the canonical `PN`-prefixed opaque identifier (34 chars)\nand `phone_number` carries the E.164 form. These are distinct\nfields.\n\nThe full Twilio field set is documented here so strict-binding\nSDKs deserialize without throwing. Fields VoiceML doesn't track\n(regulatory, SMS, emergency, trunking) emit a Twilio-compat\ndefault — empty string, `null`, or the documented enum default.\nCustomer code that reads e.g. `number.capabilities.voice`\ntherefore works with the same SDK patterns on VoiceML and Twilio.\n",
+        "description": "Tenant-self-serve view of an assigned DID. Twilio-compatible \u2014\n`sid` is the canonical `PN`-prefixed opaque identifier (34 chars)\nand `phone_number` carries the E.164 form. These are distinct\nfields.\n\nThe full Twilio field set is documented here so strict-binding\nSDKs deserialize without throwing. Fields VoiceML doesn't track\n(regulatory, SMS, emergency, trunking) emit a Twilio-compat\ndefault \u2014 empty string, `null`, or the documented enum default.\nCustomer code that reads e.g. `number.capabilities.voice`\ntherefore works with the same SDK patterns on VoiceML and Twilio.\n",
         "properties": {
           "account_sid": {
             "pattern": "^AC[0-9a-f]{32}$",
@@ -5635,7 +5635,7 @@
             "type": "string"
           },
           "address_sid": {
-            "description": "Twilio-compatible: regulatory street-address resource. Not tracked by VoiceML — empty.",
+            "description": "Twilio-compatible: regulatory street-address resource. Not tracked by VoiceML \u2014 empty.",
             "type": [
               "string",
               "null"
@@ -5656,14 +5656,14 @@
             ]
           },
           "bundle_sid": {
-            "description": "Twilio-compatible: regulatory bundle. Not tracked — empty.",
+            "description": "Twilio-compatible: regulatory bundle. Not tracked \u2014 empty.",
             "type": [
               "string",
               "null"
             ]
           },
           "capabilities": {
-            "description": "Twilio-compatible: which channel types this DID supports. VoiceML is voice-only — `voice=true`, the rest `false`.",
+            "description": "Twilio-compatible: which channel types this DID supports. VoiceML is voice-only \u2014 `voice=true`, the rest `false`.",
             "properties": {
               "fax": {
                 "type": "boolean"
@@ -5704,7 +5704,7 @@
             ]
           },
           "emergency_address_sid": {
-            "description": "Twilio-compatible: E911 address resource. Not tracked — empty.",
+            "description": "Twilio-compatible: E911 address resource. Not tracked \u2014 empty.",
             "type": [
               "string",
               "null"
@@ -5733,14 +5733,14 @@
             "type": "string"
           },
           "friendly_name": {
-            "description": "Display name. VoiceML does not model a per-DID friendly name — always emitted empty and not settable via create or update.",
+            "description": "Display name. VoiceML does not model a per-DID friendly name \u2014 always emitted empty and not settable via create or update.",
             "type": [
               "string",
               "null"
             ]
           },
           "identity_sid": {
-            "description": "Twilio-compatible: business-identity resource. Not tracked — empty.",
+            "description": "Twilio-compatible: business-identity resource. Not tracked \u2014 empty.",
             "type": [
               "string",
               "null"
@@ -5760,7 +5760,7 @@
             ]
           },
           "phone_number": {
-            "description": "E.164 — leading `+`, 7-15 digits.",
+            "description": "E.164 \u2014 leading `+`, 7-15 digits.",
             "example": "+14155550100",
             "type": [
               "string",
@@ -5776,7 +5776,7 @@
             ]
           },
           "sms_application_sid": {
-            "description": "Twilio-compatible: linked `AP…` Application sid that supplies the SMS webhook config; when set, the application's `sms_*` fields win over this number's own.",
+            "description": "Twilio-compatible: linked `AP\u2026` Application sid that supplies the SMS webhook config; when set, the application's `sms_*` fields win over this number's own.",
             "type": [
               "string",
               "null"
@@ -5853,21 +5853,21 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Twilio's `{assigned_add_ons: …/IncomingPhoneNumbers/{Sid}/AssignedAddOns.json}` map.",
+            "description": "Twilio's `{assigned_add_ons: \u2026/IncomingPhoneNumbers/{Sid}/AssignedAddOns.json}` map.",
             "type": [
               "object",
               "null"
             ]
           },
           "trunk_sid": {
-            "description": "Twilio-compatible: SIP trunk routing. VoiceML uses gateway-config-driven trunking — emits empty.",
+            "description": "Twilio-compatible: SIP trunk routing. VoiceML uses gateway-config-driven trunking \u2014 emits empty.",
             "type": [
               "string",
               "null"
             ]
           },
           "type": {
-            "description": "Number class inferred from the E.164 number: US toll-free NPAs (800/833/844/855/866/877/888) → `toll-free`; every other number → `local`. `mobile` is never inferred and the empty string is never emitted.",
+            "description": "Number class inferred from the E.164 number: US toll-free NPAs (800/833/844/855/866/877/888) \u2192 `toll-free`; every other number \u2192 `local`. `mobile` is never inferred and the empty string is never emitted.",
             "enum": [
               "local",
               "mobile",
@@ -5881,21 +5881,21 @@
             ]
           },
           "uri": {
-            "description": "Path under `/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{Sid}.json` — uses the canonical PN sid form.",
+            "description": "Path under `/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{Sid}.json` \u2014 uses the canonical PN sid form.",
             "type": [
               "string",
               "null"
             ]
           },
           "voice_application_sid": {
-            "description": "Twilio-compatible: linked `AP…` Application sid that supplies voice_url. VoiceML's `<Dial><Application>` flow keeps the link on the Application resource, not here — emits empty.",
+            "description": "Twilio-compatible: linked `AP\u2026` Application sid that supplies voice_url. VoiceML's `<Dial><Application>` flow keeps the link on the Application resource, not here \u2014 emits empty.",
             "type": [
               "string",
               "null"
             ]
           },
           "voice_caller_id_lookup": {
-            "description": "Twilio-compatible: CNAM lookup flag. VoiceML doesn't perform CNAM — always `false`.",
+            "description": "Twilio-compatible: CNAM lookup flag. VoiceML doesn't perform CNAM \u2014 always `false`.",
             "type": [
               "boolean",
               "null"
@@ -5931,7 +5931,7 @@
             ]
           },
           "voice_receive_mode": {
-            "description": "Twilio-compatible: VoiceML routes inbound as voice only — always `voice`.",
+            "description": "Twilio-compatible: VoiceML routes inbound as voice only \u2014 always `voice`.",
             "enum": [
               "voice",
               "fax"
@@ -6096,7 +6096,7 @@
             ]
           },
           "content_type": {
-            "description": "MIME type of the media (image/jpeg, image/png, …). Null when unknown at send time.",
+            "description": "MIME type of the media (image/jpeg, image/png, \u2026). Null when unknown at send time.",
             "type": [
               "string",
               "null"
@@ -6240,7 +6240,7 @@
             ]
           },
           "direction": {
-            "description": "All four values are live: `outbound-api` (REST send), `outbound-call` (message sent during a call), `outbound-reply` (reply to an inbound message — including the SIP MESSAGE hand-off of a messaging-TwiML `<Redirect>` to a `sip:`/`sips:` URI), `inbound` (received message).",
+            "description": "All four values are live: `outbound-api` (REST send), `outbound-call` (message sent during a call), `outbound-reply` (reply to an inbound message \u2014 including the SIP MESSAGE hand-off of a messaging-TwiML `<Redirect>` to a `sip:`/`sips:` URI), `inbound` (received message).",
             "enum": [
               "outbound-api",
               "outbound-call",
@@ -6257,7 +6257,7 @@
             ]
           },
           "error_message": {
-            "description": "Sanitised — never contains upstream URL or credentials.",
+            "description": "Sanitised \u2014 never contains upstream URL or credentials.",
             "type": [
               "string",
               "null"
@@ -6284,7 +6284,7 @@
             ]
           },
           "num_segments": {
-            "description": "Per-message segment count as Twilio surfaces it — string-typed wire format.",
+            "description": "Per-message segment count as Twilio surfaces it \u2014 string-typed wire format.",
             "type": [
               "string",
               "null"
@@ -7131,7 +7131,7 @@
             ]
           },
           "label": {
-            "description": "Optional tag set via `<Conference participantLabel=…>`. Empty when not set.",
+            "description": "Optional tag set via `<Conference participantLabel=\u2026>`. Empty when not set.",
             "type": [
               "string",
               "null"
@@ -8062,14 +8062,14 @@
             ]
           },
           "error_code": {
-            "description": "Twilio-compatible per-call error code for failed\nrecordings. `null` (the common case) means no error;\nnon-zero values reference twilio.com/docs/api/errors.\nThe wire shape uses `null`, never `0` — strict-mode SDK\ndeserialisers expect null on the no-error path.\n",
+            "description": "Twilio-compatible per-call error code for failed\nrecordings. `null` (the common case) means no error;\nnon-zero values reference twilio.com/docs/api/errors.\nThe wire shape uses `null`, never `0` \u2014 strict-mode SDK\ndeserialisers expect null on the no-error path.\n",
             "type": [
               "integer",
               "null"
             ]
           },
           "media_url": {
-            "description": "Twilio-compatible URL for the recording audio.\nVoiceML serves the WAV at `/Accounts/{AccountSid}/Recordings/{Sid}.wav`\n— emitted here so strict-binding SDK clients (e.g.\ntwilio-csharp's `recording.MediaUrl`) bind cleanly without\nnull-deref. Same auth requirements as the resource itself.\n",
+            "description": "Twilio-compatible URL for the recording audio.\nVoiceML serves the WAV at `/Accounts/{AccountSid}/Recordings/{Sid}.wav`\n\u2014 emitted here so strict-binding SDK clients (e.g.\ntwilio-csharp's `recording.MediaUrl`) bind cleanly without\nnull-deref. Same auth requirements as the resource itself.\n",
             "type": [
               "string",
               "null"
@@ -8117,7 +8117,7 @@
             ]
           },
           "status": {
-            "description": "Twilio-compatible enum. `failed` is intentionally absent — Twilio\ndoes not document it on Recording.status (failure of an Outbound\nrecording surfaces as `absent`). VoiceML production code only\nemits `completed`; the wider set is documented for SDK compatibility.\n",
+            "description": "Twilio-compatible enum. `failed` is intentionally absent \u2014 Twilio\ndoes not document it on Recording.status (failure of an Outbound\nrecording surfaces as `absent`). VoiceML production code only\nemits `completed`; the wider set is documented for SDK compatibility.\n",
             "enum": [
               "in-progress",
               "paused",
@@ -8160,7 +8160,7 @@
         "type": "object"
       },
       "RecordingList": {
-        "description": "Canonical Twilio pagination envelope for recording-list\nendpoints. Used by both the account-scoped `/Recordings`\nlist, the per-call `/Calls/{Sid}/Recordings` list, and the\nper-conference `/Conferences/{Sid}/Recordings` list — every\nSDK auto-paginator depends on the same fields.\n",
+        "description": "Canonical Twilio pagination envelope for recording-list\nendpoints. Used by both the account-scoped `/Recordings`\nlist, the per-call `/Calls/{Sid}/Recordings` list, and the\nper-conference `/Conferences/{Sid}/Recordings` list \u2014 every\nSDK auto-paginator depends on the same fields.\n",
         "properties": {
           "end": {
             "type": "integer"
@@ -8440,7 +8440,7 @@
             "type": "string"
           },
           "VoiceUrl": {
-            "description": "Default voice webhook URL for the account. No web server needed — host your VoiceML documents free on voiceml.org's CDN.",
+            "description": "Default voice webhook URL for the account. No web server needed \u2014 host your VoiceML documents free on voiceml.org's CDN.",
             "example": "https://voiceml.org/your-app/voice.xml",
             "format": "uri",
             "type": "string"
@@ -8474,7 +8474,7 @@
         "type": "object"
       },
       "ServicesSharedResponse": {
-        "description": "Either a Conversation Service (conversations.twilio.com) or a\nMessaging Service (messaging.twilio.com) — disambiguated on the\nwire by the sid prefix (IS vs MG). See MessagingService's\ndescription above.\n",
+        "description": "Either a Conversation Service (conversations.twilio.com) or a\nMessaging Service (messaging.twilio.com) \u2014 disambiguated on the\nwire by the sid prefix (IS vs MG). See MessagingService's\ndescription above.\n",
         "oneOf": [
           {
             "$ref": "#/components/schemas/ConversationsV1Service"
@@ -9875,7 +9875,7 @@
         "type": "object"
       },
       "UpdateCallRequest": {
-        "description": "POST /Calls/{Sid} body. The endpoint serves four intents:\n\n* `Status=completed|canceled` — terminate the live call.\n* `Twiml=<inline>` — execute inline TwiML on the live call;\n  wins over `Url` when both are present (matches Twilio).\n* `Url=…` (`Method`/`FallbackUrl`/`FallbackMethod`) — fetch\n  TwiML and execute on the live call. Falls through to\n  `FallbackUrl` on primary fetch/parse failure.\n* `StatusCallback*` — swap the live call's lifecycle-\n  callback wiring (URL / method / event-mask). Twilio\n  \"only-set fields\" precedence: empty fields preserve the\n  previous value; absent `StatusCallbackEvent` leaves the\n  existing event mask, present (one or more) replaces.\n\nPrecedence: Status wins over any TwiML source. The\nStatusCallback* update is independent and applies on every\nrequest that carries it (including the terminate path).\n",
+        "description": "POST /Calls/{Sid} body. The endpoint serves four intents:\n\n* `Status=completed|canceled` \u2014 terminate the live call.\n* `Twiml=<inline>` \u2014 execute inline TwiML on the live call;\n  wins over `Url` when both are present (matches Twilio).\n* `Url=\u2026` (`Method`/`FallbackUrl`/`FallbackMethod`) \u2014 fetch\n  TwiML and execute on the live call. Falls through to\n  `FallbackUrl` on primary fetch/parse failure.\n* `StatusCallback*` \u2014 swap the live call's lifecycle-\n  callback wiring (URL / method / event-mask). Twilio\n  \"only-set fields\" precedence: empty fields preserve the\n  previous value; absent `StatusCallbackEvent` leaves the\n  existing event mask, present (one or more) replaces.\n\nPrecedence: Status wins over any TwiML source. The\nStatusCallback* update is independent and applies on every\nrequest that carries it (including the terminate path).\n",
         "properties": {
           "FallbackMethod": {
             "default": "POST",
@@ -11013,14 +11013,14 @@
       "name": "VoiceTel",
       "url": "https://voiceml.voicetel.com"
     },
-    "description": "VoiceML exposes a Twilio-compatible REST + TwiML surface covering\nvoice (inbound + outbound calls, conferences, queues), SMS via the\nMessages resource, mid-call recording / SIPREC / real-time\ntranscription / `<Pay>` subresources, and the `IncomingPhoneNumbers`\n+ `Applications` configuration surfaces. Existing Twilio SDKs\n(`twilio-node`, `twilio-python`, `twilio-go`, ...) integrate with\nminimal migration effort. Authentication, error codes, and\npagination follow Twilio's documented conventions where supported.\n\nURL format: Twilio's canonical URL form ends with `.json` (e.g.\n`/Calls/{Sid}.json`). VoiceML accepts BOTH the `.json`-suffixed and\nthe unsuffixed form — the server strips a trailing `.json`/`.xml`/`.wav`\nsuffix before routing (see `WrapWithFormatSuffix`). The spec documents the\n`.json` form so SDKs generated against this spec produce\nTwilio-compatible URLs out of the box; existing clients that omit `.json`\ncontinue to work unchanged.\n\nAuthentication is per-tenant HTTP Basic:\n  * Username = `:AccountSid` (the URL path parameter, Twilio-format\n    AC + 32 hex chars). Same value the Twilio SDK validates in its\n    constructor — migration-compatible.\n  * Password = the per-account API key.\nThe same key is used to compute `X-Twilio-Signature` on outbound webhooks.\n\nAccount management (create / rotate / disable / delete) is NOT exposed on\nthis public listener — it lives on a private observability listener\ndocumented separately.\n",
+    "description": "VoiceML exposes a Twilio-compatible REST + TwiML surface covering\nvoice (inbound + outbound calls, conferences, queues), SMS via the\nMessages resource, mid-call recording / SIPREC / real-time\ntranscription / `<Pay>` subresources, and the `IncomingPhoneNumbers`\n+ `Applications` configuration surfaces. Existing Twilio SDKs\n(`twilio-node`, `twilio-python`, `twilio-go`, ...) integrate with\nminimal migration effort. Authentication, error codes, and\npagination follow Twilio's documented conventions where supported.\n\nURL format: Twilio's canonical URL form ends with `.json` (e.g.\n`/Calls/{Sid}.json`). VoiceML accepts BOTH the `.json`-suffixed and\nthe unsuffixed form \u2014 the server strips a trailing `.json`/`.xml`/`.wav`\nsuffix before routing (see `WrapWithFormatSuffix`). The spec documents the\n`.json` form so SDKs generated against this spec produce\nTwilio-compatible URLs out of the box; existing clients that omit `.json`\ncontinue to work unchanged.\n\nAuthentication is per-tenant HTTP Basic:\n  * Username = `:AccountSid` (the URL path parameter, Twilio-format\n    AC + 32 hex chars). Same value the Twilio SDK validates in its\n    constructor \u2014 migration-compatible.\n  * Password = the per-account API key.\nThe same key is used to compute `X-Twilio-Signature` on outbound webhooks.\n\nAccount management (create / rotate / disable / delete) is NOT exposed on\nthis public listener \u2014 it lives on a private observability listener\ndocumented separately.\n",
     "license": {
       "name": "MIT with Commons Clause",
       "url": "https://voicetel.com/legal/"
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
-    "title": "VoiceML — Twilio-compatible REST API",
-    "version": "0.9.16"
+    "title": "VoiceML \u2014 Twilio-compatible REST API",
+    "version": "0.9.17"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -11078,7 +11078,7 @@
         }
       ],
       "post": {
-        "description": "Persistent named TwiML+callback bundle — referenced by\n`<Dial><Application>AP…</Application></Dial>`. The agent's\nDial verb resolves the SID, fetches voice_url, and runs the\nreturned TwiML on the call leg.\n",
+        "description": "Persistent named TwiML+callback bundle \u2014 referenced by\n`<Dial><Application>AP\u2026</Application></Dial>`. The agent's\nDial verb resolves the SID, fetches voice_url, and runs the\nreturned TwiML on the call leg.\n",
         "operationId": "applications.create",
         "parameters": [
           {
@@ -11435,7 +11435,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update an Application (partial — only set fields are touched)",
+        "summary": "Update an Application (partial \u2014 only set fields are touched)",
         "tags": [
           "Api20100401Application"
         ]
@@ -11443,7 +11443,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Balance.json": {
       "get": {
-        "description": "Returns the account's current balance. VoiceML is operator-billed —\nthere is no per-tenant runtime balance ledger — so the balance is\nreported as a static zero in the account's currency. The response\nmirrors Twilio's Balance resource exactly.\n",
+        "description": "Returns the account's current balance. VoiceML is operator-billed \u2014\nthere is no per-tenant runtime balance ledger \u2014 so the balance is\nreported as a static zero in the account's currency. The response\nmirrors Twilio's Balance resource exactly.\n",
         "operationId": "balance.fetch",
         "responses": {
           "200": {
@@ -11629,7 +11629,7 @@
         }
       ],
       "post": {
-        "description": "Originates an outbound call. The `To` and `From`\nnumbers are validated and normalised to E.164 against the\nauthenticated tenant's `phone_regions` list — set per-account in\nthe admin API. Empty list disables validation; multi-region\ntenants accept numbers valid in any listed region.\n`MachineDetection` is optional; omitting it skips AMD entirely.\n",
+        "description": "Originates an outbound call. The `To` and `From`\nnumbers are validated and normalised to E.164 against the\nauthenticated tenant's `phone_regions` list \u2014 set per-account in\nthe admin API. Empty list disables validation; multi-region\ntenants accept numbers valid in any listed region.\n`MachineDetection` is optional; omitting it skips AMD entirely.\n",
         "operationId": "calls.create",
         "parameters": [
           {
@@ -11991,7 +11991,7 @@
         }
       ],
       "post": {
-        "description": "Initiates an agent-assisted PCI Pay session against the live\ncall leg, mirroring Twilio's payment-resource contract\n(fetched 2026-11-05): `IdempotencyKey` and `StatusCallback`\nare REQUIRED — a missing one answers 400 20001 \"Missing\nrequired parameter <name> in the post body\", and that check\nruns before the call lookup (live-captured order, #357). A\nrepeated create with the same IdempotencyKey replays the\noriginal payment resource.\n\nPer-tenant BYO is binding: the tenant's account row must have\n`pay_enabled = true` AND `stripe_secret_key` set (admin\nopt-in); otherwise every Payments request answers Twilio's\nlive 403 31403 \"Extension not enabled for this account\". No\nserver-level Stripe key fallback — multi-tenancy demands no\nfallback.\n\nThe runtime drives the live leg: Capture steps prompt + DTMF\ncapture through FreeSWITCH, Status=complete settles through\nthe tenant's Stripe connector (tokenize or charge), and every\nstep's outcome is delivered to the request's StatusCallback.\n",
+        "description": "Initiates an agent-assisted PCI Pay session against the live\ncall leg, mirroring Twilio's payment-resource contract\n(fetched 2026-11-05): `IdempotencyKey` and `StatusCallback`\nare REQUIRED \u2014 a missing one answers 400 20001 \"Missing\nrequired parameter <name> in the post body\", and that check\nruns before the call lookup (live-captured order, #357). A\nrepeated create with the same IdempotencyKey replays the\noriginal payment resource.\n\nPer-tenant BYO is binding: the tenant's account row must have\n`pay_enabled = true` AND `stripe_secret_key` set (admin\nopt-in); otherwise every Payments request answers Twilio's\nlive 403 31403 \"Extension not enabled for this account\". No\nserver-level Stripe key fallback \u2014 multi-tenancy demands no\nfallback.\n\nThe runtime drives the live leg: Capture steps prompt + DTMF\ncapture through FreeSWITCH, Status=complete settles through\nthe tenant's Stripe connector (tokenize or charge), and every\nstep's outcome is delivered to the request's StatusCallback.\n",
         "operationId": "payments.create",
         "parameters": [
           {
@@ -12016,7 +12016,7 @@
                     "type": "string"
                   },
                   "Confirmation": {
-                    "description": "Accepted for Twilio compatibility but not yet wired — currently a no-op.",
+                    "description": "Accepted for Twilio compatibility but not yet wired \u2014 currently a no-op.",
                     "type": "boolean"
                   },
                   "Currency": {
@@ -12042,7 +12042,7 @@
                     "type": "integer"
                   },
                   "Parameter": {
-                    "description": "Single-level JSON object passed to the payment connector. Accepted for Twilio compatibility but not yet wired — currently a no-op.",
+                    "description": "Single-level JSON object passed to the payment connector. Accepted for Twilio compatibility but not yet wired \u2014 currently a no-op.",
                     "type": "string"
                   },
                   "PaymentConnector": {
@@ -12061,7 +12061,7 @@
                     "type": "boolean"
                   },
                   "RequireMatchingInputs": {
-                    "description": "Comma-separated fields requiring matcher inputs. Accepted for Twilio compatibility but not yet wired — currently a no-op.",
+                    "description": "Comma-separated fields requiring matcher inputs. Accepted for Twilio compatibility but not yet wired \u2014 currently a no-op.",
                     "type": "string"
                   },
                   "SecurityCode": {
@@ -12281,7 +12281,7 @@
             "description": "Payments subsystem not configured on this deployment."
           }
         },
-        "summary": "Update a Pay session — Capture a field, or Status=complete/cancel",
+        "summary": "Update a Pay session \u2014 Capture a field, or Status=complete/cancel",
         "tags": [
           "Api20100401Payments"
         ]
@@ -12412,7 +12412,7 @@
                     "type": "string"
                   },
                   "RecordingTrack": {
-                    "description": "`inbound` records only the audio the call receives, `outbound` only the audio it sends — always one channel; `both` (default) records both.",
+                    "description": "`inbound` records only the audio the call receives, `outbound` only the audio it sends \u2014 always one channel; `both` (default) records both.",
                     "enum": [
                       "inbound",
                       "outbound",
@@ -12494,7 +12494,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Calls/{CallSid}/Recordings/{Sid}.json": {
       "delete": {
-        "description": "Removes the memdb row, unlinks the on-disk WAV, and (when\n`RECORDING_S3_BUCKET` is configured) issues an S3 DeleteObject\non the archived copy. S3 deletion is best-effort: failure logs\nbut does not fail the API call (the bucket lifecycle policy is\nthe long-stop cleanup). Tenant-scoped — cross-tenant DELETE\nreturns 404 without affecting the row.\n",
+        "description": "Removes the memdb row, unlinks the on-disk WAV, and (when\n`RECORDING_S3_BUCKET` is configured) issues an S3 DeleteObject\non the archived copy. S3 deletion is best-effort: failure logs\nbut does not fail the API call (the bucket lifecycle policy is\nthe long-stop cleanup). Tenant-scoped \u2014 cross-tenant DELETE\nreturns 404 without affecting the row.\n",
         "operationId": "callRecordings.delete",
         "responses": {
           "204": {
@@ -12631,7 +12631,7 @@
                 }
               }
             },
-            "description": "Twilio returns 408 Request Timeout when the recording is locked.\nVoiceML uses 503/409 instead — both are declared for SDK compatibility.\n"
+            "description": "Twilio returns 408 Request Timeout when the recording is locked.\nVoiceML uses 503/409 instead \u2014 both are declared for SDK compatibility.\n"
           },
           "409": {
             "$ref": "#/components/responses/IdempotencyConflict"
@@ -12672,7 +12672,7 @@
               "schema": {
                 "properties": {
                   "ConnectorName": {
-                    "description": "Names a per-tenant SIPREC connector; resolves to that connector's Session Recording Server SIP URI. Required — pure per-tenant BYO with no operator default, so an empty, unknown, or disabled connector starts no recording (fails closed).",
+                    "description": "Names a per-tenant SIPREC connector; resolves to that connector's Session Recording Server SIP URI. Required \u2014 pure per-tenant BYO with no operator default, so an empty, unknown, or disabled connector starts no recording (fails closed).",
                     "type": "string"
                   },
                   "Name": {
@@ -12750,7 +12750,7 @@
         }
       ],
       "post": {
-        "description": "Status=stopped hard-stops the recording: VoiceML detaches the\nmedia fork (RTP stops leaving the media server immediately) and\nBYEs the SRS leg, then clears its session-tracking entry. Every\nrecording on the call leg is stopped. The stop is not resumable —\nstart a new SIPREC session to record again.\n",
+        "description": "Status=stopped hard-stops the recording: VoiceML detaches the\nmedia fork (RTP stops leaving the media server immediately) and\nBYEs the SRS leg, then clears its session-tracking entry. Every\nrecording on the call leg is stopped. The stop is not resumable \u2014\nstart a new SIPREC session to record again.\n",
         "operationId": "siprec.update",
         "parameters": [
           {
@@ -12976,7 +12976,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a media stream — only Status=stopped is meaningful",
+        "summary": "Update a media stream \u2014 only Status=stopped is meaningful",
         "tags": [
           "Api20100401Stream"
         ]
@@ -13176,7 +13176,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a transcription — only Status=stopped is meaningful",
+        "summary": "Update a transcription \u2014 only Status=stopped is meaningful",
         "tags": [
           "Api20100401CallTranscription"
         ]
@@ -13463,7 +13463,7 @@
         }
       ],
       "post": {
-        "description": "Three flows on the same endpoint (mirrors Twilio):\n  * `Status=completed|canceled` — terminate the call.\n  * `Twiml=<inline>` — execute inline TwiML on the live call\n    (wins over `Url` when both are present).\n  * `Url=…` — fetch new TwiML and execute it on the live call\n    (live redirect / hot swap).\nIf `Status` is present alongside any TwiML source, `Status`\nwins. The success response is the full Call resource — same\nshape `GET` returns — so SDK deserialisers round-trip.\n",
+        "description": "Three flows on the same endpoint (mirrors Twilio):\n  * `Status=completed|canceled` \u2014 terminate the call.\n  * `Twiml=<inline>` \u2014 execute inline TwiML on the live call\n    (wins over `Url` when both are present).\n  * `Url=\u2026` \u2014 fetch new TwiML and execute it on the live call\n    (live redirect / hot swap).\nIf `Status` is present alongside any TwiML source, `Status`\nwins. The success response is the full Call resource \u2014 same\nshape `GET` returns \u2014 so SDK deserialisers round-trip.\n",
         "operationId": "calls.update",
         "parameters": [
           {
@@ -14645,7 +14645,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Exports.json": {
       "get": {
-        "description": "VoiceML extension (not a Twilio resource). Lists the authenticated\naccount's nightly event-log archives — calls, messages, recordings\nmetadata, and payments — available for self-service download.\nArchives are produced once per day and retained for one year, after\nwhich an S3 lifecycle rule deletes them.\n",
+        "description": "VoiceML extension (not a Twilio resource). Lists the authenticated\naccount's nightly event-log archives \u2014 calls, messages, recordings\nmetadata, and payments \u2014 available for self-service download.\nArchives are produced once per day and retained for one year, after\nwhich an S3 lifecycle rule deletes them.\n",
         "operationId": "exports.list",
         "responses": {
           "200": {
@@ -14765,7 +14765,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers.json": {
       "get": {
-        "description": "Returns every DID currently bound to the authenticated\naccount. Tenant-scoped — only the caller's own rows are\nreturned; the global admin list endpoint is on the private\nlistener and not described here.\n",
+        "description": "Returns every DID currently bound to the authenticated\naccount. Tenant-scoped \u2014 only the caller's own rows are\nreturned; the global admin list endpoint is on the private\nlistener and not described here.\n",
         "operationId": "incomingPhoneNumbers.list",
         "parameters": [
           {
@@ -14778,7 +14778,7 @@
             "$ref": "#/components/parameters/PageToken"
           },
           {
-            "description": "A partial number, where `*` stands for any one digit, matched\nanywhere in the number's digits — the E.164 form, the form\nwithout `+`, the national ten digits, the last four or the\narea code all match, as on Twilio.\n",
+            "description": "A partial number, where `*` stands for any one digit, matched\nanywhere in the number's digits \u2014 the E.164 form, the form\nwithout `+`, the national ten digits, the last four or the\narea code all match, as on Twilio.\n",
             "in": "query",
             "name": "PhoneNumber",
             "required": false,
@@ -14860,7 +14860,7 @@
         }
       ],
       "post": {
-        "description": "Tenant self-serve assignment of an E.164 DID. Idempotent on\nthe same tenant — re-POSTing the same `PhoneNumber` rebinds\nits voice routing without erroring (matches Twilio's update\nsemantics). Returns 409 when the number is already claimed\nby a different account.\n",
+        "description": "Tenant self-serve assignment of an E.164 DID. Idempotent on\nthe same tenant \u2014 re-POSTing the same `PhoneNumber` rebinds\nits voice routing without erroring (matches Twilio's update\nsemantics). Returns 409 when the number is already claimed\nby a different account.\n",
         "operationId": "incomingPhoneNumbers.create",
         "parameters": [
           {
@@ -14955,7 +14955,7 @@
               "schema": {
                 "properties": {
                   "PhoneNumber": {
-                    "description": "E.164 — leading `+`, 7-15 digits.",
+                    "description": "E.164 \u2014 leading `+`, 7-15 digits.",
                     "type": "string"
                   },
                   "SmsApplicationSid": {
@@ -14988,7 +14988,7 @@
                     "type": "string"
                   },
                   "StatusCallback": {
-                    "description": "Number-level lifecycle webhook for INBOUND calls to this DID; the session default fires the completed event — no event selector exists (#31, #296).",
+                    "description": "Number-level lifecycle webhook for INBOUND calls to this DID; the session default fires the completed event \u2014 no event selector exists (#31, #296).",
                     "format": "uri",
                     "type": "string"
                   },
@@ -15196,7 +15196,7 @@
         }
       ],
       "post": {
-        "description": "Twilio type-specific create alias — same semantics as\n`POST /IncomingPhoneNumbers`.\n",
+        "description": "Twilio type-specific create alias \u2014 same semantics as\n`POST /IncomingPhoneNumbers`.\n",
         "operationId": "incomingPhoneNumbers.createLocal",
         "parameters": [
           {
@@ -15350,7 +15350,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/Mobile.json": {
       "get": {
-        "description": "Twilio type-specific list alias. VoiceML does not track carrier\nmobile classification on BYO DIDs — this endpoint returns an\nempty page unless future metadata is added.\n",
+        "description": "Twilio type-specific list alias. VoiceML does not track carrier\nmobile classification on BYO DIDs \u2014 this endpoint returns an\nempty page unless future metadata is added.\n",
         "operationId": "incomingPhoneNumbers.listMobile",
         "parameters": [
           {
@@ -15442,7 +15442,7 @@
         }
       ],
       "post": {
-        "description": "Twilio type-specific create alias — same semantics as\n`POST /IncomingPhoneNumbers`.\n",
+        "description": "Twilio type-specific create alias \u2014 same semantics as\n`POST /IncomingPhoneNumbers`.\n",
         "operationId": "incomingPhoneNumbers.createMobile",
         "parameters": [
           {
@@ -15688,7 +15688,7 @@
         }
       ],
       "post": {
-        "description": "Twilio type-specific create alias — same semantics as\n`POST /IncomingPhoneNumbers`.\n",
+        "description": "Twilio type-specific create alias \u2014 same semantics as\n`POST /IncomingPhoneNumbers`.\n",
         "operationId": "incomingPhoneNumbers.createTollFree",
         "parameters": [
           {
@@ -15842,7 +15842,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/IncomingPhoneNumbers/{Sid}.json": {
       "delete": {
-        "description": "Tenant-scoped — a number assigned to a different account 404s\nwithout affecting the row. Idempotent: 204 on success OR if\nthe number was already gone.\n",
+        "description": "Tenant-scoped \u2014 a number assigned to a different account 404s\nwithout affecting the row. Idempotent: 204 on success OR if\nthe number was already gone.\n",
         "operationId": "incomingPhoneNumbers.delete",
         "responses": {
           "204": {
@@ -15880,7 +15880,7 @@
         ]
       },
       "get": {
-        "description": "Tenant-scoped — a phone number that exists but belongs to a\ndifferent account 404s with the same shape as a nonexistent\nnumber (no enumeration leak).\n",
+        "description": "Tenant-scoped \u2014 a phone number that exists but belongs to a\ndifferent account 404s with the same shape as a nonexistent\nnumber (no enumeration leak).\n",
         "operationId": "incomingPhoneNumbers.fetch",
         "responses": {
           "200": {
@@ -15933,7 +15933,7 @@
         }
       ],
       "post": {
-        "description": "Only-set-fields-touched semantics. Tenant-scoped — a number\nassigned to a different account 404s.\n",
+        "description": "Only-set-fields-touched semantics. Tenant-scoped \u2014 a number\nassigned to a different account 404s.\n",
         "operationId": "incomingPhoneNumbers.update",
         "parameters": [
           {
@@ -16051,7 +16051,7 @@
                     "type": "string"
                   },
                   "StatusCallback": {
-                    "description": "Number-level lifecycle webhook for INBOUND calls to this DID; the session default fires the completed event — no event selector exists (#31, #296).",
+                    "description": "Number-level lifecycle webhook for INBOUND calls to this DID; the session default fires the completed event \u2014 no event selector exists (#31, #296).",
                     "format": "uri",
                     "type": "string"
                   },
@@ -16379,7 +16379,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a Key (partial — only a set FriendlyName is touched)",
+        "summary": "Update a Key (partial \u2014 only a set FriendlyName is touched)",
         "tags": [
           "Api20100401Key"
         ]
@@ -16946,11 +16946,11 @@
               "schema": {
                 "properties": {
                   "Body": {
-                    "description": "Pass empty string to redact. Non-empty Body is ignored — Twilio's documented redaction semantics.",
+                    "description": "Pass empty string to redact. Non-empty Body is ignored \u2014 Twilio's documented redaction semantics.",
                     "type": "string"
                   },
                   "Status": {
-                    "description": "Returns 21610 — outbound SMS is fire-and-forget, no cancel path.",
+                    "description": "Returns 21610 \u2014 outbound SMS is fire-and-forget, no cancel path.",
                     "enum": [
                       "canceled"
                     ],
@@ -17453,7 +17453,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update an OutgoingCallerId (partial — only FriendlyName is mutable)",
+        "summary": "Update an OutgoingCallerId (partial \u2014 only FriendlyName is mutable)",
         "tags": [
           "Api20100401OutgoingCallerId"
         ]
@@ -17505,7 +17505,7 @@
         }
       ],
       "post": {
-        "description": "Create a named queue. Idempotent — POSTing the same\nFriendlyName a second time returns the existing queue rather\nthan erroring (matches Twilio).\n",
+        "description": "Create a named queue. Idempotent \u2014 POSTing the same\nFriendlyName a second time returns the existing queue rather\nthan erroring (matches Twilio).\n",
         "operationId": "queues.create",
         "parameters": [
           {
@@ -17874,7 +17874,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Queues/{Sid}.json": {
       "delete": {
-        "description": "Refused with 409 if any members are still waiting — caller must\ndrain the queue first (matches Twilio's behaviour).\n",
+        "description": "Refused with 409 if any members are still waiting \u2014 caller must\ndrain the queue first (matches Twilio's behaviour).\n",
         "operationId": "queues.delete",
         "responses": {
           "204": {
@@ -18062,7 +18062,7 @@
             }
           },
           {
-            "description": "Twilio-compatible parameter. VoiceML hard-deletes recordings —\nthere is no soft-delete store — so this parameter is\naccepted but does not change the result set.\n",
+            "description": "Twilio-compatible parameter. VoiceML hard-deletes recordings \u2014\nthere is no soft-delete store \u2014 so this parameter is\naccepted but does not change the result set.\n",
             "in": "query",
             "name": "IncludeSoftDeleted",
             "required": false,
@@ -18311,7 +18311,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Recordings/{Sid}.json": {
       "delete": {
-        "description": "Removes the memdb row, unlinks the on-disk WAV, and (when\n`RECORDING_S3_BUCKET` is configured) issues an S3 DeleteObject\non the archived copy. S3 deletion is best-effort: failure logs\nbut does not fail the API call (the bucket lifecycle policy is\nthe long-stop cleanup). Tenant-scoped — cross-tenant DELETE\nreturns 404 without affecting the row.\n",
+        "description": "Removes the memdb row, unlinks the on-disk WAV, and (when\n`RECORDING_S3_BUCKET` is configured) issues an S3 DeleteObject\non the archived copy. S3 deletion is best-effort: failure logs\nbut does not fail the API call (the bucket lifecycle policy is\nthe long-stop cleanup). Tenant-scoped \u2014 cross-tenant DELETE\nreturns 404 without affecting the row.\n",
         "operationId": "recordings.delete",
         "responses": {
           "204": {
@@ -18336,11 +18336,11 @@
         ]
       },
       "get": {
-        "description": "Returns JSON metadata for the recording. The companion\n`.wav` path returns the audio bytes (or a 302/410 redirect\ndepending on archival state); see `recordings.fetchAudio`.\n\nTenant-scoped: a RecordingSid that belongs to a different\naccount returns `404` with the same shape as a nonexistent\nsid — no enumeration leak.\n",
+        "description": "Returns JSON metadata for the recording. The companion\n`.wav` path returns the audio bytes (or a 302/410 redirect\ndepending on archival state); see `recordings.fetchAudio`.\n\nTenant-scoped: a RecordingSid that belongs to a different\naccount returns `404` with the same shape as a nonexistent\nsid \u2014 no enumeration leak.\n",
         "operationId": "recordings.fetch",
         "parameters": [
           {
-            "description": "Twilio-compatible parameter. VoiceML hard-deletes recordings —\naccepted but does not change fetch behaviour.\n",
+            "description": "Twilio-compatible parameter. VoiceML hard-deletes recordings \u2014\naccepted but does not change fetch behaviour.\n",
             "in": "query",
             "name": "IncludeSoftDeleted",
             "required": false,
@@ -18389,7 +18389,7 @@
     },
     "/2010-04-01/Accounts/{AccountSid}/Recordings/{Sid}.wav": {
       "get": {
-        "description": "Returns the captured audio as `audio/wav` with one of three\ndelivery shapes:\n\n  * `200 OK` — local file present (typical for the first\n    `RECORDING_LOCAL_GRACE` window after the call ends).\n  * `302 Found` — local file cleaned up but archived to S3;\n    `Location` header points at a presigned URL with TTL\n    `RECORDING_PRESIGN_TTL`.\n  * `410 Gone` — local file gone AND no `s3_key` set\n    (typically: archival not configured + cleanup ran, or\n    archival failed and the WAV was lost).\n\nTenant-scoped: a RecordingSid that belongs to a different\naccount returns `404` with the same shape as a nonexistent\nsid — no enumeration leak.\n",
+        "description": "Returns the captured audio as `audio/wav` with one of three\ndelivery shapes:\n\n  * `200 OK` \u2014 local file present (typical for the first\n    `RECORDING_LOCAL_GRACE` window after the call ends).\n  * `302 Found` \u2014 local file cleaned up but archived to S3;\n    `Location` header points at a presigned URL with TTL\n    `RECORDING_PRESIGN_TTL`.\n  * `410 Gone` \u2014 local file gone AND no `s3_key` set\n    (typically: archival not configured + cleanup ran, or\n    archival failed and the WAV was lost).\n\nTenant-scoped: a RecordingSid that belongs to a different\naccount returns `404` with the same shape as a nonexistent\nsid \u2014 no enumeration leak.\n",
         "operationId": "recordings.fetchAudio",
         "parameters": [
           {
@@ -18474,7 +18474,7 @@
         }
       ],
       "post": {
-        "description": "VoiceML extension: generates a new API key for the calling\naccount; the previous key stops working immediately. The new\nkey is returned in the response — no read endpoint exposes it,\nso store it right away. This operation does not require a body.\n",
+        "description": "VoiceML extension: generates a new API key for the calling\naccount; the previous key stops working immediately. The new\nkey is returned in the response \u2014 no read endpoint exposes it,\nso store it right away. This operation does not require a body.\n",
         "operationId": "accounts.rotateKey",
         "parameters": [
           {
@@ -18691,7 +18691,7 @@
         }
       ],
       "post": {
-        "description": "`Username` and `Password` are both required. `Password` is\nwrite-only — it is accepted here but never echoed back on any\nresponse.\n",
+        "description": "`Username` and `Password` are both required. `Password` is\nwrite-only \u2014 it is accepted here but never echoed back on any\nresponse.\n",
         "operationId": "sip_credentials.create",
         "parameters": [
           {
@@ -18704,7 +18704,7 @@
               "schema": {
                 "properties": {
                   "Password": {
-                    "description": "Write-only — never returned on any response.",
+                    "description": "Write-only \u2014 never returned on any response.",
                     "type": "string"
                   },
                   "Username": {
@@ -18847,7 +18847,7 @@
               "schema": {
                 "properties": {
                   "Password": {
-                    "description": "Write-only — never returned on any response.",
+                    "description": "Write-only \u2014 never returned on any response.",
                     "type": "string"
                   }
                 },
@@ -19091,7 +19091,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a SIP CredentialList (partial — only set fields are touched)",
+        "summary": "Update a SIP CredentialList (partial \u2014 only set fields are touched)",
         "tags": [
           "Api20100401SipCredentialList"
         ]
@@ -19151,7 +19151,7 @@
         }
       ],
       "post": {
-        "description": "Registers a SIP Domain — the SIP-ingress surface that routes\ninbound INVITEs to TwiML via `voice_url`. `DomainName` is\nrequired.\n",
+        "description": "Registers a SIP Domain \u2014 the SIP-ingress surface that routes\ninbound INVITEs to TwiML via `voice_url`. `DomainName` is\nrequired.\n",
         "operationId": "sip_domains.create",
         "parameters": [
           {
@@ -19914,7 +19914,7 @@
         }
       ],
       "post": {
-        "description": "Binds an existing CredentialList (`CL…`) to the Domain. The\nresponse echoes the mapped list's shape; the mapping's `sid` IS\nthe CredentialList's sid.\n",
+        "description": "Binds an existing CredentialList (`CL\u2026`) to the Domain. The\nresponse echoes the mapped list's shape; the mapping's `sid` IS\nthe CredentialList's sid.\n",
         "operationId": "sip_domain_credential_list_mappings.create",
         "parameters": [
           {
@@ -20106,7 +20106,7 @@
         }
       ],
       "post": {
-        "description": "Binds an existing IpAccessControlList (`AL…`) to the Domain.\nThe response echoes the mapped list's shape; the mapping's `sid`\nIS the IpAccessControlList's sid.\n",
+        "description": "Binds an existing IpAccessControlList (`AL\u2026`) to the Domain.\nThe response echoes the mapped list's shape; the mapping's `sid`\nIS the IpAccessControlList's sid.\n",
         "operationId": "sip_domain_ip_access_control_list_mappings.create",
         "parameters": [
           {
@@ -20295,7 +20295,7 @@
         }
       ],
       "post": {
-        "description": "Updates only the fields given; values match case-insensitively.\nNeither field (an empty value counts as absent) is 400 with code\n400 `Mode or Trim must exist in POST this.request.`; a value\noutside the enum is 20001, Mode checked first — Twilio Trunk\nRecording's answers, live 2026-10-24.\n",
+        "description": "Updates only the fields given; values match case-insensitively.\nNeither field (an empty value counts as absent) is 400 with code\n400 `Mode or Trim must exist in POST this.request.`; a value\noutside the enum is 20001, Mode checked first \u2014 Twilio Trunk\nRecording's answers, live 2026-10-24.\n",
         "operationId": "sip_domain_recording.update",
         "requestBody": {
           "content": {
@@ -20549,7 +20549,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a SIP Domain (partial — only set fields are touched)",
+        "summary": "Update a SIP Domain (partial \u2014 only set fields are touched)",
         "tags": [
           "Api20100401SipDomain"
         ]
@@ -20930,7 +20930,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a SIP IpAddress (partial — only set fields are touched)",
+        "summary": "Update a SIP IpAddress (partial \u2014 only set fields are touched)",
         "tags": [
           "Api20100401SipIpAddress"
         ]
@@ -21052,7 +21052,7 @@
             "$ref": "#/components/responses/InternalServerError"
           }
         },
-        "summary": "Update a SIP IpAccessControlList (partial — only set fields are touched)",
+        "summary": "Update a SIP IpAccessControlList (partial \u2014 only set fields are touched)",
         "tags": [
           "Api20100401SipIpAccessControlList"
         ]
@@ -22181,7 +22181,7 @@
     },
     "/2010-04-01/Accounts/{Sid}.json": {
       "get": {
-        "description": "Returns the authenticated account in the Twilio Account shape\n(status/type/owner_account_sid/friendly_name/date_created/\ndate_updated/uri/subresource_uris). The response ADDITIVELY embeds\nVoiceML extension keys (name, voice_url, tts_*, stt_*, aws_*,\nallow_cidr, created_at/updated_at). The account secret `auth_token`\nis never emitted on this surface; rotate it via\n`POST /Accounts/{Sid}/RotateKey`. Self-serve — an account may only\nread its own record.\n",
+        "description": "Returns the authenticated account in the Twilio Account shape\n(status/type/owner_account_sid/friendly_name/date_created/\ndate_updated/uri/subresource_uris). The response ADDITIVELY embeds\nVoiceML extension keys (name, voice_url, tts_*, stt_*, aws_*,\nallow_cidr, created_at/updated_at). The account secret `auth_token`\nis never emitted on this surface; rotate it via\n`POST /Accounts/{Sid}/RotateKey`. Self-serve \u2014 an account may only\nread its own record.\n",
         "operationId": "accounts.fetch",
         "responses": {
           "200": {
@@ -22222,7 +22222,7 @@
         }
       ],
       "post": {
-        "description": "Updates the authenticated account. Accepts form-encoded or JSON\nbodies; only the fields present in the request are changed\n(only-set-fields-touched). `FriendlyName` maps to the Twilio\n`friendly_name`; the remaining fields configure VoiceML voice\nrouting, BYO STT/TTS, AWS recording storage, and the IP allow-list.\nReturns the post-update Account resource in the same shape as\nthe fetch. Self-serve — an account may only update its own record.\n",
+        "description": "Updates the authenticated account. Accepts form-encoded or JSON\nbodies; only the fields present in the request are changed\n(only-set-fields-touched). `FriendlyName` maps to the Twilio\n`friendly_name`; the remaining fields configure VoiceML voice\nrouting, BYO STT/TTS, AWS recording storage, and the IP allow-list.\nReturns the post-update Account resource in the same shape as\nthe fetch. Self-serve \u2014 an account may only update its own record.\n",
         "operationId": "accounts.update",
         "parameters": [
           {
@@ -22296,7 +22296,7 @@
     },
     "/health": {
       "get": {
-        "description": "Composite probe with two-tier severity. Hard checks (storage,\ndisk free space, voice stack processes + required modules +\nSIP profile state) flip the LB-facing `ok` boolean. Soft\nchecks (host CPU loadavg, memory pressure, workload percents,\ncluster health) surface in `warnings` only — the LB stays in\nrotation. Result cached 5 s on full success.\n",
+        "description": "Composite probe with two-tier severity. Hard checks (storage,\ndisk free space, voice stack processes + required modules +\nSIP profile state) flip the LB-facing `ok` boolean. Soft\nchecks (host CPU loadavg, memory pressure, workload percents,\ncluster health) surface in `warnings` only \u2014 the LB stays in\nrotation. Result cached 5 s on full success.\n",
         "operationId": "health.check",
         "responses": {
           "200": {
@@ -22425,7 +22425,7 @@
     },
     "/v1/Alerts": {
       "get": {
-        "description": "Lists failure events — call-scoped errors and messaging\ndelivery failures alike — in the Monitor Alert shape. The list\nomits request/response detail; fetch includes it when the row\ncarries any.\n\nNewest first, paged by `Page` (`PageSize` default 50, capped at\n1000). A full page links the next one and a page after the first\nlinks the previous one; `PageToken` is echoed in those links and\ndoes not move the rows.\n",
+        "description": "Lists failure events \u2014 call-scoped errors and messaging\ndelivery failures alike \u2014 in the Monitor Alert shape. The list\nomits request/response detail; fetch includes it when the row\ncarries any.\n\nNewest first, paged by `Page` (`PageSize` default 50, capped at\n1000). A full page links the next one and a page after the first\nlinks the previous one; `PageToken` is echoed in those links and\ndoes not move the rows.\n",
         "operationId": "monitor.v1.alerts.list",
         "parameters": [
           {
@@ -22442,7 +22442,7 @@
             }
           },
           {
-            "description": "Only alerts generated at or after this date — `YYYY-MM-DD` or a full ISO-8601 timestamp. A malformed value is ignored.",
+            "description": "Only alerts generated at or after this date \u2014 `YYYY-MM-DD` or a full ISO-8601 timestamp. A malformed value is ignored.",
             "in": "query",
             "name": "StartDate",
             "required": false,
@@ -22451,7 +22451,7 @@
             }
           },
           {
-            "description": "Only alerts generated on or before this day, inclusive — `YYYY-MM-DD` or a full ISO-8601 timestamp. A malformed value is ignored.",
+            "description": "Only alerts generated on or before this day, inclusive \u2014 `YYYY-MM-DD` or a full ISO-8601 timestamp. A malformed value is ignored.",
             "in": "query",
             "name": "EndDate",
             "required": false,
@@ -22544,11 +22544,11 @@
     },
     "/v1/Archives/{Date}/Calls/{Sid}": {
       "delete": {
-        "description": "Deletes the archived call record from Bulk Export. This does not\nalso delete the record from the Voice API. Unknown calls and\nrepeated deletion are idempotent 204 responses.\n",
+        "description": "Deletes the archived call record from Bulk Export. This does not\nalso delete the record from the Voice API. Unknown calls and\nrepeated deletion are idempotent 204 responses.\n\nThe 204 acknowledges the deletion request. The record is removed\nfrom the archive files asynchronously, when the day's file is\nrewritten; it can still appear in a download for a while after the\n204.\n",
         "operationId": "voice.v1.archives.delete",
         "responses": {
           "204": {
-            "description": "The archived call was deleted or was already absent."
+            "description": "The deletion was accepted, or the archived call was already absent. The archive files are rewritten asynchronously."
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
@@ -22567,10 +22567,20 @@
                 }
               }
             },
-            "description": "20004 — the requested resource does not support the attempted HTTP method."
+            "description": "20004 \u2014 the requested resource does not support the attempted HTTP method."
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "20500 \u2014 archive deletion is not configured on this deployment (the archive store cannot record deletions)."
           }
         },
         "summary": "Delete an archived call record from Bulk Export",
@@ -25608,7 +25618,7 @@
         }
       ],
       "post": {
-        "description": "Adds a participant to the conversation — a chat `Identity` or an SMS\n`MessagingBinding.Address`. `Attributes` defaults to `{}`.\n",
+        "description": "Adds a participant to the conversation \u2014 a chat `Identity` or an SMS\n`MessagingBinding.Address`. `Attributes` defaults to `{}`.\n",
         "operationId": "conversations.v1.conversations.participants.create",
         "requestBody": {
           "content": {
@@ -26778,6 +26788,16 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "20404 \u2014 the deployment has no exported-day store (Bulk Export is not configured)."
+          },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
@@ -26925,7 +26945,7 @@
                 }
               }
             },
-            "description": "20001 — IpAddress missing from the body (\"Missing required parameter IpAddress in the post body\", live 2026-11-06,"
+            "description": "20001 \u2014 IpAddress missing from the body (\"Missing required parameter IpAddress in the post body\", live 2026-11-06,"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -26938,7 +26958,7 @@
                 }
               }
             },
-            "description": "20003 \"Not authorized to claim the specified IP address or\nCIDR block\" — Twilio's live answer for EVERY well-formed\naddress (public unicast included, IPv4 and IPv6, ahead of\nany CidrPrefixLength validation) on an account without IP\nallocations (14-case matrix captured on voice.twilio.com\n2026-11-06, #363). VoiceML models no allocation mechanism,\nso no tenant can claim an address.\n"
+            "description": "20003 \"Not authorized to claim the specified IP address or\nCIDR block\" \u2014 Twilio's live answer for EVERY well-formed\naddress (public unicast included, IPv4 and IPv6, ahead of\nany CidrPrefixLength validation) on an account without IP\nallocations (14-case matrix captured on voice.twilio.com\n2026-11-06, #363). VoiceML models no allocation mechanism,\nso no tenant can claim an address.\n"
           },
           "422": {
             "content": {
@@ -26948,7 +26968,7 @@
                 }
               }
             },
-            "description": "70001 \"ipAddress '<v>' is not a valid ip-address string literal\" — a present IpAddress that is not an IP literal (the empty string included; live 2026-11-06,"
+            "description": "70001 \"ipAddress '<v>' is not a valid ip-address string literal\" \u2014 a present IpAddress that is not an IP literal (the empty string included; live 2026-11-06,"
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -26964,7 +26984,7 @@
             "description": "Voice v1 store not configured."
           }
         },
-        "summary": "Create an IpRecord (claim-gated — refuses every well-formed address)",
+        "summary": "Create an IpRecord (claim-gated \u2014 refuses every well-formed address)",
         "tags": [
           "VoiceV1IpRecord"
         ]
@@ -27472,7 +27492,7 @@
     },
     "/v1/Messaging/Countries/{IsoCountry}": {
       "get": {
-        "description": "SMS pricing only — Twilio's real Messaging Pricing schema has no\ndistinct MMS field; MMS pricing is not exposed via this endpoint,\nsame scope as Twilio's own API.\n",
+        "description": "SMS pricing only \u2014 Twilio's real Messaging Pricing schema has no\ndistinct MMS field; MMS pricing is not exposed via this endpoint,\nsame scope as Twilio's own API.\n",
         "operationId": "pricing.v1.messaging.countries.fetch",
         "responses": {
           "200": {
@@ -27502,7 +27522,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Messaging pricing for one country",
@@ -27665,7 +27685,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch PhoneNumbers (DID rental) pricing for one country",
@@ -28007,7 +28027,7 @@
     },
     "/v1/Services": {
       "get": {
-        "description": "Shared path (see ServicesSharedListResponse) — dispatches by\nHost header, same as create.\n",
+        "description": "Shared path (see ServicesSharedListResponse) \u2014 dispatches by\nHost header, same as create.\n",
         "operationId": "conversations.v1.services.list",
         "parameters": [
           {
@@ -28060,7 +28080,7 @@
         ]
       },
       "post": {
-        "description": "Shared path (see ServicesSharedResponse) — dispatches by Host\nheader to either Conversation Service (conversations.twilio.com)\nor Messaging Service (messaging.twilio.com, #16).\n",
+        "description": "Shared path (see ServicesSharedResponse) \u2014 dispatches by Host\nheader to either Conversation Service (conversations.twilio.com)\nor Messaging Service (messaging.twilio.com, #16).\n",
         "operationId": "conversations.v1.services.create",
         "requestBody": {
           "content": {
@@ -28280,7 +28300,7 @@
         }
       ],
       "post": {
-        "description": "Unique to Messaging Service — Conversation Service has no update\nverb, so this method has no path collision (#16).\n",
+        "description": "Unique to Messaging Service \u2014 Conversation Service has no update\nverb, so this method has no path collision (#16).\n",
         "operationId": "messaging.v1.services.update",
         "requestBody": {
           "content": {
@@ -32533,7 +32553,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Voice pricing for one country",
@@ -32583,7 +32603,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Voice pricing for one destination number",
@@ -32901,7 +32921,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Trunking pricing for one country",
@@ -32951,7 +32971,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Trunking pricing for one destination number",
@@ -33052,7 +33072,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Voice pricing for one country (v2)",
@@ -33102,7 +33122,7 @@
                 }
               }
             },
-            "description": "Carrier bridge unavailable — no real rate to report."
+            "description": "Carrier bridge unavailable \u2014 no real rate to report."
           }
         },
         "summary": "Fetch Voice pricing for one destination number (v2)",
@@ -33148,7 +33168,7 @@
       "x-displayName": "Calls"
     },
     {
-      "description": "Recordings scoped to a parent call — list/start/fetch/update/delete\nunder `/Calls/{Sid}/Recordings`. Mirrors twilio-oai CallRecording.\n",
+      "description": "Recordings scoped to a parent call \u2014 list/start/fetch/update/delete\nunder `/Calls/{Sid}/Recordings`. Mirrors twilio-oai CallRecording.\n",
       "name": "Api20100401CallRecording",
       "x-displayName": "Calls / Recordings"
     },
@@ -33158,57 +33178,57 @@
       "x-displayName": "Calls / Notifications"
     },
     {
-      "description": "Per-call transcription subresource — list/create/fetch/delete\nunder `/Calls/{Sid}/Transcriptions`. Twilio-compatible tag.\n",
+      "description": "Per-call transcription subresource \u2014 list/create/fetch/delete\nunder `/Calls/{Sid}/Transcriptions`. Twilio-compatible tag.\n",
       "name": "Api20100401CallTranscription",
       "x-displayName": "Calls / Transcriptions"
     },
     {
-      "description": "Async / post-recording transcription resource — list/fetch/delete\nunder `/Transcriptions` (account-scoped) and\n`/Recordings/{RecordingSid}/Transcriptions` (per-recording). Rows\nare created as a side effect of `<Record transcribe=\"true\">`; this\nresource is read + delete only (no create). Twilio-compatible tag.\n",
+      "description": "Async / post-recording transcription resource \u2014 list/fetch/delete\nunder `/Transcriptions` (account-scoped) and\n`/Recordings/{RecordingSid}/Transcriptions` (per-recording). Rows\nare created as a side effect of `<Record transcribe=\"true\">`; this\nresource is read + delete only (no create). Twilio-compatible tag.\n",
       "name": "Api20100401Transcription",
       "x-displayName": "Transcriptions"
     },
     {
-      "description": "The Conference resource — list/fetch/update. Twilio-compatible tag.\n",
+      "description": "The Conference resource \u2014 list/fetch/update. Twilio-compatible tag.\n",
       "name": "Api20100401Conference",
       "x-displayName": "Conferences"
     },
     {
-      "description": "Recordings scoped to a parent conference — list under\n`/Conferences/{Sid}/Recordings`. Twilio-compatible tag.\n",
+      "description": "Recordings scoped to a parent conference \u2014 list under\n`/Conferences/{Sid}/Recordings`. Twilio-compatible tag.\n",
       "name": "Api20100401ConferenceRecording",
       "x-displayName": "Conferences / Recordings"
     },
     {
-      "description": "Conference participants — list/fetch/update/kick under\n`/Conferences/{Sid}/Participants`. Twilio-compatible tag.\n",
+      "description": "Conference participants \u2014 list/fetch/update/kick under\n`/Conferences/{Sid}/Participants`. Twilio-compatible tag.\n",
       "name": "Api20100401Participant",
       "x-displayName": "Conferences / Participants"
     },
     {
-      "description": "The Queue resource — create/list/fetch/update/delete.\nTwilio-compatible tag.\n",
+      "description": "The Queue resource \u2014 create/list/fetch/update/delete.\nTwilio-compatible tag.\n",
       "name": "Api20100401Queue",
       "x-displayName": "Queues"
     },
     {
-      "description": "Queue members — list/peekFront/dequeueFront/fetch/dequeue under\n`/Queues/{Sid}/Members`. Twilio-compatible tag.\n",
+      "description": "Queue members \u2014 list/peekFront/dequeueFront/fetch/dequeue under\n`/Queues/{Sid}/Members`. Twilio-compatible tag.\n",
       "name": "Api20100401Member",
       "x-displayName": "Queues / Members"
     },
     {
-      "description": "The Application resource — create/list/fetch/update/delete.\nTwilio-compatible tag.\n",
+      "description": "The Application resource \u2014 create/list/fetch/update/delete.\nTwilio-compatible tag.\n",
       "name": "Api20100401Application",
       "x-displayName": "Applications"
     },
     {
-      "description": "The Account resource — fetch and update the authenticated account\n(self-serve `/Accounts/{Sid}.json`). Twilio-compatible tag.\n",
+      "description": "The Account resource \u2014 fetch and update the authenticated account\n(self-serve `/Accounts/{Sid}.json`). Twilio-compatible tag.\n",
       "name": "Api20100401Account",
       "x-displayName": "Accounts"
     },
     {
-      "description": "The Account Balance resource — fetch the account's current balance.\nTwilio-compatible tag.\n",
+      "description": "The Account Balance resource \u2014 fetch the account's current balance.\nTwilio-compatible tag.\n",
       "name": "Api20100401Balance",
       "x-displayName": "Balance"
     },
     {
-      "description": "The Key resource — fetch/update/delete of a Standard API key, and\nthe list. A key's secret is never read back.\n",
+      "description": "The Key resource \u2014 fetch/update/delete of a Standard API key, and\nthe list. A key's secret is never read back.\n",
       "name": "Api20100401Key",
       "x-displayName": "Keys"
     },
@@ -33218,77 +33238,77 @@
       "x-displayName": "NewKeys"
     },
     {
-      "description": "The OutgoingCallerId resource — list/fetch/update/delete verified\noutbound caller IDs; POST on the collection starts a\nValidationRequest (caller-ID verification). Twilio-compatible tag.\n",
+      "description": "The OutgoingCallerId resource \u2014 list/fetch/update/delete verified\noutbound caller IDs; POST on the collection starts a\nValidationRequest (caller-ID verification). Twilio-compatible tag.\n",
       "name": "Api20100401OutgoingCallerId",
       "x-displayName": "OutgoingCallerIds"
     },
     {
-      "description": "The ValidationRequest resource — POST /OutgoingCallerIds.json begins\noutbound caller-ID verification. Twilio-compatible tag.\n",
+      "description": "The ValidationRequest resource \u2014 POST /OutgoingCallerIds.json begins\noutbound caller-ID verification. Twilio-compatible tag.\n",
       "name": "Api20100401ValidationRequest",
       "x-displayName": "ValidationRequest"
     },
     {
-      "description": "The SIP Domain resource — create/list/fetch/update/delete under\n`/SIP/Domains`. Twilio-compatible tag.\n",
+      "description": "The SIP Domain resource \u2014 create/list/fetch/update/delete under\n`/SIP/Domains`. Twilio-compatible tag.\n",
       "name": "Api20100401SipDomain",
       "x-displayName": "SIP / Domains"
     },
     {
-      "description": "The SIP CredentialList resource — create/list/fetch/update/delete\nunder `/SIP/CredentialLists`. Twilio-compatible tag.\n",
+      "description": "The SIP CredentialList resource \u2014 create/list/fetch/update/delete\nunder `/SIP/CredentialLists`. Twilio-compatible tag.\n",
       "name": "Api20100401SipCredentialList",
       "x-displayName": "SIP / CredentialLists"
     },
     {
-      "description": "SIP Credentials scoped to a parent CredentialList —\ncreate/list/fetch/update/delete under\n`/SIP/CredentialLists/{CredentialListSid}/Credentials`. The `password` is\nwrite-only (accepted on create/update, never echoed). Twilio-\ncompatible tag.\n",
+      "description": "SIP Credentials scoped to a parent CredentialList \u2014\ncreate/list/fetch/update/delete under\n`/SIP/CredentialLists/{CredentialListSid}/Credentials`. The `password` is\nwrite-only (accepted on create/update, never echoed). Twilio-\ncompatible tag.\n",
       "name": "Api20100401SipCredential",
       "x-displayName": "SIP / CredentialLists / Credentials"
     },
     {
-      "description": "The SIP IpAccessControlList resource — create/list/fetch/update/\ndelete under `/SIP/IpAccessControlLists`. Twilio-compatible tag.\n",
+      "description": "The SIP IpAccessControlList resource \u2014 create/list/fetch/update/\ndelete under `/SIP/IpAccessControlLists`. Twilio-compatible tag.\n",
       "name": "Api20100401SipIpAccessControlList",
       "x-displayName": "SIP / IpAccessControlLists"
     },
     {
-      "description": "SIP IpAddresses scoped to a parent IpAccessControlList —\ncreate/list/fetch/update/delete under\n`/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses`. Twilio-compatible tag.\n",
+      "description": "SIP IpAddresses scoped to a parent IpAccessControlList \u2014\ncreate/list/fetch/update/delete under\n`/SIP/IpAccessControlLists/{IpAccessControlListSid}/IpAddresses`. Twilio-compatible tag.\n",
       "name": "Api20100401SipIpAddress",
       "x-displayName": "SIP / IpAccessControlLists / IpAddresses"
     },
     {
-      "description": "SIP Domain-to-list mappings — the CredentialListMapping,\nIpAccessControlListMapping, and per-direction Auth/Calls +\nAuth/Registrations mapping surfaces under `/SIP/Domains/{Sid}`.\ncreate/list/fetch/delete (no update); the response echoes the\nmapped list's shape. Twilio-compatible tag.\n",
+      "description": "SIP Domain-to-list mappings \u2014 the CredentialListMapping,\nIpAccessControlListMapping, and per-direction Auth/Calls +\nAuth/Registrations mapping surfaces under `/SIP/Domains/{Sid}`.\ncreate/list/fetch/delete (no update); the response echoes the\nmapped list's shape. Twilio-compatible tag.\n",
       "name": "Api20100401SipDomainMapping",
       "x-displayName": "SIP / Domains / Mappings"
     },
     {
-      "description": "The routes/v2 SipDomain resource — Twilio's Inbound Processing\nRegion API. fetch/update under `/v2/SipDomains/{SipDomain}`, keyed\nby the registrable domain name and authenticated from HTTP Basic\ncredentials (no `/Accounts/{AccountSid}` path segment). Pins which\nregion processes inbound calls for the domain. Twilio-compatible tag.\n",
+      "description": "The routes/v2 SipDomain resource \u2014 Twilio's Inbound Processing\nRegion API. fetch/update under `/v2/SipDomains/{SipDomain}`, keyed\nby the registrable domain name and authenticated from HTTP Basic\ncredentials (no `/Accounts/{AccountSid}` path segment). Pins which\nregion processes inbound calls for the domain. Twilio-compatible tag.\n",
       "name": "RoutesV2SipDomain",
       "x-displayName": "SIP / Inbound Processing Region"
     },
     {
-      "description": "The routes/v2 PhoneNumber resource — Twilio's Inbound Processing\nRegion API. fetch/update under `/v2/PhoneNumbers/{PhoneNumber}`,\nkeyed by the E.164 phone number and authenticated from HTTP Basic\ncredentials (no `/Accounts/{AccountSid}` path segment). Pins which\nregion processes inbound calls for the number. Twilio-compatible tag.\n",
+      "description": "The routes/v2 PhoneNumber resource \u2014 Twilio's Inbound Processing\nRegion API. fetch/update under `/v2/PhoneNumbers/{PhoneNumber}`,\nkeyed by the E.164 phone number and authenticated from HTTP Basic\ncredentials (no `/Accounts/{AccountSid}` path segment). Pins which\nregion processes inbound calls for the number. Twilio-compatible tag.\n",
       "name": "RoutesV2PhoneNumber",
       "x-displayName": "Phone Number / Inbound Processing Region"
     },
     {
-      "description": "The Message resource — create/list/fetch/update/delete. VoiceML's\nSMS + MMS surface translates Twilio-compatible requests to the\nconfigured provider. Supplying one or more MediaUrl values makes\nthe message an MMS (#473). Twilio-compatible tag.\n",
+      "description": "The Message resource \u2014 create/list/fetch/update/delete. VoiceML's\nSMS + MMS surface translates Twilio-compatible requests to the\nconfigured provider. Supplying one or more MediaUrl values makes\nthe message an MMS (#473). Twilio-compatible tag.\n",
       "name": "Api20100401Message",
       "x-displayName": "Messages"
     },
     {
-      "description": "The Media subresource of a Message (#473) — list the media items\nattached to a Message, fetch a single Media instance, or delete\none. Media bytes are served from S3 (presigned) or the recorded\nexternal source URL. Twilio-compatible tag.\n",
+      "description": "The Media subresource of a Message (#473) \u2014 list the media items\nattached to a Message, fetch a single Media instance, or delete\none. Media bytes are served from S3 (presigned) or the recorded\nexternal source URL. Twilio-compatible tag.\n",
       "name": "Api20100401Media",
       "x-displayName": "Media"
     },
     {
-      "description": "Account usage aggregation — `/Usage/Records` plus the fixed-window\n(Today, Yesterday, ThisMonth, LastMonth, AllTime) and split-window\n(Daily, Monthly, Yearly) subresources (#284). Mirrors twilio-oai\nRecord.\n",
+      "description": "Account usage aggregation \u2014 `/Usage/Records` plus the fixed-window\n(Today, Yesterday, ThisMonth, LastMonth, AllTime) and split-window\n(Daily, Monthly, Yearly) subresources (#284). Mirrors twilio-oai\nRecord.\n",
       "name": "Api20100401Record",
       "x-displayName": "Usage Records"
     },
     {
-      "description": "Account-scoped recording catalog — list/fetch/delete + binary\n`.wav` streaming. Twilio-compatible tag.\n",
+      "description": "Account-scoped recording catalog \u2014 list/fetch/delete + binary\n`.wav` streaming. Twilio-compatible tag.\n",
       "name": "Api20100401Recording",
       "x-displayName": "Recordings"
     },
     {
-      "description": "Media-stream subresources under `/Calls/{Sid}/Streams`. Twilio-\ncompatible tag.\n\nWire protocol: `<Stream>` / `<Connect><Stream>` carry call audio\nover a WebSocket to the customer's `url`. VoiceML bridges every\nstream through a translation gateway so the customer receives\n**Twilio's Media Streams wire protocol** by default (#35/#463) —\n`connected` / `start` / `media` / `mark` / `stop` JSON frames\ncarrying G.711 µ-law (base64), bidirectional — making the OpenAI\nAgents SDK, Pipecat, and LiveKit Twilio adapters work unchanged.\nGating is node-level only (the `MEDIA_STREAM_GATEWAY` master\nswitch plus the bidirectional `mod_audio_stream` verb); there is\nno per-tenant opt-in. If the gateway is not active the stream\nfalls back to the underlying module's native framing and the\ncondition is logged loudly. Barge-in (`clear`) from the customer\nis accepted but cannot interrupt in-flight playback on the\ncurrent FreeSWITCH module — a documented limitation.\n",
+      "description": "Media-stream subresources under `/Calls/{Sid}/Streams`. Twilio-\ncompatible tag.\n\nWire protocol: `<Stream>` / `<Connect><Stream>` carry call audio\nover a WebSocket to the customer's `url`. VoiceML bridges every\nstream through a translation gateway so the customer receives\n**Twilio's Media Streams wire protocol** by default (#35/#463) \u2014\n`connected` / `start` / `media` / `mark` / `stop` JSON frames\ncarrying G.711 \u00b5-law (base64), bidirectional \u2014 making the OpenAI\nAgents SDK, Pipecat, and LiveKit Twilio adapters work unchanged.\nGating is node-level only (the `MEDIA_STREAM_GATEWAY` master\nswitch plus the bidirectional `mod_audio_stream` verb); there is\nno per-tenant opt-in. If the gateway is not active the stream\nfalls back to the underlying module's native framing and the\ncondition is logged loudly. Barge-in (`clear`) from the customer\nis accepted but cannot interrupt in-flight playback on the\ncurrent FreeSWITCH module \u2014 a documented limitation.\n",
       "name": "Api20100401Stream",
       "x-displayName": "Calls / Streams"
     },
@@ -33298,47 +33318,47 @@
       "x-displayName": "Calls / Siprec"
     },
     {
-      "description": "Tenant self-serve IncomingPhoneNumbers — list/create/fetch/\nupdate/delete. Twilio-compatible tag.\n",
+      "description": "Tenant self-serve IncomingPhoneNumbers \u2014 list/create/fetch/\nupdate/delete. Twilio-compatible tag.\n",
       "name": "Api20100401IncomingPhoneNumber",
       "x-displayName": "IncomingPhoneNumbers"
     },
     {
-      "description": "<Pay> REST companion under `/Calls/{Sid}/Payments` — start /\nmodify a PCI Pay session against an existing call leg without\nround-tripping TwiML. Gated by per-tenant\n`pay_enabled` + `stripe_secret_key`.\nTwilio-compatible tag.\n",
+      "description": "<Pay> REST companion under `/Calls/{Sid}/Payments` \u2014 start /\nmodify a PCI Pay session against an existing call leg without\nround-tripping TwiML. Gated by per-tenant\n`pay_enabled` + `stripe_secret_key`.\nTwilio-compatible tag.\n",
       "name": "Api20100401Payments",
       "x-displayName": "Calls / Payments"
     },
     {
-      "description": "The Voice v1 IpRecord resource — create/list/fetch/update/delete\nunder `/v1/IpRecords` on the voice.twilio.com surface. A standalone\nallowed source IP (with optional CIDR prefix) referenced by\nSourceIpMappings. No `/Accounts/{AccountSid}` segment; account\nresolves from HTTP Basic auth. Twilio-compatible tag.\n",
+      "description": "The Voice v1 IpRecord resource \u2014 create/list/fetch/update/delete\nunder `/v1/IpRecords` on the voice.twilio.com surface. A standalone\nallowed source IP (with optional CIDR prefix) referenced by\nSourceIpMappings. No `/Accounts/{AccountSid}` segment; account\nresolves from HTTP Basic auth. Twilio-compatible tag.\n",
       "name": "VoiceV1IpRecord",
       "x-displayName": "Voice v1 / IpRecords"
     },
     {
-      "description": "The Voice v1 SourceIpMapping resource — create/list/fetch/update/\ndelete under `/v1/SourceIpMappings`. Maps an IpRecord to a SIP\nDomain so inbound calls from that source IP route to the domain.\nTwilio-compatible tag.\n",
+      "description": "The Voice v1 SourceIpMapping resource \u2014 create/list/fetch/update/\ndelete under `/v1/SourceIpMappings`. Maps an IpRecord to a SIP\nDomain so inbound calls from that source IP route to the domain.\nTwilio-compatible tag.\n",
       "name": "VoiceV1SourceIpMapping",
       "x-displayName": "Voice v1 / SourceIpMappings"
     },
     {
-      "description": "The Voice v1 ByocTrunk resource — create/list/fetch/update/delete\nunder `/v1/ByocTrunks`. Manages a bring-your-own-carrier trunk\nobject (the management resource for the `byoc_trunk_sid` referenced\nby SIP Domains and Calls). Twilio-compatible tag.\n",
+      "description": "The Voice v1 ByocTrunk resource \u2014 create/list/fetch/update/delete\nunder `/v1/ByocTrunks`. Manages a bring-your-own-carrier trunk\nobject (the management resource for the `byoc_trunk_sid` referenced\nby SIP Domains and Calls). Twilio-compatible tag.\n",
       "name": "VoiceV1ByocTrunk",
       "x-displayName": "Voice v1 / ByocTrunks"
     },
     {
-      "description": "The Voice v1 ConnectionPolicy resource — create/list/fetch/update/\ndelete under `/v1/ConnectionPolicies`. A named container for a\nprioritized set of origination Targets. Twilio-compatible tag.\n",
+      "description": "The Voice v1 ConnectionPolicy resource \u2014 create/list/fetch/update/\ndelete under `/v1/ConnectionPolicies`. A named container for a\nprioritized set of origination Targets. Twilio-compatible tag.\n",
       "name": "VoiceV1ConnectionPolicy",
       "x-displayName": "Voice v1 / ConnectionPolicies"
     },
     {
-      "description": "Voice v1 ConnectionPolicy Targets scoped to a parent\nConnectionPolicy — create/list/fetch/update/delete under\n`/v1/ConnectionPolicies/{ConnectionPolicySid}/Targets`. A single\nSIP URI target with priority/weight. Twilio-compatible tag.\n",
+      "description": "Voice v1 ConnectionPolicy Targets scoped to a parent\nConnectionPolicy \u2014 create/list/fetch/update/delete under\n`/v1/ConnectionPolicies/{ConnectionPolicySid}/Targets`. A single\nSIP URI target with priority/weight. Twilio-compatible tag.\n",
       "name": "VoiceV1ConnectionPolicyTarget",
       "x-displayName": "Voice v1 / ConnectionPolicies / Targets"
     },
     {
-      "description": "The Voice v1 DialingPermissions Settings resource — fetch/update\nunder `/v1/Settings`. Per-account dialing-permissions inheritance\ntoggle. Twilio-compatible tag.\n",
+      "description": "The Voice v1 DialingPermissions Settings resource \u2014 fetch/update\nunder `/v1/Settings`. Per-account dialing-permissions inheritance\ntoggle. Twilio-compatible tag.\n",
       "name": "VoiceV1Settings",
       "x-displayName": "Voice v1 / DialingPermissions Settings"
     },
     {
-      "description": "The Voice v1 DialingPermissions Country resource — read-only\nlist/fetch under `/v1/DialingPermissions/Countries` plus the\nHighRiskSpecialPrefixes sub-list. Twilio-compatible tag.\n",
+      "description": "The Voice v1 DialingPermissions Country resource \u2014 read-only\nlist/fetch under `/v1/DialingPermissions/Countries` plus the\nHighRiskSpecialPrefixes sub-list. Twilio-compatible tag.\n",
       "name": "VoiceV1Country",
       "x-displayName": "Voice v1 / DialingPermissions Countries"
     },
@@ -33348,7 +33368,7 @@
       "x-displayName": "Voice v1 / HighRiskSpecialPrefixes"
     },
     {
-      "description": "The Voice v1 BulkCountryUpdate resource — create under\n`/v1/DialingPermissions/BulkCountryUpdates`. Bulk-applies a\ndialing-permission to a set of countries. Twilio-compatible tag.\n",
+      "description": "The Voice v1 BulkCountryUpdate resource \u2014 create under\n`/v1/DialingPermissions/BulkCountryUpdates`. Bulk-applies a\ndialing-permission to a set of countries. Twilio-compatible tag.\n",
       "name": "VoiceV1BulkCountryUpdate",
       "x-displayName": "Voice v1 / BulkCountryUpdates"
     },
@@ -33363,22 +33383,22 @@
       "x-displayName": "Voice v1 / Export Days"
     },
     {
-      "description": "The Conversations v1 Conversation resource — create/list/fetch/\nupdate/delete under `/v1/Conversations` on the\nconversations.twilio.com surface. A stateful messaging thread. No\n`/Accounts/{AccountSid}` segment; account resolves from HTTP Basic\nauth. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation resource \u2014 create/list/fetch/\nupdate/delete under `/v1/Conversations` on the\nconversations.twilio.com surface. A stateful messaging thread. No\n`/Accounts/{AccountSid}` segment; account resolves from HTTP Basic\nauth. Twilio-compatible tag.\n",
       "name": "ConversationsV1Conversation",
       "x-displayName": "Conversations v1 / Conversations"
     },
     {
-      "description": "The Conversations v1 Conversation Message resource — create/list/\nfetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Messages`. A message within a\nthread, carrying a monotonic `index`. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation Message resource \u2014 create/list/\nfetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Messages`. A message within a\nthread, carrying a monotonic `index`. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationMessage",
       "x-displayName": "Conversations v1 / Conversation Messages"
     },
     {
-      "description": "The Conversations v1 Conversation Participant resource — create/list/\nfetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Participants`. A member of a\nthread (chat identity or messaging-binding). Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation Participant resource \u2014 create/list/\nfetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Participants`. A member of a\nthread (chat identity or messaging-binding). Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationParticipant",
       "x-displayName": "Conversations v1 / Conversation Participants"
     },
     {
-      "description": "The Conversations v1 Conversation Message Receipt resource —\nread-only list/fetch under\n`/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts`.\nPer-channel delivery receipts. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation Message Receipt resource \u2014\nread-only list/fetch under\n`/v1/Conversations/{ConversationSid}/Messages/{MessageSid}/Receipts`.\nPer-channel delivery receipts. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationMessageReceipt",
       "x-displayName": "Conversations v1 / Message Receipts"
     },
@@ -33388,162 +33408,162 @@
       "x-displayName": "Conversations v1 / Message Channel Metadata"
     },
     {
-      "description": "The Conversations v1 Conversation Scoped Webhook resource —\ncreate/list/fetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Webhooks`. A conversation-scoped\nwebhook/trigger/studio target. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation Scoped Webhook resource \u2014\ncreate/list/fetch/update/delete under\n`/v1/Conversations/{ConversationSid}/Webhooks`. A conversation-scoped\nwebhook/trigger/studio target. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationScopedWebhook",
       "x-displayName": "Conversations v1 / Scoped Webhooks"
     },
     {
-      "description": "The Conversations v1 Role resource — create/list/fetch/update/delete\nunder `/v1/Roles`. A named permission set (conversation|service\nscope). Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Role resource \u2014 create/list/fetch/update/delete\nunder `/v1/Roles`. A named permission set (conversation|service\nscope). Twilio-compatible tag.\n",
       "name": "ConversationsV1Role",
       "x-displayName": "Conversations v1 / Roles"
     },
     {
-      "description": "The Conversations v1 User resource — create/list/fetch/update/delete\nunder `/v1/Users`. A chat identity. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 User resource \u2014 create/list/fetch/update/delete\nunder `/v1/Users`. A chat identity. Twilio-compatible tag.\n",
       "name": "ConversationsV1User",
       "x-displayName": "Conversations v1 / Users"
     },
     {
-      "description": "The Conversations v1 push Credential resource — create/list/fetch/\nupdate/delete under `/v1/Credentials`. APNs/FCM/GCM push credentials;\nsecret material is write-only. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 push Credential resource \u2014 create/list/fetch/\nupdate/delete under `/v1/Credentials`. APNs/FCM/GCM push credentials;\nsecret material is write-only. Twilio-compatible tag.\n",
       "name": "ConversationsV1Credential",
       "x-displayName": "Conversations v1 / Credentials"
     },
     {
-      "description": "The Conversations v1 Configuration resource — fetch/update under\n`/v1/Configuration`. A per-account singleton of conversation defaults.\nTwilio-compatible tag.\n",
+      "description": "The Conversations v1 Configuration resource \u2014 fetch/update under\n`/v1/Configuration`. A per-account singleton of conversation defaults.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1Configuration",
       "x-displayName": "Conversations v1 / Configuration"
     },
     {
-      "description": "The Conversations v1 Configuration Webhook resource — fetch/update\nunder `/v1/Configuration/Webhooks`. The account-global conversation\nwebhook config. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Configuration Webhook resource \u2014 fetch/update\nunder `/v1/Configuration/Webhooks`. The account-global conversation\nwebhook config. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConfigurationWebhook",
       "x-displayName": "Conversations v1 / Configuration Webhooks"
     },
     {
-      "description": "The Conversations v1 Configuration Address resource — create/list/\nfetch/update/delete under `/v1/Configuration/Addresses`. Inbound\naddress auto-creation config. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Configuration Address resource \u2014 create/list/\nfetch/update/delete under `/v1/Configuration/Addresses`. Inbound\naddress auto-creation config. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConfigAddress",
       "x-displayName": "Conversations v1 / Configuration Addresses"
     },
     {
-      "description": "The Conversations v1 ParticipantConversation read-only resource — list\nunder `/v1/ParticipantConversations`. Finds the conversations a\nparticipant (by Identity or Address) belongs to. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 ParticipantConversation read-only resource \u2014 list\nunder `/v1/ParticipantConversations`. Finds the conversations a\nparticipant (by Identity or Address) belongs to. Twilio-compatible tag.\n",
       "name": "ConversationsV1ParticipantConversation",
       "x-displayName": "Conversations v1 / Participant Conversations"
     },
     {
-      "description": "The Conversations v1 ConversationWithParticipants resource — create\nunder `/v1/ConversationWithParticipants`. Creates a conversation plus\nits initial participants in one call. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 ConversationWithParticipants resource \u2014 create\nunder `/v1/ConversationWithParticipants`. Creates a conversation plus\nits initial participants in one call. Twilio-compatible tag.\n",
       "name": "ConversationsV1ConversationWithParticipants",
       "x-displayName": "Conversations v1 / Conversation With Participants"
     },
     {
-      "description": "The Conversations v1 UserConversation resource — list/fetch/update/\ndelete under `/v1/Users/{Sid}/Conversations`. A user's conversation\nmemberships with per-user read state and notification level.\nTwilio-compatible tag.\n",
+      "description": "The Conversations v1 UserConversation resource \u2014 list/fetch/update/\ndelete under `/v1/Users/{Sid}/Conversations`. A user's conversation\nmemberships with per-user read state and notification level.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1UserConversation",
       "x-displayName": "Conversations v1 / User Conversations"
     },
     {
-      "description": "The Conversations v1 Conversation Service resource — create/list/fetch/\ndelete under `/v1/Services`. A container that scopes the service-mirror\nresources. Twilio-compatible tag.\n",
+      "description": "The Conversations v1 Conversation Service resource \u2014 create/list/fetch/\ndelete under `/v1/Services`. A container that scopes the service-mirror\nresources. Twilio-compatible tag.\n",
       "name": "ConversationsV1Service",
       "x-displayName": "Conversations v1 / Services"
     },
     {
-      "description": "The Messaging v1 Messaging Service resource — create/list/fetch/\nupdate/delete under `/v1/Services` (#16). Shares its path shape with\nConversation Service (see ConversationsV1Service) — disambiguated by\nHost header (messaging.* vs conversations.*) since real Twilio puts\nthe two on different subdomains; see\ninternal/httpapi/services_host_dispatch.go. Its only behavioral role\nin this codebase is gating scheduled messages (SendAt/ScheduleType\non POST /Messages requires a real MessagingServiceSid, matching\nTwilio) — the various feature-toggle fields (StickySender,\nMmsConverter, etc.) are accept-and-echo only. Twilio-compatible tag.\n",
+      "description": "The Messaging v1 Messaging Service resource \u2014 create/list/fetch/\nupdate/delete under `/v1/Services` (#16). Shares its path shape with\nConversation Service (see ConversationsV1Service) \u2014 disambiguated by\nHost header (messaging.* vs conversations.*) since real Twilio puts\nthe two on different subdomains; see\ninternal/httpapi/services_host_dispatch.go. Its only behavioral role\nin this codebase is gating scheduled messages (SendAt/ScheduleType\non POST /Messages requires a real MessagingServiceSid, matching\nTwilio) \u2014 the various feature-toggle fields (StickySender,\nMmsConverter, etc.) are accept-and-echo only. Twilio-compatible tag.\n",
       "name": "MessagingV1Service",
       "x-displayName": "Messaging v1 / Services"
     },
     {
-      "description": "The service-scoped Conversation resource — create/list/fetch/update/\ndelete under `/v1/Services/{ChatServiceSid}/Conversations`. Identical to\nthe account-level Conversation but scoped to a Conversation Service.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped Conversation resource \u2014 create/list/fetch/update/\ndelete under `/v1/Services/{ChatServiceSid}/Conversations`. Identical to\nthe account-level Conversation but scoped to a Conversation Service.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversation",
       "x-displayName": "Conversations v1 / Service Conversations"
     },
     {
-      "description": "The service-scoped Conversation Message resource — create/list/fetch/\nupdate/delete under\n`/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages`.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped Conversation Message resource \u2014 create/list/fetch/\nupdate/delete under\n`/v1/Services/{ChatServiceSid}/Conversations/{ConversationSid}/Messages`.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversationMessage",
       "x-displayName": "Conversations v1 / Service Conversation Messages"
     },
     {
-      "description": "The service-scoped Conversation Participant resource — create/list/\nfetch/update/delete under the service Conversation's Participants.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped Conversation Participant resource \u2014 create/list/\nfetch/update/delete under the service Conversation's Participants.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversationParticipant",
       "x-displayName": "Conversations v1 / Service Conversation Participants"
     },
     {
-      "description": "The service-scoped Conversation Message Receipt resource — read-only\nlist/fetch under the service Message's Receipts. Twilio-compatible tag.\n",
+      "description": "The service-scoped Conversation Message Receipt resource \u2014 read-only\nlist/fetch under the service Message's Receipts. Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversationMessageReceipt",
       "x-displayName": "Conversations v1 / Service Message Receipts"
     },
     {
-      "description": "The service-scoped Conversation Scoped Webhook resource — create/list/\nfetch/update/delete under the service Conversation's Webhooks.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped Conversation Scoped Webhook resource \u2014 create/list/\nfetch/update/delete under the service Conversation's Webhooks.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversationScopedWebhook",
       "x-displayName": "Conversations v1 / Service Scoped Webhooks"
     },
     {
-      "description": "The service-scoped Role resource — create/list/fetch/update/delete under\n`/v1/Services/{ChatServiceSid}/Roles`. Twilio-compatible tag.\n",
+      "description": "The service-scoped Role resource \u2014 create/list/fetch/update/delete under\n`/v1/Services/{ChatServiceSid}/Roles`. Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceRole",
       "x-displayName": "Conversations v1 / Service Roles"
     },
     {
-      "description": "The service-scoped User resource — create/list/fetch/update/delete under\n`/v1/Services/{ChatServiceSid}/Users`. Twilio-compatible tag.\n",
+      "description": "The service-scoped User resource \u2014 create/list/fetch/update/delete under\n`/v1/Services/{ChatServiceSid}/Users`. Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceUser",
       "x-displayName": "Conversations v1 / Service Users"
     },
     {
-      "description": "The service-scoped ConversationWithParticipants resource — create under\n`/v1/Services/{ChatServiceSid}/ConversationWithParticipants`.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped ConversationWithParticipants resource \u2014 create under\n`/v1/Services/{ChatServiceSid}/ConversationWithParticipants`.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConversationWithParticipants",
       "x-displayName": "Conversations v1 / Service Conversation With Participants"
     },
     {
-      "description": "The service-scoped ParticipantConversation read-only resource — list\nunder `/v1/Services/{ChatServiceSid}/ParticipantConversations`.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped ParticipantConversation read-only resource \u2014 list\nunder `/v1/Services/{ChatServiceSid}/ParticipantConversations`.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceParticipantConversation",
       "x-displayName": "Conversations v1 / Service Participant Conversations"
     },
     {
-      "description": "The service-scoped UserConversation read-only resource — list under\n`/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations`.\nTwilio-compatible tag.\n",
+      "description": "The service-scoped UserConversation read-only resource \u2014 list under\n`/v1/Services/{ChatServiceSid}/Users/{UserSid}/Conversations`.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceUserConversation",
       "x-displayName": "Conversations v1 / Service User Conversations"
     },
     {
-      "description": "The service-scoped push Binding resource — list/fetch/delete under\n`/v1/Services/{ChatServiceSid}/Bindings`. Bindings are system-created on\npush registration (no create/update). Twilio-compatible tag.\n",
+      "description": "The service-scoped push Binding resource \u2014 list/fetch/delete under\n`/v1/Services/{ChatServiceSid}/Bindings`. Bindings are system-created on\npush registration (no create/update). Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceBinding",
       "x-displayName": "Conversations v1 / Service Bindings"
     },
     {
-      "description": "The per-service Configuration singleton — fetch/update under\n`/v1/Services/{ChatServiceSid}/Configuration`. Twilio-compatible tag.\n",
+      "description": "The per-service Configuration singleton \u2014 fetch/update under\n`/v1/Services/{ChatServiceSid}/Configuration`. Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceConfiguration",
       "x-displayName": "Conversations v1 / Service Configuration"
     },
     {
-      "description": "The per-service push Notification configuration singleton — fetch/update\nunder `/v1/Services/{ChatServiceSid}/Configuration/Notifications`.\nTwilio-compatible tag.\n",
+      "description": "The per-service push Notification configuration singleton \u2014 fetch/update\nunder `/v1/Services/{ChatServiceSid}/Configuration/Notifications`.\nTwilio-compatible tag.\n",
       "name": "ConversationsV1ServiceNotification",
       "x-displayName": "Conversations v1 / Service Notification Config"
     },
     {
-      "description": "The per-service Webhook configuration singleton — fetch/update under\n`/v1/Services/{ChatServiceSid}/Configuration/Webhooks`. Twilio-compatible tag.\n",
+      "description": "The per-service Webhook configuration singleton \u2014 fetch/update under\n`/v1/Services/{ChatServiceSid}/Configuration/Webhooks`. Twilio-compatible tag.\n",
       "name": "ConversationsV1ServiceWebhookConfiguration",
       "x-displayName": "Conversations v1 / Service Webhook Config"
     },
     {
-      "description": "The Assistants v1 Assistant resource — create/list/fetch/update/delete\nunder `/v1/Assistants`. Twilio AI-Assistants product surface; the model\nfield is backed per-tenant by BYO-LLM credentials. Twilio-compatible tag.\n",
+      "description": "The Assistants v1 Assistant resource \u2014 create/list/fetch/update/delete\nunder `/v1/Assistants`. Twilio AI-Assistants product surface; the model\nfield is backed per-tenant by BYO-LLM credentials. Twilio-compatible tag.\n",
       "name": "AssistantsV1Assistant",
       "x-displayName": "Assistants v1 / Assistants"
     },
     {
-      "description": "The Assistants v1 Tool resource — create/list/fetch/update/delete under\n`/v1/Tools`, plus attach/detach + assistant-scoped list under\n`/v1/Assistants/{id}/Tools`. Twilio-compatible tag.\n",
+      "description": "The Assistants v1 Tool resource \u2014 create/list/fetch/update/delete under\n`/v1/Tools`, plus attach/detach + assistant-scoped list under\n`/v1/Assistants/{id}/Tools`. Twilio-compatible tag.\n",
       "name": "AssistantsV1Tool",
       "x-displayName": "Assistants v1 / Tools"
     },
     {
-      "description": "The Assistants v1 Knowledge resource — create/list/fetch/update/delete\nunder `/v1/Knowledge`, its read-only Status + Chunks sub-resources, plus\nattach/detach + assistant-scoped list under `/v1/Assistants/{id}/Knowledge`.\nTwilio-compatible tag.\n",
+      "description": "The Assistants v1 Knowledge resource \u2014 create/list/fetch/update/delete\nunder `/v1/Knowledge`, its read-only Status + Chunks sub-resources, plus\nattach/detach + assistant-scoped list under `/v1/Assistants/{id}/Knowledge`.\nTwilio-compatible tag.\n",
       "name": "AssistantsV1Knowledge",
       "x-displayName": "Assistants v1 / Knowledge"
     },
     {
-      "description": "The Assistants v1 Session, Message, and SendMessage surface — list/fetch\nSessions under `/v1/Sessions`, list a Session's Messages, and send a\nmessage to an Assistant via `POST /v1/Assistants/{id}/Messages` (creates\nthe Session + records the turn; the BYO-LLM reply is Phase 6).\nTwilio-compatible tag.\n",
+      "description": "The Assistants v1 Session, Message, and SendMessage surface \u2014 list/fetch\nSessions under `/v1/Sessions`, list a Session's Messages, and send a\nmessage to an Assistant via `POST /v1/Assistants/{id}/Messages` (creates\nthe Session + records the turn; the BYO-LLM reply is Phase 6).\nTwilio-compatible tag.\n",
       "name": "AssistantsV1Session",
       "x-displayName": "Assistants v1 / Sessions & Messages"
     },
     {
-      "description": "The Assistants v1 Feedback resource — list/create under\n`/v1/Assistants/{id}/Feedbacks`. Twilio-compatible tag.\n",
+      "description": "The Assistants v1 Feedback resource \u2014 list/create under\n`/v1/Assistants/{id}/Feedbacks`. Twilio-compatible tag.\n",
       "name": "AssistantsV1Feedback",
       "x-displayName": "Assistants v1 / Feedback"
     },
     {
-      "description": "The Assistants v1 Policy read-only resource — list under `/v1/Policies`\n(filter by ToolId/KnowledgeId). Policies are materialised from the inline\n`policy` field on Tool/Knowledge create. Twilio-compatible tag.\n",
+      "description": "The Assistants v1 Policy read-only resource \u2014 list under `/v1/Policies`\n(filter by ToolId/KnowledgeId). Policies are materialised from the inline\n`policy` field on Tool/Knowledge create. Twilio-compatible tag.\n",
       "name": "AssistantsV1Policy",
       "x-displayName": "Assistants v1 / Policies"
     },
@@ -33553,32 +33573,32 @@
       "x-displayName": "Diagnostics"
     },
     {
-      "description": "The Pricing v1 Voice resource — Countries list/fetch and Numbers\nfetch under `/v1/Voice` on the pricing.twilio.com surface. VoiceML\nbills a flat rate per account (not a per-destination ratedeck), so\nCountries has exactly one entry (the tenant's own, NANP-only).\nTwilio-compatible tag.\n",
+      "description": "The Pricing v1 Voice resource \u2014 Countries list/fetch and Numbers\nfetch under `/v1/Voice` on the pricing.twilio.com surface. VoiceML\nbills a flat rate per account (not a per-destination ratedeck), so\nCountries has exactly one entry (the tenant's own, NANP-only).\nTwilio-compatible tag.\n",
       "name": "PricingV1Voice",
       "x-displayName": "Pricing v1 / Voice"
     },
     {
-      "description": "The Pricing v1 Messaging resource — Countries list/fetch under\n`/v1/Messaging`. SMS pricing only; Twilio's real schema has no\ndistinct MMS field. Twilio-compatible tag.\n",
+      "description": "The Pricing v1 Messaging resource \u2014 Countries list/fetch under\n`/v1/Messaging`. SMS pricing only; Twilio's real schema has no\ndistinct MMS field. Twilio-compatible tag.\n",
       "name": "PricingV1Messaging",
       "x-displayName": "Pricing v1 / Messaging"
     },
     {
-      "description": "The Pricing v1 PhoneNumbers resource — Countries list/fetch under\n`/v1/PhoneNumbers`. DID monthly rental pricing. Twilio-compatible tag.\n",
+      "description": "The Pricing v1 PhoneNumbers resource \u2014 Countries list/fetch under\n`/v1/PhoneNumbers`. DID monthly rental pricing. Twilio-compatible tag.\n",
       "name": "PricingV1PhoneNumber",
       "x-displayName": "Pricing v1 / PhoneNumbers"
     },
     {
-      "description": "The Pricing v2 Voice resource — Countries list/fetch and Numbers\nfetch under `/v2/Voice`. Twilio-compatible tag.\n",
+      "description": "The Pricing v2 Voice resource \u2014 Countries list/fetch and Numbers\nfetch under `/v2/Voice`. Twilio-compatible tag.\n",
       "name": "PricingV2Voice",
       "x-displayName": "Pricing v2 / Voice"
     },
     {
-      "description": "The Pricing v2 Trunking resource — Countries list/fetch and\nNumbers fetch under `/v2/Trunking`. VoiceML bills trunking\nidentically to voice. Twilio-compatible tag.\n",
+      "description": "The Pricing v2 Trunking resource \u2014 Countries list/fetch and\nNumbers fetch under `/v2/Trunking`. VoiceML bills trunking\nidentically to voice. Twilio-compatible tag.\n",
       "name": "PricingV2Trunking",
       "x-displayName": "Pricing v2 / Trunking"
     },
     {
-      "description": "The Monitor v1 Alert resource — list/fetch under `/v1/Alerts`. The\nmonitor view over failure events: call-scoped errors and messaging\ndelivery failures alike, rendered in the Alert shape.\n",
+      "description": "The Monitor v1 Alert resource \u2014 list/fetch under `/v1/Alerts`. The\nmonitor view over failure events: call-scoped errors and messaging\ndelivery failures alike, rendered in the Alert shape.\n",
       "name": "MonitorV1Alert",
       "x-displayName": "Monitor v1 / Alerts",
       "x-voiceml-host": "voiceml"
@@ -33586,7 +33606,7 @@
   ],
   "x-tagGroups": [
     {
-      "name": "Voice — calls",
+      "name": "Voice \u2014 calls",
       "tags": [
         "Api20100401Call",
         "Api20100401CallRecording",
@@ -33596,7 +33616,7 @@
       ]
     },
     {
-      "name": "Voice — call telemetry",
+      "name": "Voice \u2014 call telemetry",
       "tags": [
         "Api20100401CallNotification"
       ]
@@ -33646,7 +33666,7 @@
       ]
     },
     {
-      "name": "Voice v1 — Trunking",
+      "name": "Voice v1 \u2014 Trunking",
       "tags": [
         "VoiceV1ByocTrunk",
         "VoiceV1ConnectionPolicy",
@@ -33656,7 +33676,7 @@
       ]
     },
     {
-      "name": "Voice v1 — Dialing Permissions",
+      "name": "Voice v1 \u2014 Dialing Permissions",
       "tags": [
         "VoiceV1Settings",
         "VoiceV1Country",
@@ -33665,7 +33685,7 @@
       ]
     },
     {
-      "name": "Voice v1 — Archived Calls",
+      "name": "Voice v1 \u2014 Archived Calls",
       "tags": [
         "VoiceV1ArchivedCall",
         "VoiceV1ExportDay"
