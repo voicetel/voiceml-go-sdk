@@ -536,14 +536,14 @@ func TestConversationsV1ServicePaths(t *testing.T) {
 			method: "GET", path: svcBase() + "/Bindings",
 			invoke: func(c *voiceml.Client) error {
 				_, err := c.ConversationsV1.ListServiceBindings(context.Background(), convChatSvc, voiceml.ListServiceBindingsParams{
-					BindingType: voiceml.String("fcm"),
-					Identity:    voiceml.String("alice"),
+					BindingType: []string{"fcm", "apn"},
+					Identity:    []string{"alice", "bob"},
 					PageSize:    voiceml.Int(10),
 				})
 				return err
 			},
 			assertBody: func(t *testing.T, _, q url.Values) {
-				if q.Get("BindingType") != "fcm" || q.Get("Identity") != "alice" || q.Get("PageSize") != "10" {
+				if len(q["BindingType"]) != 2 || len(q["Identity"]) != 2 || q.Get("BindingType") != "fcm" || q.Get("Identity") != "alice" || q.Get("PageSize") != "10" || q["BindingType"][1] != "apn" || q["Identity"][1] != "bob" {
 					t.Fatalf("query: %+v", q)
 				}
 			},

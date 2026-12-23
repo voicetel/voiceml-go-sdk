@@ -619,8 +619,8 @@ func (p ListServiceParticipantConversationsParams) query() url.Values {
 // ListServiceBindingsParams is the query for GET
 // /v1/Services/{ChatServiceSid}/Bindings.
 type ListServiceBindingsParams struct {
-	BindingType *string
-	Identity    *string
+	BindingType []string
+	Identity    []string
 	PageSize    *int
 	Page        *int
 	PageToken   *string
@@ -628,12 +628,8 @@ type ListServiceBindingsParams struct {
 
 func (p ListServiceBindingsParams) query() url.Values {
 	v := url.Values{}
-	if p.BindingType != nil {
-		v.Set("BindingType", *p.BindingType)
-	}
-	if p.Identity != nil {
-		v.Set("Identity", *p.Identity)
-	}
+	addStrings(v, "BindingType", p.BindingType)
+	addStrings(v, "Identity", p.Identity)
 	if p.PageSize != nil {
 		v.Set("PageSize", strconv.Itoa(*p.PageSize))
 	}

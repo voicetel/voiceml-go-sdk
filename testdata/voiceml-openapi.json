@@ -11043,7 +11043,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML \u2014 Twilio-compatible REST API",
-    "version": "0.9.18"
+    "version": "0.9.19"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -24755,11 +24755,38 @@
             },
             "description": "The created Conversation."
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ConversationWithParticipants"
+                }
+              }
+            },
+            "description": "The created Conversation, with Participants given (Twilio answers 202 then)."
+          },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Refused as Twilio refuses it (live conversations.twilio.com 2026-12-23):\n20001 State not one of the enum, 50304 Attributes not valid JSON,\n50341 invalid MessagingServiceSid, 50342 Messaging Service not the\naccount's, 50379 / 50380 Timers.Inactive / Timers.Closed not an\nISO-8601 duration, 50384 initial State `closed`; for Participant: 50424 not a JSON object,\n50204 neither identity nor messaging_binding, 50211 both identity\nand an SMS messaging_binding.\n"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50353 a conversation with this UniqueName already exists."
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -24898,10 +24925,27 @@
             "description": "The created Conversation."
           },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Refused as Twilio refuses it (live conversations.twilio.com 2026-12-23):\n20001 State not one of the enum, 50304 Attributes not valid JSON,\n50341 invalid MessagingServiceSid, 50342 Messaging Service not the\naccount's, 50379 / 50380 Timers.Inactive / Timers.Closed not an\nISO-8601 duration, 50384 initial State `closed`.\n"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50353 a conversation with this UniqueName already exists."
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -27611,6 +27655,16 @@
             },
             "description": "A page of ParticipantConversations with the standard `meta` envelope."
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50005 neither Identity nor Address given; 50451 both given (Twilio, live 2026-12-23)."
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -28447,26 +28501,38 @@
         "operationId": "conversations.v1.services.bindings.list",
         "parameters": [
           {
+            "description": "Repeatable.",
+            "explode": true,
             "in": "query",
             "name": "BindingType",
             "required": false,
             "schema": {
-              "enum": [
-                "apn",
-                "gcm",
-                "fcm",
-                "twilsock"
-              ],
-              "type": "string"
-            }
+              "items": {
+                "enum": [
+                  "apn",
+                  "gcm",
+                  "fcm",
+                  "twilsock"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           },
           {
+            "description": "Repeatable.",
+            "explode": true,
             "in": "query",
             "name": "Identity",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           },
           {
             "in": "query",
@@ -28493,6 +28559,16 @@
               }
             },
             "description": "A page of Bindings."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "20001 \"query param BindingType must be one of [apn, gcm, fcm, twilsock]\" (Twilio, live 2026-12-23)."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -28981,14 +29057,41 @@
             },
             "description": "The created Conversation."
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsV1ServiceConversationWithParticipants"
+                }
+              }
+            },
+            "description": "The created Conversation, with Participants given (Twilio answers 202 then)."
+          },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Refused as Twilio refuses it (live conversations.twilio.com 2026-12-23):\n20001 State not one of the enum, 50304 Attributes not valid JSON,\n50341 invalid MessagingServiceSid, 50342 Messaging Service not the\naccount's, 50379 / 50380 Timers.Inactive / Timers.Closed not an\nISO-8601 duration, 50384 initial State `closed`; for Participant: 50424 not a JSON object,\n50204 neither identity nor messaging_binding, 50211 both identity\nand an SMS messaging_binding.\n"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50353 a conversation with this UniqueName already exists."
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -29118,13 +29221,30 @@
             "description": "The created Conversation."
           },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Refused as Twilio refuses it (live conversations.twilio.com 2026-12-23):\n20001 State not one of the enum, 50304 Attributes not valid JSON,\n50341 invalid MessagingServiceSid, 50342 Messaging Service not the\naccount's, 50379 / 50380 Timers.Inactive / Timers.Closed not an\nISO-8601 duration, 50384 initial State `closed`.\n"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50353 a conversation with this UniqueName already exists."
           },
           "500": {
             "$ref": "#/components/responses/InternalServerError"
@@ -30420,6 +30540,16 @@
               }
             },
             "description": "A page of ParticipantConversations."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "50005 neither Identity nor Address given; 50451 both given (Twilio, live 2026-12-23)."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
