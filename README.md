@@ -2,7 +2,7 @@
 
 The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/v0.9/voiceml/) — VoiceTel's Twilio-compatible voice, messaging and answering-machine-detection API — with strongly-typed, context-aware Go.
 
-![Version](https://img.shields.io/badge/version-0.9.19-blue)
+![Version](https://img.shields.io/badge/version-0.9.20-blue)
 ![Go](https://img.shields.io/badge/go-1.26%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-green)
 ![Typed](https://img.shields.io/badge/typed-native%20structs-blue)
@@ -30,7 +30,7 @@ The official Go client for the [VoiceML REST API](https://voicetel.com/docs/api/
 
 ## ✨ Features
 
-- **Verified source snapshot:** canonical OpenAPI 0.9.19 (`a6522c98…`, 201 paths); the spec-driven contract test covers **355 of 355 operations** in the vendored document (method, path, host, auth and every request parameter).
+- **Verified source snapshot:** canonical OpenAPI 0.9.20 (`7f67ea08…`, 202 paths); the spec-driven contract test covers **356 of 356 operations** in the vendored document (method, path, host, auth and every request parameter).
 - **Offline conformance:** **229/229 fixtures** pass (224 successful responses plus 5 error responses). The five error fixtures are not complete error coverage, and these offline results do not establish live runtime parity.
 - **Typed requests and responses** — a params struct per request and a Go struct per response. Optional request fields are pointers (`*bool`, `*string`, `*int`) so "not set" and "zero" stay distinct.
 - **Context-aware** — every method takes `context.Context` first; cancellation and deadlines propagate to the HTTP layer and are returned unchanged.
@@ -135,7 +135,7 @@ fmt.Println(voiceml.StringValue(acct.FriendlyName), acct.Status)
 | `c.MonitorAlerts` | `/v1/Alerts` | Monitor v1 failure events (calls and messaging): list with `LogLevel` / `StartDate` / `EndDate` filters, fetch with request/response detail |
 | `c.UsageRecords` | `/Usage/Records` | usage per category: custom range plus AllTime, Daily, LastMonth, Monthly, ThisMonth, Today, Yearly, Yesterday |
 | `c.Exports` | `/Exports` | daily archives: list, download |
-| `c.SIP` | `/SIP` | Domains, CredentialLists + Credentials (including ProvisionCodes), IpAccessControlLists + IpAddresses, Registrations, and the domain mappings (historical, Auth/Calls, Auth/Registrations) |
+| `c.SIP` | `/SIP` | Domains, CredentialLists + Credentials (including ProvisionCodes minting and revocation), IpAccessControlLists + IpAddresses, Registrations, and the domain mappings (historical, Auth/Calls, Auth/Registrations) |
 | `c.RoutesV2` | `/v2` | Inbound Processing Region for SIP domains and phone numbers |
 | `c.VoiceV1` | `/v1` | BYOC trunks, connection policies + targets, dialing-permission settings, IP records, source-IP mappings, archived-call deletion, Calls Day export list/fetch |
 | `c.ConversationsV1` | `/v1` (conversations host) | conversations, messages, channel metadata, participants, webhooks, receipts, roles, users, user conversations, push credentials, configuration, addresses, services and their service-scoped resources |

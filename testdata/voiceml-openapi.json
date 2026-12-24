@@ -224,6 +224,16 @@
           "type": "string"
         }
       },
+      "SipProvisionCodeSid": {
+        "description": "VoiceML provisioning grant SID \u2014 literal \"PG\" + 32 hex chars\n(34 total), returned once by the ProvisionCodes create operation.\n",
+        "in": "path",
+        "name": "ProvisionCodeSid",
+        "required": true,
+        "schema": {
+          "pattern": "^PG[0-9a-f]{32}$",
+          "type": "string"
+        }
+      },
       "SubresourceSid": {
         "description": "Twilio-compatible subresource SID \u2014 used by Streams (`MZ` prefix),\nSiprec (`SR` prefix), and Transcriptions (`GT` prefix). The\nregex covers all three subresources mounted under\n`/Calls/{CallSid}/{Streams|Siprec|Transcriptions}/{Sid}`.\n",
         "in": "path",
@@ -11043,7 +11053,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML \u2014 Twilio-compatible REST API",
-    "version": "0.9.19"
+    "version": "0.9.20"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -18997,6 +19007,57 @@
           "Api20100401SipCredential"
         ]
       }
+    },
+    "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes/{ProvisionCodeSid}.json": {
+      "delete": {
+        "description": "VoiceML extension: deletes an unused or previously redeemed activation\ngrant. After revocation, `POST /v1/provision` returns `invalid_code`\nfor new devices and for same-device retries. Revocation does not rotate\nthe SIP password and does not disconnect a phone that already redeemed\nthe code. Unknown, foreign, mismatched and already-revoked grants return\nthe same 404. Not part of Twilio's API surface.\n",
+        "operationId": "sip_credentials.provision_codes.delete",
+        "responses": {
+          "204": {
+            "description": "Provisioning activation code revoked."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Provisioning is not enabled or SIP credentials are not configured."
+          }
+        },
+        "summary": "Revoke a device provisioning activation code for a SIP Credential",
+        "tags": [
+          "Api20100401SipCredential"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AccountSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipParentCredentialListSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipCredentialSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipProvisionCodeSid"
+        }
+      ]
     },
     "/2010-04-01/Accounts/{AccountSid}/SIP/CredentialLists/{Sid}.json": {
       "delete": {

@@ -890,6 +890,17 @@ func (s *SIPCredentialListsService) CreateProvisionCode(ctx context.Context, cre
 	return &out, nil
 }
 
+// DeleteProvisionCode revokes a provisioning activation code. New devices and
+// same-device retries are refused after revocation; an already-redeemed phone
+// stays connected and its SIP password is unchanged. Unknown, foreign and
+// already-revoked codes answer the same 404.
+func (s *SIPCredentialListsService) DeleteProvisionCode(ctx context.Context, credentialListSid, credentialSid, provisionCodeSid string) error {
+	return s.c.t.do(ctx, requestOpts{
+		method: "DELETE",
+		path:   s.c.pathf("SIP", "CredentialLists", credentialListSid, "Credentials", credentialSid, "ProvisionCodes", provisionCodeSid),
+	}, nil)
+}
+
 // ---------------------------------------------------------------------------
 // SIPIpAccessControlListsService methods
 // ---------------------------------------------------------------------------
