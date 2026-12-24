@@ -6,6 +6,25 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.20] - 2026-12-24
+
+This release includes the canonical 0.9.20 API changes.
+
+### Added
+
+- `SIPCredentialListsService.DeleteProvisionCode` for
+  `DELETE /SIP/CredentialLists/{CredentialListSid}/Credentials/{Sid}/ProvisionCodes/{ProvisionCodeSid}.json`
+  (`sip_credentials.provision_codes.delete`), taking no body and answering 204 on
+  success and the canonical 404/401/429/500/503 errors. Revoking a code does not
+  rotate the SIP password or disconnect a redeemed phone.
+
+### Changed
+
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.20
+  (canonical snapshot SHA-256 `7f67ea08224056f2c0c42935ed27a88c308690185a56cbe253c75d6408599dda`;
+  vendored fixture SHA-256 `d1db8af1c775f0d4820dc42275024baf17533f60e616cb04aa92a5752fbf0260`),
+  covering 202 paths and 356 operations.
+
 ## [0.9.19] - 2026-12-23
 
 This release includes the canonical 0.9.19 API changes.

@@ -4,6 +4,8 @@ package voiceml_test
 
 import (
 	"context"
+	"errors"
+	"net/http"
 	"net/url"
 	"testing"
 
@@ -372,4 +374,41 @@ func TestSIPDomainAuthNamespaces(t *testing.T) {
 		t.Fatalf("Auth/Registrations CL: %v", err)
 	}
 	assertWire(t, "Auth/Registrations CL path", rec.requests[2].Path, domainBase+"/Auth/Registrations/CredentialListMappings.json")
+}
+
+func TestSIPRevokeProvisionCode(t *testing.T) {
+	c, rec, done := newClient(t, []handlerStep{
+		plainStep(http.StatusNoContent, "", nil),
+		jsonStep(http.StatusNotFound, map[string]any{
+			"code": 20404, "message": "The requested resource was not found", "status": 404,
+		}),
+	}, nil)
+	defer done()
+
+	const provisionCodeSid = "PG77777777777777777777777777777777"
+	path := "/2010-04-01/Accounts/" + testAccountSid + "/SIP/CredentialLists/" + sipCLSid +
+		"/Credentials/" + sipCRSid + "/ProvisionCodes/" + provisionCodeSid + ".json"
+	ctx := context.Background()
+	if err := c.SIP.CredentialLists.DeleteProvisionCode(ctx, sipCLSid, sipCRSid, provisionCodeSid); err != nil {
+		t.Fatalf("DeleteProvisionCode: %v", err)
+	}
+	err := c.SIP.CredentialLists.DeleteProvisionCode(ctx, sipCLSid, sipCRSid, provisionCodeSid)
+	var apiErr *voiceml.APIError
+	if !errors.As(err, &apiErr) || apiErr.Code != 20404 {
+		t.Fatalf("404 DeleteProvisionCode = %v, want APIError 20404", err)
+	}
+	if len(rec.requests) != 2 {
+		t.Fatalf("got %d requests, want 2", len(rec.requests))
+	}
+	for i, got := range rec.requests {
+		if got.Method != http.MethodDelete || got.Path != path || got.Query != "" || len(got.Body) != 0 {
+			t.Errorf("request %d = %s %s?%s body=%q", i, got.Method, got.Path, got.Query, got.Body)
+		}
+		if got.Header.Get("Authorization") != basicAuthHeader() {
+			t.Errorf("request %d Authorization = %q, want Basic credentials", i, got.Header.Get("Authorization"))
+		}
+		if got.Header.Get("Idempotency-Key") != "" {
+			t.Errorf("request %d Idempotency-Key = %q, want absent", i, got.Header.Get("Idempotency-Key"))
+		}
+	}
 }
