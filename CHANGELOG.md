@@ -6,6 +6,29 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.21] - 2026-12-25
+
+This release includes the canonical 0.9.21 API changes.
+
+### Added
+
+- `VoiceV2RecordingConfigurationsService` (`Client.VoiceV2RecordingConfigurations`)
+  with `Create`, `Fetch`, `List`, `Update` and `Delete` for the Voice v2 Recording
+  Configurations resource (`POST`/`GET` `/v2/Configurations/Recording` and
+  `GET`/`PUT`/`DELETE` `/v2/Configurations/Recording/{IdOrUniqueName}`,
+  `voice.v2.recordingConfigurations.*`) on the default host with JSON bodies:
+  create returns 201; list returns `{content, meta}` with `pageSize` and
+  `pageToken` query parameters; fetch by id or unique_name; update is a full
+  replace by id; delete by id answers 204. Canonical refusals surface as
+  `*APIError` (`20001`, `46001`, `46002`, `46004`, `46007`, `20422`, `20004`, code 400).
+
+### Changed
+
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.21
+  (canonical snapshot SHA-256 `08a01232fad6d3ee6d64f2e942b57b9b8e1de25ea8f6cac6e9dbee6640c07018`;
+  vendored fixture SHA-256 `dc90b51a09f7e524ef03901327b356a29221bc6bad7427c14e0e2e88228a5c69`),
+  covering 204 paths and 361 operations.
+
 ## [0.9.20] - 2026-12-24
 
 This release includes the canonical 0.9.20 API changes.

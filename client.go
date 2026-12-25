@@ -243,6 +243,10 @@ type Client struct {
 	// archived-call deletion, and Calls Day export list/fetch.
 	VoiceV1 *VoiceV1Service
 
+	// VoiceV2RecordingConfigurations — Voice /v2 Recording Configurations CRUD
+	// (/v2/Configurations/Recording) on the default host (#821).
+	VoiceV2RecordingConfigurations *VoiceV2RecordingConfigurationsService
+
 	// AssistantsV1 — the AI-Assistants surface under /v1/Assistants:
 	// Assistants + attached Tools and Knowledge, Sessions + Messages,
 	// Feedback, and Tool/Knowledge-scoped Policies. JSON request bodies, no
@@ -422,6 +426,7 @@ func newClient(t *transport, urls productURLs) *Client {
 	}
 	c.ConversationsV1 = &ConversationsV1Service{t: conversationsT}
 	c.VoiceV1 = &VoiceV1Service{c: c}
+	c.VoiceV2RecordingConfigurations = &VoiceV2RecordingConfigurationsService{c: c}
 	c.AssistantsV1 = &AssistantsV1Service{c: c}
 	c.MessagingV1 = &MessagingV1Service{
 		Services: &MessagingV1ServicesService{t: messagingT},
