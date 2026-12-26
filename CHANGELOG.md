@@ -6,6 +6,29 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.22] - 2026-12-26
+
+This release includes the canonical 0.9.22 API changes.
+
+### Added
+
+- `SIPMessageWaiting` and `UpdateSIPMessageWaitingParams`, with
+  `SIPDomainsService.FetchMessageWaiting`, `UpdateMessageWaiting` and
+  `DeleteMessageWaiting` for the VoiceML extension
+  `GET`/`POST`/`DELETE /2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/MessageWaiting/{Username}.json`
+  (`sip_message_waiting.fetch`, `sip_message_waiting.update`,
+  `sip_message_waiting.delete`). POST takes optional `NewMessages` and
+  `OldMessages` (whole numbers 0-99999; at least one) and answers 201 on the
+  first report and 200 after; DELETE answers 204. Twilio has no message-waiting
+  indication for SIP registrations.
+
+### Changed
+
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.22
+  (canonical snapshot SHA-256 `3c3a1f2c93ff9c1ac8c3fd2fec95cdf1da0bf1ed0627dbb9bba347ac02886266`;
+  vendored fixture SHA-256 `2475aaa684b36d134e0a7fec817b881ef3a1d55ff48561fa0ebdf1d6db12624b`),
+  covering 205 paths and 364 operations.
+
 ## [0.9.21] - 2026-12-25
 
 This release includes the canonical 0.9.21 API changes.

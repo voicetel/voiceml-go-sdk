@@ -30,12 +30,12 @@ func v0916Client(t *testing.T, responses []handlerStep) (*voiceml.Client, *recor
 
 func TestOpenAPI0916SourceSnapshot(t *testing.T) {
 	spec := loadSpec(t)
-	if spec.Version != "0.9.21" {
-		t.Fatalf("spec version = %q, want 0.9.21", spec.Version)
+	if spec.Version != "0.9.22" {
+		t.Fatalf("spec version = %q, want 0.9.22", spec.Version)
 	}
 	paths := asMap(spec.root["paths"])
-	if len(paths) != 204 || len(spec.Ops) != 361 {
-		t.Fatalf("spec has %d paths and %d operations, want 204 and 361", len(paths), len(spec.Ops))
+	if len(paths) != 205 || len(spec.Ops) != 364 {
+		t.Fatalf("spec has %d paths and %d operations, want 205 and 364", len(paths), len(spec.Ops))
 	}
 	info := asMap(spec.root["info"])
 	contact := asMap(info["contact"])

@@ -9483,6 +9483,55 @@
         ],
         "type": "object"
       },
+      "SipMessageWaiting": {
+        "description": "A SIP Domain user's voicemail counts (VoiceML extension, #833):\nwhat the user's subscribed phones show as the message-waiting lamp\n(RFC 3842). Twilio has no message-waiting indication.\n",
+        "properties": {
+          "account_sid": {
+            "pattern": "^AC[0-9a-fA-F]{32}$",
+            "type": "string"
+          },
+          "date_updated": {
+            "format": "date-time-rfc-2822",
+            "type": "string"
+          },
+          "domain_sid": {
+            "pattern": "^SD[0-9a-f]{32}$",
+            "type": "string"
+          },
+          "messages_waiting": {
+            "description": "true when new_messages > 0: the lamp is on.",
+            "type": "boolean"
+          },
+          "new_messages": {
+            "maximum": 99999,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "old_messages": {
+            "maximum": 99999,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "username": {
+            "description": "The SIP username the counts belong to (sip:<username>@<domain>).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_sid",
+          "domain_sid",
+          "username",
+          "new_messages",
+          "old_messages",
+          "messages_waiting",
+          "date_updated",
+          "uri"
+        ],
+        "type": "object"
+      },
       "SipProvisionCode": {
         "description": "Single-use device provisioning activation code minted for one SIP\nCredential. VoiceML extension.\n",
         "properties": {
@@ -11324,7 +11373,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML \u2014 Twilio-compatible REST API",
-    "version": "0.9.21"
+    "version": "0.9.22"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -20600,6 +20649,179 @@
           "$ref": "#/components/parameters/SipMappingListSid"
         }
       ]
+    },
+    "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/MessageWaiting/{Username}.json": {
+      "delete": {
+        "description": "Removes the counts and publishes zero counts, turning the lamp off.\n404 when none were reported.\n",
+        "operationId": "sip_message_waiting.delete",
+        "responses": {
+          "204": {
+            "description": "Removed."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "SIP Domains subsystem not configured."
+          }
+        },
+        "summary": "Forget a SIP Domain user's message-waiting counts (VoiceML extension)",
+        "tags": [
+          "Api20100401SipDomain"
+        ]
+      },
+      "get": {
+        "description": "VoiceML extension (#833): the voicemail counts the application that\nowns the user's mailbox last reported. 404 when none were reported.\nTwilio has no message-waiting indication for SIP registrations.\n",
+        "operationId": "sip_message_waiting.fetch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SipMessageWaiting"
+                }
+              }
+            },
+            "description": "The user's counts."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "SIP Domains subsystem not configured."
+          }
+        },
+        "summary": "Fetch a SIP Domain user's message-waiting counts (VoiceML extension)",
+        "tags": [
+          "Api20100401SipDomain"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AccountSid"
+        },
+        {
+          "$ref": "#/components/parameters/SipParentDomainSid"
+        },
+        {
+          "description": "The SIP username (1 to 32 characters: letters, digits and\n- _ . ! ~ * ' ( ) +). Anything else is 400 with code 20001.\n",
+          "in": "path",
+          "name": "Username",
+          "required": true,
+          "schema": {
+            "maxLength": 32,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._!~*'()+-]{1,32}$",
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Stores the counts and publishes them to the SIP edge as an RFC 3842\nmessage-summary, so the user's subscribed phones light or clear the\nlamp (Messages-Waiting is yes when NewMessages > 0). Name at least\none count; an unnamed one keeps its stored value (0 the first\ntime). Neither named is 400 with code 20001 `NewMessages or\nOldMessages must exist in POST this.request.`; a value that is not a\nwhole number from 0 to 99999 is 20001, NewMessages checked first.\n201 on a user's first report, 200 after.\n",
+        "operationId": "sip_message_waiting.update",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "NewMessages": {
+                    "maximum": 99999,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "OldMessages": {
+                    "maximum": 99999,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SipMessageWaiting"
+                }
+              }
+            },
+            "description": "The updated counts."
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SipMessageWaiting"
+                }
+              }
+            },
+            "description": "The user's first counts."
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "SIP Domains subsystem not configured."
+          }
+        },
+        "summary": "Report a SIP Domain user's message-waiting counts (VoiceML extension)",
+        "tags": [
+          "Api20100401SipDomain"
+        ]
+      }
     },
     "/2010-04-01/Accounts/{AccountSid}/SIP/Domains/{DomainSid}/Recording.json": {
       "get": {
