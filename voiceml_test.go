@@ -148,8 +148,8 @@ func callPayload(sid string) map[string]any {
 
 // 1. Module surface — version + required options.
 func TestModuleSurface(t *testing.T) {
-	if voiceml.Version != "0.9.21" {
-		t.Fatalf("Version: want 0.9.21, got %q", voiceml.Version)
+	if voiceml.Version != "0.9.22" {
+		t.Fatalf("Version: want 0.9.22, got %q", voiceml.Version)
 	}
 
 	cases := []struct {

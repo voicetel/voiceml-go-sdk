@@ -561,7 +561,8 @@ const idempotencyKeyHeader = "Idempotency-Key"
 
 // acceptsIdempotencyKey reports whether the operation declares the
 // Idempotency-Key header: every /2010-04-01 POST except the SIP Domain
-// Recording.json update. The /v1 and /v2 POSTs do not declare it.
+// Recording.json update and the SIP Domain MessageWaiting/{Username}.json
+// update. The /v1 and /v2 POSTs do not declare it.
 func acceptsIdempotencyKey(method, path string) bool {
 	if method != http.MethodPost || !strings.HasPrefix(path, "/2010-04-01/") {
 		return false
@@ -571,7 +572,13 @@ func acceptsIdempotencyKey(method, path string) bool {
 		return true
 	}
 	parts := strings.Split(rest, "/")
-	return !(len(parts) == 5 && parts[1] == "SIP" && parts[2] == "Domains" && parts[4] == "Recording.json")
+	if len(parts) == 5 && parts[1] == "SIP" && parts[2] == "Domains" && parts[4] == "Recording.json" {
+		return false
+	}
+	if len(parts) == 6 && parts[1] == "SIP" && parts[2] == "Domains" && parts[4] == "MessageWaiting" {
+		return false
+	}
+	return true
 }
 
 type idempotencyKeyCtx struct{}
