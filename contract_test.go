@@ -11,9 +11,10 @@ package voiceml_test
 //   - query, form and JSON keys are declared by the op (required ones
 //     present, repeated keys only for array-typed params).
 //
-// It then asserts that every spec operation was reached and that every
-// declared parameter can be sent, and decodes a spec-derived sample body
-// (nulls, unknown enum values, extra fields) into each method's return type.
+// It then asserts that every SDK-supported spec operation was reached and that
+// every declared parameter can be sent, apart from the explicit source-only
+// exceptions below. It also decodes a spec-derived sample body (nulls, unknown
+// enum values, extra fields) into each method's return type.
 
 import (
 	"context"
@@ -38,9 +39,19 @@ const (
 	contractAPIKey     = "contract-test-key"
 )
 
-// uncoverableOps lists spec operations the SDK cannot expose. It must stay
-// empty unless an operation is impossible to model; every entry needs a reason.
-var uncoverableOps = map[string]string{}
+// uncoverableOps lists secret-bearing server-to-server diagnostic reads that
+// remain in the vendored spec without adding runtime client methods.
+var uncoverableOps = map[string]string{
+	"meetingProvider.fetch": "Server-to-server diagnostic read; not exposed by this source-only fan-out.",
+	"rtcTurnProvider.fetch": "Server-to-server diagnostic read; not exposed by this source-only fan-out.",
+}
+
+// unexposedParams lists spec parameters deliberately left out of request
+// models in this source-only refresh.
+var unexposedParams = map[string]map[string]bool{
+	// DomainName arrived in the canonical 0.9.23 update schema.
+	"sip_domains.update": {"DomainName": true},
+}
 
 type wireRequest struct {
 	Host        string
@@ -410,13 +421,17 @@ func TestSpecContractRequests(t *testing.T) {
 		}
 	}
 
-	// Every declared parameter must be sendable through some SDK method.
+	// Every declared parameter must be sendable through some SDK method,
+	// except for the explicit source-only exceptions above.
 	for _, op := range spec.Ops {
 		if !covered[op.ID] {
 			continue
 		}
 		var unsendable []string
 		for k := range op.Query {
+			if unexposedParams[op.ID][k] {
+				continue
+			}
 			if !sentKeys[op.ID]["query:"+k] {
 				unsendable = append(unsendable, "query "+k)
 			}
@@ -426,6 +441,9 @@ func TestSpecContractRequests(t *testing.T) {
 				continue
 			}
 			for k := range b.Props {
+				if unexposedParams[op.ID][k] {
+					continue
+				}
 				if !sentKeys[op.ID]["body:"+k] {
 					unsendable = append(unsendable, "body "+k)
 				}

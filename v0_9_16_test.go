@@ -30,12 +30,12 @@ func v0916Client(t *testing.T, responses []handlerStep) (*voiceml.Client, *recor
 
 func TestOpenAPI0916SourceSnapshot(t *testing.T) {
 	spec := loadSpec(t)
-	if spec.Version != "0.9.22" {
-		t.Fatalf("spec version = %q, want 0.9.22", spec.Version)
+	if spec.Version != "0.9.24" {
+		t.Fatalf("spec version = %q, want 0.9.24", spec.Version)
 	}
 	paths := asMap(spec.root["paths"])
-	if len(paths) != 205 || len(spec.Ops) != 364 {
-		t.Fatalf("spec has %d paths and %d operations, want 205 and 364", len(paths), len(spec.Ops))
+	if len(paths) != 207 || len(spec.Ops) != 366 {
+		t.Fatalf("spec has %d paths and %d operations, want 207 and 366", len(paths), len(spec.Ops))
 	}
 	info := asMap(spec.root["info"])
 	contact := asMap(info["contact"])
@@ -45,6 +45,23 @@ func TestOpenAPI0916SourceSnapshot(t *testing.T) {
 	servers := asSlice(spec.root["servers"])
 	if len(servers) != 1 || asMap(servers[0])["url"] != "https://voiceml.voicetel.com" {
 		t.Errorf("servers = %#v", servers)
+	}
+}
+
+func TestOpenAPI0924BalanceDescriptions(t *testing.T) {
+	spec := loadSpec(t)
+	path := asMap(asMap(spec.root["paths"])["/2010-04-01/Accounts/{AccountSid}/Balance.json"])
+	operation := asMap(path["get"])
+	response := asMap(asMap(operation["responses"])["200"])
+	media := asMap(asMap(response["content"])["application/json"])
+	properties := asMap(asMap(media["schema"])["properties"])
+	for name, want := range map[string]string{
+		"balance":  "The balance of the Account, in units specified by the currency. Live from carrier billing when the billing bridge answers; otherwise the fallback stub value 0.00.",
+		"currency": "The units of currency for the account balance. Live from carrier billing when the billing bridge answers; otherwise the fallback stub value USD.",
+	} {
+		if got := asMap(properties[name])["description"]; got != want {
+			t.Errorf("%s description = %q, want %q", name, got, want)
+		}
 	}
 }
 
