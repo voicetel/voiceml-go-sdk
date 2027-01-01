@@ -6,6 +6,24 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.24] - 2027-01-01
+
+This source-only update tracks canonical OpenAPI 0.9.24.
+
+### Changed
+
+- Updated the SDK version metadata and source snapshot assertions to 0.9.24.
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.24
+  (canonical snapshot SHA-256 `1b13ef740d5339fbc88f347c3b9e45e3645651fa9f03b093f019736fdc95472d`;
+  vendored fixture SHA-256 `631a020674312d4bbea913a4deee2c268c16b4596fa13691756e5877dc30e2ec`),
+  covering 207 paths and 366 operations. The Balance operation and field
+  descriptions now reflect carrier-billing live values and the 0.00/USD
+  fallback stubs.
+- The canonical snapshot also contains the previously unexposed
+  `meetingProvider.fetch` and `rtcTurnProvider.fetch` diagnostic reads and the
+  SIP domain update `DomainName` field. They remain unexposed by this source-only
+  fan-out; no runtime operation or request/response model was changed.
+
 ## [0.9.22] - 2026-12-26
 
 This release includes the canonical 0.9.22 API changes.
