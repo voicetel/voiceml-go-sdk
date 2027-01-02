@@ -316,7 +316,7 @@ type ConversationsV1ServiceWebhookConfiguration struct {
 	PreWebhookURL  *string  `json:"pre_webhook_url"`
 	PostWebhookURL *string  `json:"post_webhook_url"`
 	Filters        []string `json:"filters,omitempty"`
-	Method         string   `json:"method"`
+	Method         *string  `json:"method"`
 	URL            *string  `json:"url"`
 }
 

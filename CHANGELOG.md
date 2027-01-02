@@ -6,6 +6,24 @@ follow [Semantic Versioning](https://semver.org/). Earlier releases are
 described on the [GitHub Releases](https://github.com/voicetel/voiceml-go-sdk/releases)
 page.
 
+## [0.9.25] - 2027-01-02
+
+This source-only update tracks canonical OpenAPI 0.9.25.
+
+### Changed
+
+- Updated the SDK version metadata and source snapshot assertions to 0.9.25.
+- Synchronized the vendored public OpenAPI fixture with canonical 0.9.25
+  (canonical snapshot SHA-256 `39ff1d105e50da0d04ead719b9fb1c06e90fe6fb63c8c2287df3b3fff280881e`;
+  vendored fixture SHA-256 `8bbf111270a6b96bef207a575af55cb628ae8202ba4e83ef6baa8f373e0970fc`),
+  covering 207 paths and 366 operations. `ConversationsV1ServiceWebhookConfiguration.method`
+  is now nullable (`type: [string, "null"]`, enum `[GET, POST, null]`).
+- The canonical snapshot also contains the previously unexposed
+  `meetingProvider.fetch` and `rtcTurnProvider.fetch` diagnostic reads and the
+  SIP domain update `DomainName` field. They remain unexposed by this source-only
+  fan-out; no runtime operation was added. The nullable webhook `method` response
+  field is the only model shape change.
+
 ## [0.9.24] - 2027-01-01
 
 This source-only update tracks canonical OpenAPI 0.9.24.
