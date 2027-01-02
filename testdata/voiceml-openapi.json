@@ -5073,9 +5073,13 @@
           "method": {
             "enum": [
               "GET",
-              "POST"
+              "POST",
+              null
             ],
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "post_webhook_url": {
             "type": [
@@ -11447,7 +11451,7 @@
     },
     "summary": "Twilio-compatible voice (inbound + outbound), SMS, conferencing, recording, transcription, and payment platform",
     "title": "VoiceML \u2014 Twilio-compatible REST API",
-    "version": "0.9.24"
+    "version": "0.9.25"
   },
   "openapi": "3.1.0",
   "paths": {

@@ -30,8 +30,8 @@ func v0916Client(t *testing.T, responses []handlerStep) (*voiceml.Client, *recor
 
 func TestOpenAPI0916SourceSnapshot(t *testing.T) {
 	spec := loadSpec(t)
-	if spec.Version != "0.9.24" {
-		t.Fatalf("spec version = %q, want 0.9.24", spec.Version)
+	if spec.Version != "0.9.25" {
+		t.Fatalf("spec version = %q, want 0.9.25", spec.Version)
 	}
 	paths := asMap(spec.root["paths"])
 	if len(paths) != 207 || len(spec.Ops) != 366 {
@@ -324,5 +324,19 @@ func TestOpenAPI0916ProvisionCodeExampleAndConstraints(t *testing.T) {
 	pattern, ok := code["pattern"].(string)
 	if !ok || !regexp.MustCompile(pattern).MatchString("AB23-CDEF") {
 		t.Fatalf("valid provisioning example does not match pattern %q", pattern)
+	}
+}
+
+func TestServiceWebhookConfigurationMethodCanBeNull(t *testing.T) {
+	var cfg voiceml.ConversationsV1ServiceWebhookConfiguration
+	if err := json.Unmarshal([]byte(`{"method":null}`), &cfg); err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Method != nil {
+		t.Fatalf("method = %v, want nil for a JSON null", cfg.Method)
+	}
+	field, ok := reflect.TypeOf(cfg).FieldByName("Method")
+	if !ok || field.Type.Kind() != reflect.Ptr {
+		t.Fatalf("Method is not a pointer: %v", field.Type)
 	}
 }
